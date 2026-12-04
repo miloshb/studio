@@ -7,7 +7,7 @@ interface Props {
   // Accept either an array of pre-formatted strings OR the raw data object
   prices: string[] | PriceData;
   locale?: SupportedLocale; // Optional, fallback to en-US if missing
-}
+};
 const { prices, locale: localeOverride } = Astro.props;
 const currentLocale = localeOverride || getLocaleFromUrl(Astro.url);
 

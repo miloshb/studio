@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
-import LocaleHtml from "../../components/LocaleHtml.astro";
+import Product from "../../components/Product.astro";
 import { studioClasses } from "../../data/products.ts";
 
 const classEntries = Object.entries(studioClasses);
@@ -37,7 +37,7 @@ const randomText = (texts: string[]) =>
           class={c.image.class}
         />
       )}
-      <LocaleHtml text={c.description} locale="de" />
+      <Product product={c} locale="de" />
       {c.inventory === 0 ? (
   <>{/* Classes that could be added to the schedule */}
     <p>
