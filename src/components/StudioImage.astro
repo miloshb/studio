@@ -1,6 +1,6 @@
 ---
 // src/components/StudioImage.astro
-type SizeKey = "sm" | "md" | "lg" | "xl";
+import type { SizeKey } from "../data/types.ts";
 type AspectKey = "square" | "portrait" | "headshot" | "landscape" | undefined;
 interface Props {
   src: string;
@@ -36,7 +36,7 @@ const sizeMap:Record<SizeKey,string> = {
 };
 
 if (thumbnail) {
-  const size:SizeKey = typeof thumbnail === "string" ? thumbnail : "md";
+  const size:SizeKey = typeof thumbnail === "object" ? thumbnail : "md";
   thumbnailClass = `thumbnail-${size}`
   finalSizes = sizeMap[size] ?? sizeMap.md;
   finalWidths = [400, 1080];

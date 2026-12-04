@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
 import { studioClasses } from "../../data/products.ts";
+import { localeString } from "../../data/i18n.ts";
 
 const classEntries = Object.entries(studioClasses);
 
@@ -9,7 +10,7 @@ const addClassText: { t: string[]; a: string[] } = {
   t: [
     "Neue Klassen können in den Stundenplan aufgenommen werden, wenn genügend Interesse besteht.",
     "Wir fügen neue Klassen basierend auf dem Interesse der Community hinzu.",
-    "Neue Klassen werden angeboten, wenn es Nachfrage in der Community gibt."
+    "Neue Klassen werden angeboten, wenn es Nachfrage in der Community gibt.",
   ],
   a: [
     "Sag uns Bescheid, wenn du teilnehmen würdest",
@@ -35,10 +36,7 @@ const addClassText: { t: string[]; a: string[] } = {
           class={c.image.class}
         />
       )}
-      {c.description.de.split("\n").map((p) => (
-        <p>{p.trim()}</p>
-      ))}
-      {c.detail?.de && c.detail.de.split("\n").map((p) => (
+      {localeString(c.description, "de").split("\n").map((p) => (
         <p>{p.trim()}</p>
       ))}
       <p><a href="/de/schedule">Book a Class</a></p>
@@ -50,7 +48,7 @@ const addClassText: { t: string[]; a: string[] } = {
   .map(([id, c]) => (
     <section id={id}>
       <h2><a href={`/de/schedule/#${id}`}>{c.name}</a></h2>
-      <p>{c.description.de}</p>
+      <p>{localeString(c.description, "de")}</p>
       <p>
         {addClassText.t[Math.floor(Math.random() * addClassText.t.length)]}
         <a href={`/de/contact/?interest=${encodeURIComponent(id)}`}>{addClassText.a[Math.floor(Math.random() * addClassText.a.length)]}</a>.
@@ -58,80 +56,13 @@ const addClassText: { t: string[]; a: string[] } = {
     </section>
   ))}
 
-  <section id="foundational">
-    <h2><a href="/de/schedule/#foundational">Kunga Yoga Flow</a></h2>
-    <StudioImage
-      src='/images/classes/yoga-class-siva-darsana-400.webp'
-      alt="Śiva Darśana"
-      thumbnail="lg"
-      class="thumbnail-right"
-    />
-    <p>
-      Kunga Yoga Flow verbindet Atem und Bewegung in kreativen Sequenzen, die alle wichtigen Gelenke und Muskelgruppen des Körpers ansprechen und längere Haltungen integrieren. Diese Stunde ist für alle Level geeignet und für alle Körperformen und -fähigkeiten zugänglich. Ausrichtung in den Haltungen (Āsana), Meditation, Atemtechniken (Prāṇāyāma), Bewegung und Achtsamkeit werden eingeführt. Verwende Hilfsmittel (Props), um deine Haltungen zu unterstützen. Fühle dich in den grundlegenden Positionen, die angeboten werden, sicher und wohl.
-    </p>
-    <p>
-      Kunga Yoga ist ein dienstorientierter, nicht-lineagebasierter Yogastil für Menschen aller Hintergründe, Formen, Größen und Fähigkeiten. „Kunga“ ist ein Wort aus Ruanda und bedeutet „helfen“ oder „dienen“. Bitte übernimm persönliche Verantwortung für deine Sicherheit und deine Bedürfnisse und übe auf die Weise, die für dich stimmig ist.
-    </p>
-    <p>
-      Kunga Yoga unterstützt soziale Projekte. Ein Teil der Einnahmen aus Kunga-Yoga-Kursen unterstützt gemeinnützige Projekte der Kunga-Gemeinschaft.
-    </p>
-    <p><a href="/de/schedule">Yoga Stunde buchen</a></p>
-  </section>
-
-  <section id="26+2">
-    <h2><a href="/de/schedule/#26+2">26+2 (Non-Heated)</a></h2>
-    <StudioImage
-      src='/images/classes/yoga-natarajasana-400.webp'
-      alt="Naṭarājāsana (Standing Bow)"
-      thumbnail="md"
-      class="thumbnail-right"
-    />
-    <p>
-      Eine ruhige, meditative Praxis basierend auf den klassischen 26 Haltungen und 2 Atemübungen.<br />
-      Bei Raumtemperatur unterrichtet bietet diese Version die Struktur, Klarheit und den Fokus der traditionellen Sequenz, ohne die Intensität der Hitze. Angeboten in 60-Minuten- (Express) und 90-Minuten-Formaten (Classic).
-    </p>
-    <p>
-      Ideal für alle, die die Haltungen erlernen, Kraft und Balance schrittweise aufbauen oder den erdenden Rhythmus von 26+2 in einer ruhigen, zugänglichen Umgebung erleben möchten.
-    </p>
-    <p>
-      Wenn du in Zukunft eine <a href="/de/kontakt/?interest=heated-26+2">beheizte 26+2-Klasse</a> sehen möchtest, teile uns dein Interesse gerne mit.
-    </p>
-    <p><a href="/de/schedule">Yoga Stunde buchen</a></p>
-  </section>
-
-  <section id="yin">
-    <h2><a href="/de/schedule/#yin">Yin / Restorative</a></h2>
-    <p>
-      Eine langsame, erdende und tief unterstützende Praxis.<br />
-      Wenn du <a href="/de/kontakt/?interest=yin">Yin</a> im Wochenplan sehen möchtest, lass es uns wissen — wir fügen neue Klassen basierend auf dem Interesse der Community hinzu. Langsam, erdend und unterstützend.
-    </p>
-  </section>
-
-  <section id="barre">
-    <h2><a href="/de/schedule/#barre">Barre</a></h2>
-    <p>
-      Kraft, Ausrichtung, Rhythmus und achtsames Konditionstraining.<br />
-      <a href="/de/kontakt/?interest=barre">Barre</a>-Klassen können in den Stundenplan aufgenommen werden, wenn genügend Interesse besteht. Sag uns Bescheid, wenn du teilnehmen würdest.
-    </p>
-  </section>
-
-  <section id="meditation">
-    <h2><a href="/de/schedule/#meditation">Meditation</a></h2>
-    <p>
-      Eine ruhige, angeleitete Raum für Entspannung, Atmung und Wiederverbindung.<br />
-      <a href="/de/kontakt/?interest=meditation">Meditations</a>-Sessions werden angeboten, wenn es Nachfrage in der Community gibt. Teile dein Interesse jederzeit mit uns.
-    </p>
-  </section>
-
   <section class="next-steps">
     <h2>Kurs buchen</h2>
     <p>
       Wenn du bereit bist, ein Kurs zu buchen, kannst du deinen Termin direkt über Mindbody auswählen.
     </p>
     <p>
-      <a class="button" href="/de/schedule">
-        Kurs buchen
-      </a>
+      <a class="button" href="/de/schedule">Kurs buchen</a>
     </p>
   </section>
 </BaseLayout>

@@ -133,10 +133,12 @@ export const categoryDiscount: Record<Category, DiscountInfo> = {
   },
 } as const;
 
+export type SizeKey = "sm" | "md" | "lg" | "xl";
+
 export interface StudioImage {
   src: string; // Image source URL or path
   alt: string; // Alternative text for the image
-  thumbnail?: string; // Optional thumbnail size
+  thumbnail?: SizeKey; // Optional thumbnail size
   class?: string; // Optional CSS class for the image
   caption?: LocalizedString; // Optional localized caption for the image
   credit?: LocalizedString; // Optional localized credit for the image
