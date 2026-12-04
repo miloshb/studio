@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
 import GalleryRandom from "../../components/GalleryRandom.astro";
 import LocaleHtml from "../../components/LocaleHtml.astro";
+import Product from "../../components/Product.astro";
 import { pricing } from "../../data/products.ts";
 import type { PublicLanguage } from "../../data/i18n.ts";
 
@@ -58,6 +59,7 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
       thumbnail="lg"
       class="thumbnail-right"
     />
+    <Product product={pricing.retreats.retreats.filter((p) => Object.keys(p).includes("advancedImmersion"))[0]} locale="en" />
     <p>
       A small-group experience intended for dedicated practitioners who wish to go deeper.
     </p>
