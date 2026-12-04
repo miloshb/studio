@@ -59,7 +59,7 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
       thumbnail="lg"
       class="thumbnail-right"
     />
-    <Product product={pricing.retreats.retreats.filter((p) => Object.keys(p).includes("advancedImmersion"))[0]} locale="en" />
+    <Product product={pricing.retreats.retreats.find((p) => p.id === "advancedImmersion")} locale="en" />
     <p>
       A small-group experience intended for dedicated practitioners who wish to go deeper.
     </p>

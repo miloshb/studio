@@ -2,10 +2,11 @@
 import { journeyLevel } from "./types.ts"
 import type { DiscountInfo, ProductPrice, ClassPrice, Product } from "./types.ts";
 
+type RawProductPrice = Omit<ProductPrice, "id">;
 /**
  * Product catalogue for Studio Sun & Sea.
  */
-const products: Record<string, ProductPrice> = {
+const rawProducts: Record<string, RawProductPrice> = {
   // STAY products
   "suite": {
     name: "Wellness Suite",
@@ -255,12 +256,20 @@ const products: Record<string, ProductPrice> = {
     standalone: true,
   },
 };
+// Inject ID into each product for easier reference and type safety
+const products: Record<string, ProductPrice> = Object.fromEntries(
+  Object.entries(rawProducts).map(([id, product]) => [
+    id,
+    { ...product, id },
+  ])
+);
 export type ProductKey = keyof typeof products;
 
+type RawProduct = Omit<Product, "id">;
 /**
  * Class catalogue for Studio Sun & Sea.
  */
-export const studioClasses: Record<string, Product> = {
+export const studioClasses: Record<string, RawProduct> = {
   "foundational": {
     name: "Kunga Yoga Flow",
     category: "class",

@@ -11,6 +11,7 @@ export type Category = "class" | "retreat" | "stay" | "reservation";
  * Upgrades can be used to offer additional nights or special packages for guests who want to continue or enhance their experience.
  */
 export interface Product {
+  id: string; // Unique identifier for the product
   name?: string; // Product Name (always English: "Single Class", "Unlimited Month", "Yoga Retreat", "Integration Stay", etc.)
   label?: LocalizedString; // Product Label or Marketing title for listing pages
   category?: Category; // Product Category
@@ -37,7 +38,7 @@ export interface ProductPrice extends Product, PriceData {
 /**
  * Combines Product metadata with pricing and purchase-mode flags.
  */
-export type ClassPrice = Omit<Product, "category"> & PriceData & {
+export type ClassPrice = Omit<Product, "category" | "id"> & PriceData & {
   category?: "class";
   validity?: number; // Validity in months (optional, default: 18)
   minCommit?: number; // Minimum commitment in months (optional, default: 1)

@@ -11,12 +11,12 @@ import type { PublicLanguage, SupportedLocale } from "../data/i18n.ts";
  * @returns Outputs localized HTML
  */
 interface Props {
-    product: Product,
+    product: Product | undefined,
     locale: PublicLanguage | SupportedLocale,
 };
 const { product, locale } = Astro.props;
 ---
 
-<LocaleHtml text={product.tagline} locale={locale} />
-<LocaleHtml text={product.description} locale={locale} />
-<LocaleHtml text={product.detail} locale={locale} />
+<LocaleHtml text={product?.tagline} locale={locale} />
+<LocaleHtml text={product?.description} locale={locale} />
+<LocaleHtml text={product?.detail} locale={locale} />
