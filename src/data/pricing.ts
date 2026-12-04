@@ -1,4 +1,4 @@
-// src/data/products.ts
+// src/data/pricing.ts
 import { journeyLevel } from "./types.ts"
 import { products } from "./products.ts";
 import type { DiscountInfo, ProductPrice, ClassPrice } from "./types.ts";

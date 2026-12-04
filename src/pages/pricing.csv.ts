@@ -5,7 +5,7 @@ import type { SupportedLocale } from "../data/i18n.ts";
 import { formatDuration, localeString } from "../data/i18n.ts";
 import { formatMultiCurrency, discountedPrice } from "../data/currency.ts";
 import { company } from "../data/config.ts";
-import { pricing } from "../data/products.ts";
+import { pricing } from "../data/pricing.ts";
 
 const locale: SupportedLocale = "hr-HR";
 /**
