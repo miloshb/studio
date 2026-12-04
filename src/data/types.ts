@@ -16,6 +16,7 @@ export interface Product {
   label?: LocalizedString; // Product Label or Marketing title for listing pages
   category?: Category; // Product Category
   tagline?: LocalizedString; // Product Tagline
+  summary?: LocalizedString; // Product Summary for listing pages (optional, default: none)
   description?: LocalizedString; // Product Description
   detail?: LocalizedString; // Product Detail Information
   note?: string; // Product Note - internal use (e.g. availability, restrictions, clarifications)
