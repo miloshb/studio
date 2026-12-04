@@ -260,10 +260,7 @@ export const studioClasses: Record<string, Product> = {
     name: "Kunga Yoga Flow",
     category: "class",
     description: {
-      en: "Kunga Yoga Flow classes link breath and movement in creative sequences that work all of the major joints and muscles of the body and incorporate extended holds. This class is open to all levels and accessible to any and all body types. Posture (Āsana) alignment, meditation, breathing techniques (Prāṇāyāma), movement, and mindfulness are introduced. Use props to support your poses. Feel comfortable in the foundational postures that are offered.",
-    },
-    detail: {
-      en: "Kunga Yoga is a service-oriented non-lineage style of yoga for all people of all backgrounds, shapes, sizes, and abilities. „Kunga“ is a Rwandan word meaning „to help or to serve“. Please take personal responsibility for your safety and your needs, honoring your practice in the way that suits you.<br />\n Kunga Yoga classes support service work. A portion of proceeds from Kunga Yoga classes supports charitable projects chosen by the Kunga community.",
+      en: "Kunga Yoga Flow classes link breath and movement in creative sequences that work all of the major joints and muscles of the body and incorporate extended holds. This class is open to all levels and accessible to any and all body types. Posture (Āsana) alignment, meditation, breathing techniques (Prāṇāyāma), movement, and mindfulness are introduced. Use props to support your poses. Feel comfortable in the foundational postures that are offered.\n Kunga Yoga is a service-oriented non-lineage style of yoga for all people of all backgrounds, shapes, sizes, and abilities. „Kunga“ is a Rwandan word meaning „to help or to serve“. Please take personal responsibility for your safety and your needs, honoring your practice in the way that suits you.\n Kunga Yoga classes support service work. A portion of proceeds from Kunga Yoga classes supports charitable projects chosen by the Kunga community.",
     },
     image: {
       src: '/images/classes/yoga-class-siva-darsana-400.webp',
@@ -273,17 +270,27 @@ export const studioClasses: Record<string, Product> = {
     },
   },
   "26+2": {
+    name: "26+2",
+    category: "class",
+    description: {
+      en: "A steady, meditative practice following the classic 26 postures and 2 breathing exercises.\n Taught at a temperature of 38°C and 40% humidity. Offered in 90-minute (Classic) and 60-minute (Express) formats.",
+      de: "Eine stabile, meditative Praxis, die den klassischen 26 Haltung und 2 Atemübungen folgt.\n Unterrichtet bei einer Temperatur von 38°C und 40% Luftfeuchtigkeit. Angeboten in 90-minütigen (Classic) und 60-minütigen (Express) Formaten.",
+      hr: "Stabilna, meditativna praksa koja prati klasične 26 pozicije i 2 vježbe disanja.\n Nastava se održava na temperaturi od 38°C i 40% vlažnosti. Dostupno u 90-minutnim (Classic) i 60-minutnim (Express) formatima.",
+    },
+    image: {
+      src: '/images/classes/yoga-natarajasana-400.webp',
+      alt: "Naṭarājāsana (Standing Bow)",
+      thumbnail: "md",
+      class: "thumbnail-right",
+    },
+  },
+  "26+2-non-heated": {
     name: "26+2 (Non-Heated)",
     category: "class",
     description: {
-      en: "A steady, meditative practice following the classic 26 postures and 2 breathing exercises.<br />\n Taught at room temperature, this version offers all the structure, clarity, and focus of the traditional sequence without the intensity of heat. Offered in 90-minute (Classic) and 60-minute (Express) formats.",
-      de: "Eine stabile, meditative Praxis, die den klassischen 26 Haltung und 2 Atemübungen folgt.",
-      hr: "Stabilna, meditativna praksa koja prati klasične 26 pozicije i 2 vježbe disanja.",
-    },
-    detail: {
-      en: "Ideal for anyone who wants to learn the postures, build strength and balance progressively, or experience the grounding rhythm of 26+2 in a calm, accessible environment.",
-      de: "Ideal für alle, die die Haltungen erlernen, Kraft und Gleichgewicht aufbauen oder den beruhigenden Rhythmus von 26+2 in einer ruhigen, zugänglichen Umgebung erleben möchten.",
-      hr: "Idealno za svakoga tko želi naučiti položaje, postupno razvijati snagu i ravnotežu ili iskusiti umirujući ritam 26+2 u mirnom i pristupačnom okruženju.",
+      en: "A steady, meditative practice following the classic 26 postures and 2 breathing exercises.\n Taught at room temperature, this version offers all the structure, clarity, and focus of the traditional sequence without the intensity of heat. Offered in 90-minute (Classic) and 60-minute (Express) formats.\n Ideal for anyone who wants to learn the postures, build strength and balance progressively, or experience the grounding rhythm of 26+2 in a calm, accessible environment.",
+      de: "Eine ruhige, meditative Praxis basierend auf den klassischen 26 Haltungen und 2 Atemübungen.\n Bei Raumtemperatur unterrichtet bietet diese Version die Struktur, Klarheit und den Fokus der traditionellen Sequenz, ohne die Intensität der Hitze.\n Angeboten in 90-Minuten- (Classic) und 60-Minuten-Formaten (Express).\n Ideal für alle, die die Haltungen erlernen, Kraft und Balance schrittweise aufbauen oder den erdenden Rhythmus von 26+2 in einer ruhigen, zugänglichen Umgebung erleben möchten.",
+      hr: "Stabilna, meditativna praksa koja prati klasične 26 pozicije i 2 vježbe disanja.\n Ova verzija, koja se izvodi na sobnoj temperaturi, nudi svu strukturu, jasnoću i fokus tradicionalne sekvence bez intenziteta topline.\n Dostupno u 90-minutnim (Classic) i 60-minutnim (Express) formatima.\n Idealno za svakoga tko želi naučiti položaje, postupno razvijati snagu i ravnotežu ili iskusiti umirujući ritam 26+2 u pristupačnom okruženju.",
     },
     image: {
       src: '/images/classes/yoga-natarajasana-400.webp',

@@ -15,7 +15,6 @@ export interface Product {
   label?: LocalizedString; // Product Label or Marketing title for listing pages
   category?: Category; // Product Category
   description?: LocalizedString; // Product Description
-  detail?: LocalizedString; // Product Details (for extended descriptions)
   note?: string; // Product Note - internal use (e.g. availability, restrictions, clarifications)
   inventory?: number; // Optional Inventory count (actual number of units available for sale)
   capacity?: number; // Target capacity (people) for this class option (+2 for hard limit) (optional, default: unlimited)
