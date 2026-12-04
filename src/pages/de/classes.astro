@@ -1,10 +1,62 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
+import { studioClasses } from "../../data/products.ts";
+
+const classEntries = Object.entries(studioClasses);
+
+const addClassText: { t: string[]; a: string[] } = {
+  t: [
+    "Neue Klassen können in den Stundenplan aufgenommen werden, wenn genügend Interesse besteht.",
+    "Wir fügen neue Klassen basierend auf dem Interesse der Community hinzu.",
+    "Neue Klassen werden angeboten, wenn es Nachfrage in der Community gibt."
+  ],
+  a: [
+    "Sag uns Bescheid, wenn du teilnehmen würdest",
+    "Teile dein Interesse jederzeit mit uns",
+    "Wenn du sie im Wochenplan sehen möchtest, lass es uns wissen",
+  ],
+};
 ---
 
 <BaseLayout lang="de" page="classes" title="Kurse">
   <h1>Kurse</h1>
+
+  <!-- Classes that are on the schedule -->
+  {classEntries.filter(([, c]) => c.inventory !== 0)
+  .map(([id, c]) => (
+    <section id={id}>
+      <h2><a href={`/de/schedule/#${id}`}>{c.name}</a></h2>
+      {c.image && (
+        <StudioImage
+          src={c.image.src}
+          alt={c.image.alt}
+          thumbnail={c.image.thumbnail}
+          class={c.image.class}
+        />
+      )}
+      {c.description.de.split("\n").map((p) => (
+        <p>{p.trim()}</p>
+      ))}
+      {c.detail?.de && c.detail.de.split("\n").map((p) => (
+        <p>{p.trim()}</p>
+      ))}
+      <p><a href="/de/schedule">Book a Class</a></p>
+    </section>
+  ))}
+
+  <!-- Classes that could be added to the schedule -->
+  {classEntries.filter(([, c]) => c.inventory === 0)
+  .map(([id, c]) => (
+    <section id={id}>
+      <h2><a href={`/de/schedule/#${id}`}>{c.name}</a></h2>
+      <p>{c.description.de}</p>
+      <p>
+        {addClassText.t[Math.floor(Math.random() * addClassText.t.length)]}
+        <a href={`/de/contact/?interest=${encodeURIComponent(id)}`}>{addClassText.a[Math.floor(Math.random() * addClassText.a.length)]}</a>.
+      </p>
+    </section>
+  ))}
 
   <section id="foundational">
     <h2><a href="/de/schedule/#foundational">Kunga Yoga Flow</a></h2>

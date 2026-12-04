@@ -277,12 +277,6 @@ export const studioClasses: Record<string, Product> = {
       de: "Eine stabile, meditative Praxis, die den klassischen 26 Haltung und 2 Atemübungen folgt.\n Unterrichtet bei einer Temperatur von 38°C und 40% Luftfeuchtigkeit. Angeboten in 90-minütigen (Classic) und 60-minütigen (Express) Formaten.",
       hr: "Stabilna, meditativna praksa koja prati klasične 26 pozicije i 2 vježbe disanja.\n Nastava se održava na temperaturi od 38°C i 40% vlažnosti. Dostupno u 90-minutnim (Classic) i 60-minutnim (Express) formatima.",
     },
-    image: {
-      src: '/images/classes/yoga-natarajasana-400.webp',
-      alt: "Naṭarājāsana (Standing Bow)",
-      thumbnail: "md",
-      class: "thumbnail-right",
-    },
   },
   "26+2-non-heated": {
     name: "26+2 (Non-Heated)",
