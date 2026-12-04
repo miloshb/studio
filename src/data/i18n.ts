@@ -68,13 +68,13 @@ export function localeHtml(
     br: boolean = false,
   ): string
 {
-  let html = localeString(text, locale);
+  const html = localeString(text, locale);
+  if (!html) return "";
   if (br)
     return html.replace(/\n/g, "<br />");
-  else
-    return html.split("\n").map((p) => (
-        "<p>{p.trim()}</p>"
-      )).join("\n");
+  return html.split("\n").map((p) => p.trim()).filter(Boolean)
+    .map((p) => `<p>${p}</p>`)
+    .join("\n");
 };
 
 /**
