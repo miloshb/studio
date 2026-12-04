@@ -1,14 +1,22 @@
 // src/data/config.ts
 /**
- * Site configuration and addresses.
+ * Site configuration, logging, and addresses.
+ * Note: all console logging should be handled here.
  */
 import type { GeoLocation } from "./location.ts";
 export const LANG_STORE_KEY = "preferredLanguage";
 export const TZ_STORE_KEY = "preferredTimezone";
 
-export const debug = false; // Set to true to show debug logs
-export const info = true; // Set to true to show info logs
-(info || debug) && console.log("INFO =", info, "DEBUG =", debug);
+export const trace = false; // Set to true to show trace data
+const debug = false; // Set to true to show debug logs
+const info = true; // Set to true to show info logs
+console.log("INFO =", info, "; DEBUG =", debug, "; TRACE =", trace);
+export const logInfo = (...args: unknown[]) => {
+  info && console.log("INFO: ", ...args);
+};
+export const logDebug = (...args: unknown[]) => {
+  debug && console.log("DEBUG: ", ...args);
+};
 
 export const jadranska33: GeoLocation = {
   street: "Jadranska 33",
@@ -24,7 +32,7 @@ export const jadranska35: GeoLocation = {
   unit: 200,
 };
 
-export const sites = ["brand", "corp"];
+export const sites = ["brand", "corp"] as const;
 export type SiteMode = typeof sites[number];
 
 export interface SiteConfig {

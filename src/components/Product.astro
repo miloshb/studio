@@ -1,0 +1,22 @@
+---
+// src/components/Product.astro
+import LocaleHtml from "./LocaleHtml.astro";
+import type { Product } from "../data/types.ts";
+import type { PublicLanguage, SupportedLocale } from "../data/i18n.ts";
+
+/**
+ * Resolves localized content and outputs as HTML with fallback to the default locale.
+ * @param product Product object containing localized content
+ * @param locale Language or supported locale to use
+ * @returns Outputs localized HTML
+ */
+interface Props {
+    product: Product | undefined,
+    locale: PublicLanguage | SupportedLocale,
+};
+const { product, locale } = Astro.props;
+---
+
+<LocaleHtml text={product?.tagline} locale={locale} />
+<LocaleHtml text={product?.description} locale={locale} />
+<LocaleHtml text={product?.detail} locale={locale} />
