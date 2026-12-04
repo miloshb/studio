@@ -7,29 +7,44 @@ import type { LocalizedString } from "./i18n.ts";
 
 export type Category = "class" | "retreat" | "stay" | "reservation";
 /**
- * ProductInfo interface defines the structure of the products offered (studio classes, workshops, memberships, yoga retreats, retreat upgrade options, etc.).
+ * Product interface defines the structure of the products offered (studio classes, workshops, memberships, yoga retreats, retreat upgrade options, etc.).
  * Upgrades can be used to offer additional nights or special packages for guests who want to continue or enhance their experience.
- * Inherited from currency/PriceData:
- *   billingUnit: "per person" | "per unit" | "per booking" | "per day" Billing unit for the product (optional, default: none)
  */
-export interface ProductInfo extends PriceData {
+export interface Product {
   name?: string; // Product Name (always English: "Single Class", "Unlimited Month", "Yoga Retreat", "Integration Stay", etc.)
   label?: LocalizedString; // Product Label or Marketing title for listing pages
   category?: Category; // Product Category
   description?: LocalizedString; // Product Description
+  detail?: LocalizedString; // Product Details (for extended descriptions)
   note?: string; // Product Note - internal use (e.g. availability, restrictions, clarifications)
   inventory?: number; // Optional Inventory count (actual number of units available for sale)
   capacity?: number; // Target capacity (people) for this class option (+2 for hard limit) (optional, default: unlimited)
-  duration?: number; // Duration: hours when <45; minutes when >=45 (optional, default: 60)
-  validity?: number; // Validity in months (optional, default: 18)
-  minCommit?: number; // Minimum commitment in months (optional, default: 1)
-  rollover?: boolean; // Whether unused classes roll over to the next month (optional, default: false)
+  duration?: number; // Duration: hours (or days) when <45; minutes when >=45 (optional, default: 60)
   unpublished?: boolean; // Whether this class option is unpublished (not displayed on website) (optional, default: false)
-  recurring?: boolean; // Whether this class option is recurring (optional, default: false)
-  discounts?: DiscountInfo; // Discounting rules
+  image?: StudioImage; // Product Image (optional, default: none)
+};
+
+/**
+ * Inherits from currency/PriceData:
+ *   billingUnit: "per person" | "per unit" | "per booking" | "per day" Billing unit for the product (optional, default: none)
+ */
+export interface ProductPrice extends Product, PriceData {
   standalone?: boolean; // Whether this product can be purchased as a standalone product (optional, default: false)
   upgrade?: boolean; // Whether this product is an upgrade option for a retreat (optional, default: false)
 };
+
+/**
+ * Combines Product metadata with pricing and purchase-mode flags.
+ */
+export type ClassPrice = Omit<Product, "category"> & PriceData & {
+  category?: "class";
+  validity?: number; // Validity in months (optional, default: 18)
+  minCommit?: number; // Minimum commitment in months (optional, default: 1)
+  rollover?: boolean; // Whether unused classes roll over to the next month (optional, default: false)
+  recurring?: boolean; // Whether this class option is recurring (optional, default: false)
+//  discounts?: DiscountInfo; // Discounting rules
+};
+
 
 /**
  * Discounting rules structure for Studio Sun & Sea.
@@ -118,3 +133,12 @@ export const categoryDiscount: Record<Category, DiscountInfo> = {
     earlyBird: 0,
   },
 } as const;
+
+export interface StudioImage {
+  src: string; // Image source URL or path
+  alt: string; // Alternative text for the image
+  thumbnail?: string; // Optional thumbnail size
+  class?: string; // Optional CSS class for the image
+  caption?: LocalizedString; // Optional localized caption for the image
+  credit?: LocalizedString; // Optional localized credit for the image
+};

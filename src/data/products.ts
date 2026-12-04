@@ -1,11 +1,11 @@
 // src/data/products.ts
 import { journeyLevel } from "./types.ts"
-import type { DiscountInfo, ProductInfo } from "./types.ts";
+import type { DiscountInfo, ProductPrice, ClassPrice, Product } from "./types.ts";
 
 /**
  * Product catalogue for Studio Sun & Sea.
  */
-const products: Record<string, ProductInfo> = {
+const products: Record<string, ProductPrice> = {
   // STAY products
   "suite": {
     name: "Wellness Suite",
@@ -250,8 +250,80 @@ const products: Record<string, ProductInfo> = {
     standalone: true,
   },
 };
-
 export type ProductKey = keyof typeof products;
+
+/**
+ * Class catalogue for Studio Sun & Sea.
+ */
+export const studioClasses: Record<string, Product> = {
+  "foundational": {
+    name: "Kunga Yoga Flow",
+    category: "class",
+    description: {
+      en: "Kunga Yoga Flow classes link breath and movement in creative sequences that work all of the major joints and muscles of the body and incorporate extended holds. This class is open to all levels and accessible to any and all body types. Posture (Āsana) alignment, meditation, breathing techniques (Prāṇāyāma), movement, and mindfulness are introduced. Use props to support your poses. Feel comfortable in the foundational postures that are offered.",
+    },
+    detail: {
+      en: "Kunga Yoga is a service-oriented non-lineage style of yoga for all people of all backgrounds, shapes, sizes, and abilities. „Kunga“ is a Rwandan word meaning „to help or to serve“. Please take personal responsibility for your safety and your needs, honoring your practice in the way that suits you.<br />\n Kunga Yoga classes support service work. A portion of proceeds from Kunga Yoga classes supports charitable projects chosen by the Kunga community.",
+    },
+    image: {
+      src: '/images/classes/yoga-class-siva-darsana-400.webp',
+      alt: "Śiva Darśana",
+      thumbnail: "lg",
+      class: "thumbnail-right",
+    },
+  },
+  "26+2": {
+    name: "26+2 (Non-Heated)",
+    category: "class",
+    description: {
+      en: "A steady, meditative practice following the classic 26 postures and 2 breathing exercises.<br />\n Taught at room temperature, this version offers all the structure, clarity, and focus of the traditional sequence without the intensity of heat. Offered in 90-minute (Classic) and 60-minute (Express) formats.",
+      de: "Eine stabile, meditative Praxis, die den klassischen 26 Haltung und 2 Atemübungen folgt.",
+      hr: "Stabilna, meditativna praksa koja prati klasične 26 pozicije i 2 vježbe disanja.",
+    },
+    detail: {
+      en: "Ideal for anyone who wants to learn the postures, build strength and balance progressively, or experience the grounding rhythm of 26+2 in a calm, accessible environment.",
+      de: "Ideal für alle, die die Haltungen erlernen, Kraft und Gleichgewicht aufbauen oder den beruhigenden Rhythmus von 26+2 in einer ruhigen, zugänglichen Umgebung erleben möchten.",
+      hr: "Idealno za svakoga tko želi naučiti položaje, postupno razvijati snagu i ravnotežu ili iskusiti umirujući ritam 26+2 u mirnom i pristupačnom okruženju.",
+    },
+    image: {
+      src: '/images/classes/yoga-natarajasana-400.webp',
+      alt: "Naṭarājāsana (Standing Bow)",
+      thumbnail: "md",
+      class: "thumbnail-right",
+    },
+  },
+  "yin": {
+    name: "Yin / Restorative",
+    category: "class",
+    inventory: 0, // Not currently on the schedule (but may be offered in the future)
+    description: {
+      en: "A slow, grounding, deeply supportive practice.",
+      de: "Eine langsame, erdende und tief unterstützende Praxis.",
+      hr: "Spori, prizemni i duboko podržavajući trening.",
+    },
+  },
+  "barre": {
+    name: "Barre",
+    category: "class",
+    inventory: 0, // Not currently on the schedule (but may be offered in the future)
+    description: {
+      en: "Strength, alignment, rhythm, and mindful conditioning.",
+      de: "Kraft, Ausrichtung, Rhythmus und achtsames Training.",
+      hr: "Snaga, poravnanje, ritam i svjesno kondicioniranje.",
+    },
+  },
+  "meditation": {
+    name: "Meditation",
+    category: "class",
+    inventory: 0, // Not currently on the schedule (but may be offered in the future)
+    description: {
+      en: "A quiet, guided space to settle, breathe, and reconnect.",
+      de: "Ein ruhiger, geführter Raum zum Entspannen, Atmen und Wiederverbinden.",
+      hr: "Mirni, vođeni prostor za smirenje, disanje i ponovno povezivanje.",
+    },
+  },
+};
+
 
 // Pricing data for service offerings
 // Note: These do NOT display on the website unless you choose to surface them.
@@ -262,23 +334,23 @@ export const pricing: {
     trialTwoWeek: number;
   };
   membership: {
-    unlimitedMonthly: ProductInfo;
-    fiveClassMonthly: ProductInfo;
-    tenClassMonthly: ProductInfo;
+    unlimitedMonthly: ClassPrice;
+    fiveClassMonthly: ClassPrice;
+    tenClassMonthly: ClassPrice;
   };
   class: {
-    single: ProductInfo;
-    tenPack: ProductInfo;
-    unlimitedMonth: ProductInfo;
+    single: ClassPrice;
+    tenPack: ClassPrice;
+    unlimitedMonth: ClassPrice;
   };
-  private: ProductInfo[];
-  duet: ProductInfo[];
-  group: ProductInfo[];
-  workshop: ProductInfo[];
+  private: ClassPrice[];
+  duet: ClassPrice[];
+  group: ClassPrice[];
+  workshop: ClassPrice[];
   retreats: {
-    retreats: ProductInfo[];
+    retreats: ProductPrice[];
     discounts: DiscountInfo;
-    upgrades: Record<ProductKey, ProductInfo>;
+    upgrades: Record<ProductKey, ProductPrice>;
   }
 } = {
   // Intro options (available for purchase once per person)
