@@ -3,8 +3,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
 import GalleryRandom from "../../components/GalleryRandom.astro";
+import LocaleHtml from "../../components/LocaleHtml.astro";
 import { pricing } from "../../data/products.ts";
-import { localeString, type PublicLanguage } from "../../data/i18n.ts";
+import type { PublicLanguage } from "../../data/i18n.ts";
 
 const immersionImage = { src: "/images/classes/yoga-janu-sirsasana-400.webp", alt: "Janu Śirsāsana" };
 
@@ -92,7 +93,7 @@ const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
       .map((product) => (
         <>
           <h4>{product.name}</h4>
-          <p>{localeString(product.description, lang)}</p>
+          <LocaleHtml text={product.description} locale={lang} />
         </>
     ))}
 
@@ -102,7 +103,7 @@ const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
       .map((product) => (
         <>
           <h4>{product.name}</h4>
-          <p>{localeString(product.description, lang)}</p>
+          <LocaleHtml text={product.description} locale={lang} />
         </>
     ))}
 

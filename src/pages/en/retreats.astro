@@ -3,8 +3,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
 import GalleryRandom from "../../components/GalleryRandom.astro";
+import LocaleHtml from "../../components/LocaleHtml.astro";
 import { pricing } from "../../data/products.ts";
-import { localeString, type PublicLanguage } from "../../data/i18n.ts";
+import type { PublicLanguage } from "../../data/i18n.ts";
 
 const immersionImage = { src: "/images/classes/yoga-janu-sirsasana-400.webp", alt: "Janu Śirsāsana" };
 
@@ -89,14 +90,14 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
     {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay")).map((product) => (
       <>
       <h4>{product.name}</h4>
-          <p>{localeString(product.description, lang)}</p>
+          <LocaleHtml text={product.description} locale={lang} />
       </>
     ))}
     <h3>Journey Options</h3>
     {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat")).map((product) => (
       <>
       <h4>{product.name}</h4>
-          <p>{localeString(product.description, lang)}</p>
+          <LocaleHtml text={product.description} locale={lang} />
       </>
     ))}
     <p>All upgrades subject to availability based on retreat capacity and must be reserved in advance.</p>

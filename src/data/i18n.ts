@@ -55,29 +55,6 @@ export function localeString(
 };
 
 /**
- * Resolves localized content and outputs as HTML with fallback to the default locale.
- * @param text Localized text or string to resolve
- * @param locale Language or supported locale to use
- * @param br Whether to replace newlines with <br /> tags or wrap in <p></p> tags
- * @returns Localized HTML string, or an empty string if no text is provided.
- * @see localeString
- */
-export function localeHtml(
-    text: LocalizedString | undefined,
-    locale: PublicLanguage | SupportedLocale,
-    br: boolean = false,
-  ): string
-{
-  const html = localeString(text, locale);
-  if (!html) return "";
-  if (br)
-    return html.replace(/\n/g, "<br />");
-  return html.split("\n").map((p) => p.trim()).filter(Boolean)
-    .map((p) => `<p>${p}</p>`)
-    .join("\n");
-};
-
-/**
  * Detects the supported locale from an Astro URL pathname.
  * @param url URL to inspect
  * @returns Supported locale for the URL
