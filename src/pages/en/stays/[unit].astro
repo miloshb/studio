@@ -1,11 +1,12 @@
 ---
 // src/pages/en/stays/[unit].astro
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LocaleHtml from "../../../components/LocaleHtml.astro";
 import { guides } from "../../../data/stays/guides/";
 import { units, type UnitKey } from "../../../data/stays/units/";
 import type { UnitConfig } from "../../../data/stays/unitTypes.ts";
-import { localeString, type PublicLanguage } from "../../../data/i18n.ts";
-import { info, debug } from "../../../data/config.ts";
+import type { PublicLanguage } from "../../../data/i18n.ts";
+import { logInfo, logDebug } from "../../../data/config.ts";
 
 
 // Generate static paths AND pass props to the page
@@ -23,18 +24,16 @@ export interface Props {
 // Access props passed from getStaticPaths()
 const { unit, lang } = Astro.props;
 
-  info && console.log("INFO: Astro.props =", Astro.props);
-  debug && console.log("DEBUG: Astro.props.unit =", Astro.props.unit);
+logDebug("Astro.props.unit =", Astro.props.unit);
 
 if (!unit) {
-  console.error("ERROR: unit is undefined inside component");
-  throw new Error("unit is undefined inside component");
+  const err = "Unit is undefined inside component!";
+  console.error(err);
+  throw new Error(err);
 }
 
-if (info) {
-  console.log("INFO: unit.id =", unit.id);
-  console.log("INFO: unit.location =", unit.location);
-}
+logInfo("unit.id =", unit.id);
+logInfo("unit.location =", unit.location);
 
 const booking = {
   airbnb: "https://airbnb.com/h/studiosunandsea" + unit.id,
@@ -58,12 +57,12 @@ const photos = Object.fromEntries(
   <h1>{unit.name} – Stay at Studio Sun & Sea</h1>
 
   <section>
-    <p>{localeString(unit.summary, lang)}</p>
+    <LocaleHtml text={unit.summary} locale={lang} />
   </section>
 
   <section>
     <h2>About This Stay</h2>
-    <p>{localeString(unit.description, lang)}</p>
+    <LocaleHtml text={unit.description} locale={lang} />
   </section>
 
   <!-- Booking Links -->
@@ -105,7 +104,7 @@ const photos = Object.fromEntries(
 
   <section>
     <h2>Directions</h2>
-    <p>{localeString(unit.directions, lang)}</p>
+    <LocaleHtml text={unit.directions} locale={lang} />
   </section>
 
   <!-- Local Guide (Generic Rendering) -->

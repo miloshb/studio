@@ -2,16 +2,15 @@
 /**
  * Multilingual site routing definitions.
  */
-import { getSiteConfig, info, debug } from "./config.ts";
+import { getSiteConfig, logInfo, logDebug } from "./config.ts";
 import { DEFAULT_LANG, LANGS } from "./i18n.ts";
 import type { LangString, Language } from "./i18n.ts";
 
 const site = getSiteConfig();
 
-info && console.log("INFO: site.mode =", site.mode);
-debug && console.log("DEBUG: Site Config =", site);
-info && console.log("INFO: LANGS =", LANGS);
-
+logInfo("site.mode =", site.mode);
+logDebug("Site Config =", site);
+logInfo("LANGS =", LANGS);
 
 // NAV GROUPS (keys only)
 // All routes on the site

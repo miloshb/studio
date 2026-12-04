@@ -1,6 +1,6 @@
 // src/pages/pricing.csv.ts
 import type { APIRoute } from "astro";
-import type { ProductInfo } from "../data/types.ts";
+import type { ProductPrice } from "../data/types.ts";
 import type { SupportedLocale } from "../data/i18n.ts";
 import { formatDuration, localeString } from "../data/i18n.ts";
 import { formatMultiCurrency, discountedPrice } from "../data/currency.ts";
@@ -73,33 +73,33 @@ function extractRows(): CsvRow[] {
   addProduct("Dvotjedni probni paket (2-Week Trial)", pricing.intro.trialTwoWeek);
 
   // 4. Private Sessions
-  pricing.private.forEach((p: ProductInfo) => {
+  pricing.private.forEach((p: ProductPrice) => {
     addProduct(`Privatni sat joge (1 osoba) - ${formatDuration(p.duration, locale)}`, p.eur);
   });
 
   // 5. Duet Sessions
-  pricing.duet.forEach((p: ProductInfo) => {
+  pricing.duet.forEach((p: ProductPrice) => {
     addProduct(`Privatni sat joge za dvoje (Duet) - ${formatDuration(p.duration, locale)}`, p.eur);
   });
 
   // 6. Group Sessions
-  pricing.group.forEach((p: ProductInfo) => {
+  pricing.group.forEach((p: ProductPrice) => {
     addProduct(`Privatni grupni sat joge (Small-Group) - ${formatDuration(p.duration, locale)}`, p.eur);
   });
 
   // 7. Workshops
-  pricing.workshop.forEach((p: ProductInfo) => {
+  pricing.workshop.forEach((p: ProductPrice) => {
     addProduct(`Radionica (Workshop) - ${formatDuration(p.duration, locale)}`, p.eur);
   });
 
   // 8. Retreats
-  pricing.retreats.retreats.forEach((p: ProductInfo) => {
+  pricing.retreats.retreats.forEach((p: ProductPrice) => {
     addProduct(`${localeString(p.label, locale)}: ${p.name}`, p.eur);
   });
 
   // 9. Retreat Add-ons
   const retreatUpgrades = pricing.retreats.upgrades;
-  Object.values(retreatUpgrades).filter((product) => (product.upgrade)).forEach((p: ProductInfo) => {
+  Object.values(retreatUpgrades).filter((product) => (product.upgrade)).forEach((p: ProductPrice) => {
     if (p.eur <= 0) return;
     if(p.discountApply) {
       addProduct(`Retreat dodatak: ${p.name} (Paket popust - ${p.discountApply}%)`, discountedPrice(p).eur, "Paket / Popust uz Retreat", p.eur);

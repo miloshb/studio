@@ -1,0 +1,31 @@
+---
+// src/components/LocaleHtml.astro
+import { localeString } from "../data/i18n.ts";
+import type { LocalizedString, PublicLanguage, SupportedLocale } from "../data/i18n.ts";
+
+/**
+ * Resolves localized content and outputs as HTML with fallback to the default locale.
+ * @param text Localized text or string to resolve
+ * @param locale Language or supported locale to use
+ * @param br Whether to replace newlines with <br /> tags or wrap in <p></p> tags
+ * @returns Outputs localized HTML
+ * @see localeString
+ */
+interface Props {
+    text: LocalizedString | undefined,
+    locale: PublicLanguage | SupportedLocale,
+    br?: boolean,
+};
+const { text, locale, br = false } = Astro.props;
+const ls = localeString(text, locale);
+const lines = ls
+  .split("\n")
+  .map((line) => line.trim())
+  .filter(Boolean);
+---
+
+{br ? (
+  ls.replace(/\n/g, "<br />")
+) : (
+  lines.map((line) => <p>{line}</p>)
+)}

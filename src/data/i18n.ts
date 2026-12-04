@@ -46,7 +46,7 @@ function toLang(l: Language | SupportedLocale): Language {
  */
 export function localeString(
     text: LocalizedString | undefined,
-    locale: PublicLanguage | SupportedLocale
+    locale: PublicLanguage | SupportedLocale,
   ): string
 {
   if (!text) return "";

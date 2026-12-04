@@ -1,7 +1,7 @@
 ---
 // src/components/ScheduleGrid.astro
 import { scheduleData } from "../data/schedule.ts";
-import { TZ_STORE_KEY, debug } from "../data/config.ts";
+import { TZ_STORE_KEY, trace } from "../data/config.ts";
 import type { PublicLanguage } from "../data/i18n.ts";
 
 const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
@@ -54,7 +54,7 @@ const guideOffsets = GUIDE_TIMES
   .map(t => (t - firstMinute) - 1);
 
 // Helper function: convert start ID → absolute minute position
-const getStartMinutes = (id) => START_TIMES.find((t) => t.id === id).minutes;
+const getStartMinutes = (id: number) => START_TIMES?.find((t) => t.id === id)?.minutes;
 ---
 
 
@@ -85,7 +85,7 @@ const getStartMinutes = (id) => START_TIMES.find((t) => t.id === id).minutes;
 
       {CLASSES.filter((c) => c.day === day)
         .map((c) => {
-        const start = getStartMinutes(c.startId) - START_TIMES[0].minutes + headerMinutes;
+        const start = getStartMinutes(c.startId)! - START_TIMES[0].minutes + headerMinutes;
         const end = start + c.duration;
         const className = "_" + c.label.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
         return (
@@ -127,7 +127,7 @@ const getStartMinutes = (id) => START_TIMES.find((t) => t.id === id).minutes;
   </div>
 </div>
 
-{debug && (
+{trace && (
   <p>
     firstMinute: {firstMinute}<br />
     lastMinute: {lastMinute}<br />

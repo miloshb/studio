@@ -1,6 +1,6 @@
 ---
 // src/components/StudioImage.astro
-type SizeKey = "sm" | "md" | "lg" | "xl";
+import type { SizeKey } from "../data/types.ts";
 type AspectKey = "square" | "portrait" | "headshot" | "landscape" | undefined;
 interface Props {
   src: string;

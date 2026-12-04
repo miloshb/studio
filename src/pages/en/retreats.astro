@@ -3,8 +3,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
 import GalleryRandom from "../../components/GalleryRandom.astro";
+import LocaleHtml from "../../components/LocaleHtml.astro";
+import Product from "../../components/Product.astro";
 import { pricing } from "../../data/products.ts";
-import { localeString, type PublicLanguage } from "../../data/i18n.ts";
+import type { PublicLanguage } from "../../data/i18n.ts";
 
 const immersionImage = { src: "/images/classes/yoga-janu-sirsasana-400.webp", alt: "Janu Śirsāsana" };
 
@@ -28,18 +30,7 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
       thumbnail="lg"
       class="thumbnail-right"
     />
-    <p>
-      A week of practice, reflection, community, and renewal on the Dalmatian island of Brač.
-    </p>
-    <p>
-      The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.
-    </p>
-    <p>
-      The retreat includes seven days of guided programming and an eight-night stay. Optional arrival begins on Saturday, allowing time for travel and a relaxed transition into the week. Formal retreat programming begins on Sunday and concludes the following Saturday. Departure is on Sunday.
-    </p>
-    <p>
-      Shared stay and daily breakfast is included. Optional upgrades such as Wellness Suites and single-occupancy can be added based on availability.
-    </p>
+    <Product product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} />
     <p>
       <strong>Programming:</strong> 7 Full Days<br />
       <strong>Stay:</strong> 8 Nights Included (double occupancy w/ breakfast)<br />
@@ -49,7 +40,7 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
     </p>
   </section>
 
-  <section id="immersion">
+  <section id="advancedImmersion">
     <h2>Studio Sun & Sea Advanced Immersion</h2>
     <StudioImage
       src={immersionImage.src}
@@ -57,21 +48,7 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
       thumbnail="lg"
       class="thumbnail-right"
     />
-    <p>
-      A small-group experience intended for dedicated practitioners who wish to go deeper.
-    </p>
-    <p>
-      Advanced Immersion focuses on sustained practice, individual attention, thoughtful discussion, and integration. Group size is intentionally limited (six to eight participants) to preserve an intimate learning environment.
-    </p>
-    <p>
-      Including a six-night stay with arrival on Saturday, Advanced Immersion creates space for deeper exploration and reflection through five days of guided programming beginning on Sunday.
-    </p>
-    <p>
-      Participation requires an application and may not be appropriate for every student or stage of practice.
-    </p>
-    <p>
-      The Advanced Immersion may be attended as a standalone offering or, when available, as a continuation of the Studio Sun & Sea 7-Day Yoga Retreat. Retreat participants receive priority consideration and are eligible for continuation pricing when extending directly into the Advanced Immersion.
-    </p>
+    <Product product={pricing.retreats.retreats.find((p) => p.id === "advancedImmersion")} locale={lang} />
     <p>
       <strong>Programming:</strong> 5 Full Days<br />
       <strong>Stay:</strong> 6 Nights Included (double occupancy w/ breakfast)<br />
@@ -89,14 +66,14 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
     {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay")).map((product) => (
       <>
       <h4>{product.name}</h4>
-          <p>{localeString(product.description, lang)}</p>
+      <LocaleHtml text={product.summary? product.summary : product.description} locale={lang} />
       </>
     ))}
     <h3>Journey Options</h3>
     {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat")).map((product) => (
       <>
       <h4>{product.name}</h4>
-          <p>{localeString(product.description, lang)}</p>
+      <LocaleHtml text={product.summary? product.summary : product.description} locale={lang} />
       </>
     ))}
     <p>All upgrades subject to availability based on retreat capacity and must be reserved in advance.</p>
@@ -107,7 +84,6 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
     <p>
       Retreat programming is intentionally designed to balance structured practice, personal reflection, community connection, and unstructured time. While themes and content vary, most retreat days include the following elements:
     </p>
-
     <ul>
       <li>Morning guided meditation and mindfulness practice</li>
       <li>Breathwork (Prāṇāyāma)</li>
@@ -119,7 +95,6 @@ const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
       <li>Community discussions and shared learning</li>
       <li>Time for rest, walks, beach visits, and personal practice</li>
     </ul>
-
     <p>
       Open practice sessions provide opportunities to explore individual interests, ask questions, receive guidance, develop greater independence, and take personal ownership in your practice.
     </p>
