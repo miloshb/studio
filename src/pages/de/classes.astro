@@ -15,7 +15,7 @@ const addClassText: { t: string[]; a: string[] } = {
   a: [
     "Sag uns Bescheid, wenn du teilnehmen würdest",
     "Teile dein Interesse jederzeit mit uns",
-    "Wenn du sie im Wochenplan sehen möchtest, lass es uns wissen",
+    "Wenn du diese Klasse im Wochenplan sehen möchtest, lass es uns wissen",
   ],
 };
 const randomText = (texts: string[]) =>
@@ -26,8 +26,7 @@ const randomText = (texts: string[]) =>
   <h1>Kurse</h1>
 
   <!-- Classes that are on the schedule -->
-  {classEntries.filter(([, c]) => c.inventory !== 0)
-  .map(([id, c]) => (
+  {classEntries.map(([id, c]) => (
     <section id={id}>
       <h2><a href={`/de/schedule/#${id}`}>{c.name}</a></h2>
       {c.image && (
@@ -39,20 +38,18 @@ const randomText = (texts: string[]) =>
         />
       )}
       {localeHtml(c.description, "de")}
-      <p><a href="/de/schedule">Book a Class</a></p>
-    </section>
-  ))}
-
-  <!-- Classes that could be added to the schedule -->
-  {classEntries.filter(([, c]) => c.inventory === 0)
-  .map(([id, c]) => (
-    <section id={id}>
-      <h2><a href={`/de/schedule/#${id}`}>{c.name}</a></h2>
-      {localeHtml(c.description, "de")}
-      <p>
-        {randomText(addClassText.t)}
-        <a href={`/de/contact/?interest=${encodeURIComponent(id)}`}>{randomText(addClassText.a)}</a>.
-      </p>
+      {c.inventory === 0 ? (
+  <>{/* Classes that could be added to the schedule */}
+    <p>
+      {randomText(addClassText.t)}{" "}
+      <a href={`/de/contact/?interest=${encodeURIComponent(id)}`}>{randomText(addClassText.a)}</a>.
+    </p>
+  </>
+      ) : (
+  <>{/* Classes that are on the schedule */}
+    <p><a href={`/de/schedule/#${id}`}>Book a Class</a></p>
+  </>
+      )}
     </section>
   ))}
 

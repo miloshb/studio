@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
 import { studioClasses } from "../../data/products.ts";
-import { localeString } from "../../data/i18n.ts";
+import { localeHtml } from "../../data/i18n.ts";
 
 const classEntries = Object.entries(studioClasses);
 
@@ -24,9 +24,7 @@ const randomText = (texts: string[]) =>
 <BaseLayout lang="en" page="classes" title="Classes">
   <h1>Classes</h1>
 
-  <!-- Classes that are on the schedule -->
-  {classEntries.filter(([, c]) => c.inventory !== 0)
-  .map(([id, c]) => (
+  {classEntries.map(([id, c]) => (
     <section id={id}>
       <h2><a href={`/en/schedule/#${id}`}>{c.name}</a></h2>
       {c.image && (
@@ -37,23 +35,19 @@ const randomText = (texts: string[]) =>
           class={c.image.class}
         />
       )}
-      {localeString(c.description, "en").split("\n").map((p) => (
-        <p>{p.trim()}</p>
-      ))}
-      <p><a href="/en/schedule">Book a Class</a></p>
-    </section>
-  ))}
-
-  <!-- Classes that could be added to the schedule -->
-  {classEntries.filter(([, c]) => c.inventory === 0)
-  .map(([id, c]) => (
-    <section id={id}>
-      <h2><a href={`/en/schedule/#${id}`}>{c.name}</a></h2>
-      <p>{localeString(c.description, "en")}</p>
-      <p>
-        {randomText(addClassText.t)}
-        <a href={`/en/contact/?interest=${encodeURIComponent(id)}`}>{randomText(addClassText.a)}</a>.
-      </p>
+      {localeHtml(c.description, "en")}
+      {c.inventory === 0 ? (
+  <>{/* Classes that could be added to the schedule */}
+    <p>
+      {randomText(addClassText.t)}{" "}
+      <a href={`/en/contact/?interest=${encodeURIComponent(id)}`}>{randomText(addClassText.a)}</a>.
+    </p>
+  </>
+      ) : (
+  <>{/* Classes that are on the schedule */}
+    <p><a href={`/en/schedule/#${id}`}>Book a Class</a></p>
+  </>
+      )}
     </section>
   ))}
 
