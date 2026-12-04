@@ -46,12 +46,35 @@ function toLang(l: Language | SupportedLocale): Language {
  */
 export function localeString(
     text: LocalizedString | undefined,
-    locale: PublicLanguage | SupportedLocale
+    locale: PublicLanguage | SupportedLocale,
   ): string
 {
   if (!text) return "";
   if (typeof text === "string") return text;
   return text[toLang(locale)] || text[DEFAULT_LANG] || "";
+};
+
+/**
+ * Resolves localized content and outputs as HTML with fallback to the default locale.
+ * @param text Localized text or string to resolve
+ * @param locale Language or supported locale to use
+ * @param br Whether to replace newlines with <br /> tags or wrap in <p></p> tags
+ * @returns Localized HTML string, or an empty string if no text is provided.
+ * @see localeString
+ */
+export function localeHtml(
+    text: LocalizedString | undefined,
+    locale: PublicLanguage | SupportedLocale,
+    br: boolean = false,
+  ): string
+{
+  let html = localeString(text, locale);
+  if (br)
+    return html.replace(/\n/g, "<br />");
+  else
+    return html.split("\n").map((p) => (
+        "<p>{p.trim()}</p>"
+      )).join("\n");
 };
 
 /**

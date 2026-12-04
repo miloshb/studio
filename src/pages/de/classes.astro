@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StudioImage from "../../components/StudioImage.astro";
 import { studioClasses } from "../../data/products.ts";
-import { localeString } from "../../data/i18n.ts";
+import { localeHtml } from "../../data/i18n.ts";
 
 const classEntries = Object.entries(studioClasses);
 
@@ -18,6 +18,8 @@ const addClassText: { t: string[]; a: string[] } = {
     "Wenn du sie im Wochenplan sehen möchtest, lass es uns wissen",
   ],
 };
+const randomText = (texts: string[]) =>
+  texts[Math.floor(Math.random() * texts.length)];
 ---
 
 <BaseLayout lang="de" page="classes" title="Kurse">
@@ -36,9 +38,7 @@ const addClassText: { t: string[]; a: string[] } = {
           class={c.image.class}
         />
       )}
-      {localeString(c.description, "de").split("\n").map((p) => (
-        <p>{p.trim()}</p>
-      ))}
+      {localeHtml(c.description, "de")}
       <p><a href="/de/schedule">Book a Class</a></p>
     </section>
   ))}
@@ -48,10 +48,10 @@ const addClassText: { t: string[]; a: string[] } = {
   .map(([id, c]) => (
     <section id={id}>
       <h2><a href={`/de/schedule/#${id}`}>{c.name}</a></h2>
-      <p>{localeString(c.description, "de")}</p>
+      {localeHtml(c.description, "de")}
       <p>
-        {addClassText.t[Math.floor(Math.random() * addClassText.t.length)]}
-        <a href={`/de/contact/?interest=${encodeURIComponent(id)}`}>{addClassText.a[Math.floor(Math.random() * addClassText.a.length)]}</a>.
+        {randomText(addClassText.t)}
+        <a href={`/de/contact/?interest=${encodeURIComponent(id)}`}>{randomText(addClassText.a)}</a>.
       </p>
     </section>
   ))}
@@ -59,7 +59,7 @@ const addClassText: { t: string[]; a: string[] } = {
   <section class="next-steps">
     <h2>Kurs buchen</h2>
     <p>
-      Wenn du bereit bist, ein Kurs zu buchen, kannst du deinen Termin direkt über Mindbody auswählen.
+      Wenn du bereit bist, ein Kurs zu buchen, kannst du deinen Termin direkt auswählen.
     </p>
     <p>
       <a class="button" href="/de/schedule">Kurs buchen</a>

@@ -36,7 +36,7 @@ const sizeMap:Record<SizeKey,string> = {
 };
 
 if (thumbnail) {
-  const size:SizeKey = typeof thumbnail === "object" ? thumbnail : "md";
+  const size:SizeKey = typeof thumbnail === "string" ? thumbnail : "md";
   thumbnailClass = `thumbnail-${size}`
   finalSizes = sizeMap[size] ?? sizeMap.md;
   finalWidths = [400, 1080];

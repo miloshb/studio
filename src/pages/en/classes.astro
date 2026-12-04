@@ -17,6 +17,8 @@ const addClassText: { t: string[]; a: string[] } = {
     "Share your interest",
   ],
 };
+const randomText = (texts: string[]) =>
+  texts[Math.floor(Math.random() * texts.length)];
 ---
 
 <BaseLayout lang="en" page="classes" title="Classes">
@@ -49,8 +51,8 @@ const addClassText: { t: string[]; a: string[] } = {
       <h2><a href={`/en/schedule/#${id}`}>{c.name}</a></h2>
       <p>{localeString(c.description, "en")}</p>
       <p>
-        {addClassText.t[Math.floor(Math.random() * addClassText.t.length)]}
-        <a href={`/en/contact/?interest=${encodeURIComponent(id)}`}>{addClassText.a[Math.floor(Math.random() * addClassText.a.length)]}</a>.
+        {randomText(addClassText.t)}
+        <a href={`/en/contact/?interest=${encodeURIComponent(id)}`}>{randomText(addClassText.a)}</a>.
       </p>
     </section>
   ))}
@@ -58,7 +60,7 @@ const addClassText: { t: string[]; a: string[] } = {
   <section class="next-steps">
     <h2>Book a Class</h2>
     <p>
-      When you’re ready to schedule, you can book a class directly through Mindbody.
+      When you’re ready to schedule, you can book a class directly.
     </p>
     <p>
       <a class="button" href="/en/schedule">Book a Class</a>
