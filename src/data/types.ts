@@ -22,8 +22,7 @@ export interface Product {
   note?: string; // Product Note - internal use (e.g. availability, restrictions, clarifications)
   inventory?: number; // Optional Inventory count (actual number of units available for sale)
   capacity?: number; // Target capacity (people) for this class option (+2 for hard limit) (optional, default: unlimited)
-  duration?: number; // Duration: hours (or days) when <45; minutes when >=45 (optional, default: 60)
-  unpublished?: boolean; // Whether this class option is unpublished (not displayed on website) (optional, default: false)
+  unpublished?: boolean; // Whether this product is unpublished (not displayed on website) (optional, default: false)
   image?: StudioImage; // Product Image (optional, default: none)
 };
 
@@ -39,13 +38,23 @@ export interface ProductPrice extends Product, PriceData {
 /**
  * Combines Product metadata with pricing and purchase-mode flags.
  */
-export type ClassPrice = Omit<Product, "category" | "id"> & PriceData & {
+export interface ClassPrice extends Product, PriceData {
   category?: "class";
   validity?: number; // Validity in months (optional, default: 18)
   minCommit?: number; // Minimum commitment in months (optional, default: 1)
   rollover?: boolean; // Whether unused classes roll over to the next month (optional, default: false)
   recurring?: boolean; // Whether this class option is recurring (optional, default: false)
-//  discounts?: DiscountInfo; // Discounting rules
+};
+
+// Types of private services offered (1-on-1, pair, small group)
+export const SessionKeys = ["private", "duet", "group", "workshop"] as const;
+export type SessionKey = typeof SessionKeys[number];
+
+export interface SessionPrice extends Product {
+  category?: "class";
+  prices: PriceData[];
+  billingUnit: LocalizedString; // Billing unit for prices
+  private: boolean; // Whether this service is private or open (i.e. Workshop)
 };
 
 

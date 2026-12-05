@@ -3,10 +3,10 @@
 import PriceCell from "./PriceCell.astro";
 import { getLocaleFromUrl, formatDuration, localeString } from "../data/i18n.ts";
 import type { SupportedLocale } from "../data/i18n.ts";
-import type { ProductInfo } from "../data/types.ts";
+import type { PriceData } from "../data/currency.ts";
 
 interface Props {
-  rows: ProductInfo[];
+  rows: PriceData[];
   locale?: SupportedLocale;
   descLabel?: string;
   priceLabel?: string;

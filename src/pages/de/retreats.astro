@@ -5,7 +5,7 @@ import StudioImage from "../../components/StudioImage.astro";
 import GalleryRandom from "../../components/GalleryRandom.astro";
 import LocaleHtml from "../../components/LocaleHtml.astro";
 import Product from "../../components/Product.astro";
-import { pricing } from "../../data/pricing.ts";
+import { pricing } from "../../data/services/pricing.ts";
 import type { PublicLanguage } from "../../data/i18n.ts";
 
 const immersionImage = { src: "/images/classes/yoga-janu-sirsasana-400.webp", alt: "Janu Śirsāsana" };
@@ -119,7 +119,7 @@ const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
   <section class="next-steps">
     <h2>Weitere Informationen</h2>
     <p>
-      Retreat-Termine, <a href="/de/preise#retreats">Preise</a>, Aufenthaltsoptionen und Verfügbarkeiten variieren je nach Saison.
+      Retreat-Termine, <a href="/de/preise/#retreats">Preise</a>, Aufenthaltsoptionen und Verfügbarkeiten variieren je nach Saison.
     </p>
     <p>
       Wenn du mehr über ein kommendes Retreat oder eine Advanced Immersion erfahren möchtest, freuen wir uns auf deine Nachricht.

@@ -17,7 +17,8 @@ export interface PriceData {
   gbp?: number; // Price in GBP (optional, default: ~0.90 * EUR)
   calculate?: boolean; // Calculate USD and GBP values from EUR when set to true (default: false)
   billingUnit?: LocalizedString; // Billing unit for price (default: none)
-  discountApply?: number; // Discount (as %) to apply before displaying the price
+  discountApply?: number; // Discount (as %) to apply before displaying the price (default: 0)
+  duration?: number; // Duration: hours (or days) when <45; minutes when >=45 (no default)
 };
 const USD_FX = 1.20;
 const GBP_FX = 0.875;

@@ -1,11 +1,11 @@
-// src/data/products.ts
-import type { ProductPrice } from "./types.ts";
+// src/data/services/retreats.ts
+import type { ProductPrice } from "../types.ts";
 
-type RawProductPrice = Omit<ProductPrice, "id">;
+type RawRetreat = Omit<ProductPrice, "id">;
 /**
- * Product catalogue for Studio Sun & Sea.
+ * Product catalogue for Studio Sun & Sea. Excludes Studio Classes (see classes.ts) and Stays (see stays/rates.ts).
  */
-const rawProducts: Record<string, RawProductPrice> = {
+const rawRetreats: Record<string, RawRetreat> = {
   // STAY products
   "suite": {
     name: "Wellness Suite",
@@ -69,7 +69,7 @@ const rawProducts: Record<string, RawProductPrice> = {
     upgrade: true,
   },
 
-  // RETREAT products
+  // RETREAT add-ons
   "arrivalStay": {
     name: "Arrival Stay",
     category: "retreat",
@@ -273,11 +273,12 @@ const rawProducts: Record<string, RawProductPrice> = {
     standalone: true,
   },
 };
+
 // Inject ID into each product for easier reference and type safety
-export const products: Record<string, ProductPrice> = Object.fromEntries(
-  Object.entries(rawProducts).map(([id, product]) => [
+export const retreats: Record<string, ProductPrice> = Object.fromEntries(
+  Object.entries(rawRetreats).map(([id, product]) => [
     id,
     { ...product, id },
   ])
 );
-export type ProductKey = keyof typeof products;
+export type RetreatKey = keyof typeof retreats;

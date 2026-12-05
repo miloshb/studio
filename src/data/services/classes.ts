@@ -1,14 +1,13 @@
-// src/data/classes.ts
-import type { Product } from "./types.ts";
+// src/data/services/classes.ts
+import type { Product } from "../types.ts";
 
-type RawProduct = Omit<Product, "id">;
+type RawProduct = Omit<Product, "id" | "category">;
 /**
  * Class catalogue for Studio Sun & Sea.
  */
-export const studioClasses: Record<string, RawProduct> = {
+const rawClasses: Record<string, RawProduct> = {
   "foundational": {
     name: "Kunga Yoga Flow",
-    category: "class",
     summary: {
       en: "Breath-led, calm, and focused movement. Accessible yet challenging, alignment-based practice that meets you where you are.",
       de: "Atemgeführt, ruhig und fokussiert. Eine zugängliche, aber dennoch fordernde Praxis, die auf Ausrichtung basiert und Sie dort abholt, wo Sie gerade stehen.",
@@ -30,10 +29,13 @@ export const studioClasses: Record<string, RawProduct> = {
       class: "thumbnail-right",
     },
   },
-  "26+2": {
-    name: "26+2",
-    category: "class",
+  "26+2-hot": {
+    name: "Hot 26+2",
     inventory: 0, // Not currently on the schedule (but may be offered in the future)
+    summary: {
+      en: "Traditional hot yoga sequence of 26 postures and 2 breathing exercises. Offered in 60-minute (Express) and 90-minute (Classic) formats.",
+      de: "Traditionelle heiße Yoga Abfolge von 26 Haltungen und 2 Atemübungen. Angeboten als 60-minütige (Express) und 90-minütige (Classic) Variante.",
+    },
     description: {
       en: "A steady, meditative practice following the classic 26 postures and 2 breathing exercises.",
       de: "Eine ruhige, meditative Praxis basierend auf den klassischen 26 Haltungen und 2 Atemübungen.",
@@ -41,13 +43,12 @@ export const studioClasses: Record<string, RawProduct> = {
     },
     detail: {
       en: "Heated to 38°C with 40% humidity. Offered in 90-minute (Classic) and 60-minute (Express) formats.",
-      de: "Unterrichtet bei 38 °C und 40 % Luftfeuchtigkeit. Angeboten im 90-Minuten- (Classic) und 60-Minuten-Format (Express).",
-      hr: "Sat se održava na 38 °C i 40 % vlažnosti zraka. Dostupno u 90-minutnom (Classic) i 60-minutnom (Express) formatu.",
+      de: "Unterrichtet bei 38°C und 40% Luftfeuchtigkeit. Angeboten im 90-Minuten- (Classic) und 60-Minuten-Format (Express).",
+      hr: "Sat se održava na 38°C i 40% vlažnosti zraka. Dostupno u 90-minutnom (Classic) i 60-minutnom (Express) formatu.",
     },
   },
   "26+2-non-heated": {
     name: "26+2 (Non-Heated)",
-    category: "class",
     summary: {
       en: "A steady, meditative sequence of 26 postures and 2 breathing exercises, taught without added heat. Offered in 60-minute (Express) and 90-minute (Classic) formats.",
       de: "Eine stabile, meditative Abfolge von 26 Haltungen und 2 Atemübungen, unterrichtet ohne zusätzliche Wärme. Angeboten als 60-minütige (Express) und 90-minütige (Classic) Variante.",
@@ -71,7 +72,6 @@ export const studioClasses: Record<string, RawProduct> = {
   },
   "yin": {
     name: "Yin / Restorative",
-    category: "class",
     inventory: 0, // Not currently on the schedule (but may be offered in the future)
     description: {
       en: "A slow, grounding, deeply supportive practice. Long-held, prop-supported postures invite gentle release, deep relaxation, and nervous system restoration.",
@@ -81,7 +81,6 @@ export const studioClasses: Record<string, RawProduct> = {
   },
   "barre": {
     name: "Barre",
-    category: "class",
     inventory: 0, // Not currently on the schedule (but may be offered in the future)
     description: {
       en: "Strength, alignment, rhythm, and mindful conditioning. Low-impact, ballet-inspired movements build deep core stability, endurance, and graceful posture.",
@@ -91,7 +90,6 @@ export const studioClasses: Record<string, RawProduct> = {
   },
   "meditation": {
     name: "Meditation",
-    category: "class",
     inventory: 0, // Not currently on the schedule (but may be offered in the future)
     description: {
       en: "A quiet, guided space to settle, breathe, and reconnect. Explore simple breath awareness and stillness techniques to calm the mind and carry clarity into daily life.",
@@ -100,3 +98,11 @@ export const studioClasses: Record<string, RawProduct> = {
     },
   },
 };
+
+// Inject ID and category into each class for easier reference and type safety
+export const studioClasses: Record<string, Product> = Object.fromEntries(
+  Object.entries(rawClasses).map(([id, product]) => [
+    id,
+    { ...product, id, category: "class" },
+  ])
+);

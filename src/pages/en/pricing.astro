@@ -4,14 +4,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
-import { pricing } from "../../data/pricing.ts";
+import { pricing } from "../../data/services/pricing.ts";
 
 const scheduledClasses = [
-    { label: "Single Class (60-90 minutes)", ...pricing.class.single },
-    { label: "Unlimited Week (one-time)", eur: pricing.intro.trialWeek },
-    { label: "Unlimited 2-Week Pass (one-time)", eur: pricing.intro.trialTwoWeek },
-    { label: "Unlimited Monthly Subscription (recurring)", ...pricing.membership.unlimitedMonthly },
-  ];
+  { ...pricing.class.single },
+  { ...pricing.intro.trialWeek },
+  { ...pricing.intro.trialTwoWeek },
+  { ...pricing.membership.monthlyUnlimited },
+];
 ---
 
 <BaseLayout lang="en" page="pricing" title="Pricing">
@@ -59,37 +59,37 @@ const scheduledClasses = [
   <!-- Private One-to-One Sessions -->
   <section id="private">
     <h2>Private Sessions — One-to-One</h2>
-    <PriceTable rows={pricing.private} />
+    <PriceTable rows={pricing.sessions.private.prices} />
     <p>
       Learn more about one-to-one private sessions on the
-      <a href="/en/private#one-to-one">Private Yoga</a> page.
+      <a href="/en/private/#private">Private Yoga</a> page.
     </p>
   </section>
 
   <!-- Duet Sessions -->
   <section id="duet">
     <h2>Duet Private Sessions — Paired Practice</h2>
-    <PriceTable rows={pricing.duet} priceLabel="Price (for 2 students)"/>
+    <PriceTable rows={pricing.sessions.duet.prices} priceLabel="Price (for 2 students)"/>
     <p>
       Learn more about duet private sessions on the
-      <a href="/en/private#duet">Private Yoga</a> page.
+      <a href="/en/private/#duet">Private Yoga</a> page.
     </p>
   </section>
 
   <!-- Small-Group Sessions -->
   <section id="group">
     <h2>Small-Group Private Sessions — Up to 4 Students</h2>
-    <PriceTable rows={pricing.group} priceLabel="Price (up to 4 students)"/>
+    <PriceTable rows={pricing.sessions.group.prices} priceLabel="Price (up to 4 students)"/>
     <p>
       Learn more about small-group private sessions on the
-      <a href="/en/private#small-group">Private Yoga</a> page.
+      <a href="/en/private/#group">Private Yoga</a> page.
     </p>
   </section>
 
   <!-- Workshops -->
   <section id="workshops">
     <h2>Workshops</h2>
-    <PriceTable rows={pricing.workshop} />
+    <PriceTable rows={pricing.sessions.workshop.prices} />
     <p>
       Learn more about workshop structure and themes on the
       <a href="/en/workshops">Workshops</a> page.

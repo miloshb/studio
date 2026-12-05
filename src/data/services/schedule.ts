@@ -1,8 +1,8 @@
-// src/data/schedule.ts
+// src/data/services/schedule.ts
 /**
  * Type definitions for class schedule display.
  */
-import type { LangString } from "./i18n.ts";
+import type { LangString } from "../i18n.ts";
 
 export interface StartTime {
   id: number;          // e.g. 830 or 1030
