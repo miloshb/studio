@@ -33,6 +33,7 @@ export const studioClasses: Record<string, RawProduct> = {
   "26+2": {
     name: "26+2",
     category: "class",
+    inventory: 0, // Not currently on the schedule (but may be offered in the future)
     description: {
       en: "A steady, meditative practice following the classic 26 postures and 2 breathing exercises.",
       de: "Eine ruhige, meditative Praxis basierend auf den klassischen 26 Haltungen und 2 Atemübungen.",
