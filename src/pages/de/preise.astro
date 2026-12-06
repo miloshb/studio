@@ -21,7 +21,7 @@ const geplanteKurse = [
   <!-- Schnupperangebote -->
   <section id="intro">
     <h2>Schnupperangebote</h2>
-    <PriceTable rows={angebote} rowLabelOverride descHeader="Angebot" />
+    <PriceTable rows={angebote} rowLabelOverride descHeader="Angebot" billingUnitDisplay="label" />
     <p>
       Die Schnupperangebote sind einmalig pro Person buchbar und ideal, um Studio Sun & Sea kennenzulernen.
     </p>
@@ -46,7 +46,7 @@ const geplanteKurse = [
   <!-- Geplante Kurse -->
   <section id="classes">
     <h2>Geplante Kurse</h2>
-    <PriceTable rows={geplanteKurse} rowLabelOverride descHeader="Kurstyp" />
+    <PriceTable rows={geplanteKurse} rowLabelOverride descHeader="Kurstyp" billingUnitDisplay="label" />
     <p>
       Mehr über die geplanten Kurse findest du auf der Seite
       <a href="/de/classes">Kurse</a>.
@@ -124,9 +124,9 @@ const geplanteKurse = [
     <p>
       Der Yoga Retreat von Studio Sun & Sea ist darauf ausgelegt, Raum fernab des Alltags zu schaffen. Durch tägliche Yoga-Praxis, geführte Übungen, Zeit für Ruhe, gemeinschaftliche Mahlzeiten und persönliche Reflexion werden die Teilnehmer eingeladen, sich wieder mit sich selbst zu verbinden und ihre Beziehung zur Praxis zu vertiefen.
     </p>
-    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitWithPrice={true} />
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitWithPrice={true} />
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitWithPrice={true} />
+    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitDisplay="price" />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitDisplay="price" />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitDisplay="price" />
     <p>
       Entdecke den Raum, deine Yoga-Praxis zu vertiefen und wieder in Verbindung mit dir selbst zu kommen bei einem unserer <a href="/de/retreats">Yoga Retreats</a>.
     </p>

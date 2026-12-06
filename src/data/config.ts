@@ -17,6 +17,9 @@ export const logInfo = (...args: unknown[]) => {
 export const logDebug = (...args: unknown[]) => {
   debug && console.log("DEBUG: ", ...args);
 };
+export const logTrace = (...args: unknown[]) => {
+  trace && console.log("TRACE: ", ...args);
+};
 
 export const jadranska33: GeoLocation = {
   street: "Jadranska 33",

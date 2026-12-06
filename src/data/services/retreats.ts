@@ -150,7 +150,7 @@ const rawRetreats: Record<string, RawRetreat> = {
   "advancedImmersion": {
     name: "Advanced Immersion",
     label: {
-      en: "5-day program",
+      en: "Advanced Immersion",
       hr: "Petodnevni Yoga Retreat (Brač)",
     },
     category: "retreat",
@@ -189,7 +189,7 @@ const rawRetreats: Record<string, RawRetreat> = {
   "coreRetreat": {
     name: "7-Day Yoga Retreat",
     label: {
-      en: "7-day program",
+      en: "7-Day Yoga Retreat",
       hr: "Sedmodnevni Yoga Retreat (Brač)",
     },
     category: "retreat",

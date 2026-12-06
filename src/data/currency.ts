@@ -3,7 +3,7 @@
  * Multi-Currency utilities and data types.
  */
 import type { SupportedLocale, LocalizedString } from "./i18n.ts";
-import { logDebug, logInfo } from "./config.ts"
+import { logDebug, logTrace } from "./config.ts"
 
 //-----------------
 // DATA TYPES
@@ -147,34 +147,34 @@ export function formatMultiCurrency(
   let gbp: number | undefined;
   let locale: SupportedLocale;
 
-  logDebug("a =", a);
-  logDebug("b =", b);
-  logDebug("c =", c);
-  logDebug("d =", d);
+  logTrace("a =", a);
+  logTrace("b =", b);
+  logTrace("c =", c);
+  logTrace("d =", d);
   if (typeof b !== "number" && a !== null) {
     if (typeof a === "number") {
       // Case 3: (eur, locale)
-      logDebug("Case 3: (eur, locale)");
+      logTrace("Case 3: (eur, locale)");
       eur = a as number;
     } else { // a is PriceData
       // Case 1: (p, locale)
-      logDebug("Case 1: (p, locale)");
+      logTrace("Case 1: (p, locale)");
       const p = a as PriceData;
       ({ eur, usd, gbp } = discountedPrice(p));
     }
     locale = b as SupportedLocale;
   } else {
     // Case 2: (eur, usd, gbp, locale)
-    logDebug("Case 2: (eur, usd, gbp, locale)");
+    logTrace("Case 2: (eur, usd, gbp, locale)");
     eur = a as number;
     usd = b as number;
     gbp = c as number;
     locale = d as SupportedLocale;
   }
-  logInfo("eur =", eur);
-  logInfo("usd =", usd);
-  logInfo("gbp =", gbp);
-  logInfo("locale =", locale);
+  logDebug("eur =", eur);
+  logDebug("usd =", usd);
+  logDebug("gbp =", gbp);
+  logDebug("locale =", locale);
   return [
     formatCurrency(eur, "EUR", locale),
     formatCurrency(usd, "USD", locale),

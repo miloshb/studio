@@ -20,7 +20,7 @@ const scheduledClasses = [
   <!-- Scheduled Classes -->
   <section id="classes">
     <h2>Scheduled Classes</h2>
-    <PriceTable rows={scheduledClasses} rowLabelOverride descHeader="Option" />
+    <PriceTable rows={scheduledClasses} rowLabelOverride descHeader="Option" billingUnitDisplay="label" />
     <p>
       The one-time unlimited passes are ideal for exploring Studio Sun & Sea and experiencing the full rhythm of practice. Designed for new students, each one-time pass can be purchased once per person.
     </p>
@@ -102,9 +102,9 @@ const scheduledClasses = [
     <p>
       The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.
     </p>
-    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitWithPrice={true} />
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitWithPrice={true} />
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitWithPrice={true} />
+    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitDisplay="price" />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitDisplay="price" />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitDisplay="price" />
     <p>
       Learn more about how to expand and enhance your journey with one of our
       <a href="/en/retreats">Yoga Retreats</a>.

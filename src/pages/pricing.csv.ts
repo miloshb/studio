@@ -5,7 +5,7 @@ import type { ClassPrice, ProductPrice, SessionPrice } from "../data/types.ts";
 import type { SupportedLocale } from "../data/i18n.ts";
 import { DEFAULT_LANG, formatDuration, localeString } from "../data/i18n.ts";
 import { formatMultiCurrency, discountedPrice } from "../data/currency.ts";
-import { company } from "../data/config.ts";
+import { company, logDebug } from "../data/config.ts";
 import { pricing } from "../data/services/pricing.ts";
 
 const locale: SupportedLocale = "hr-HR";
@@ -58,6 +58,7 @@ function extractRows(): CsvRow[] {
     specialSale: string = "",
     anchorPriceEur?: number,
   ) => {
+    logDebug("addProduct Title=", title);
     rows.push({
       naziv: title,
       maloprodajna_cijena_eur: formatMultiCurrency(eur, locale)[0],
@@ -71,9 +72,9 @@ function extractRows(): CsvRow[] {
   ) => {
     const label = localeString(price.label, locale);
     const sublabel = `${price.name || localeString(price.label, DEFAULT_LANG)}`;
-    price.validity ? sublabel.concat(` - ${price.validity} ${validityUnit}`) : "";
+    const validityLabel = price.validity ? ` - ${price.validity} ${validityUnit}` : "";
     addProduct(
-      `${label} (${sublabel})`,
+      `${label} (${sublabel}${validityLabel})`,
       price.eur);
   };
 

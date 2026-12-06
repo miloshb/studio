@@ -11,9 +11,9 @@ interface Props {
   descHeader?: string;
   priceHeader?: string;
   rowLabelOverride?: boolean;
-  billingUnitWithPrice?: boolean;
+  billingUnitDisplay?: "label" | "price" | "both" | "none";
 }
-const { rows, locale: localeOverride, descHeader, priceHeader, rowLabelOverride = false, billingUnitWithPrice = false } = Astro.props;
+const { rows, locale: localeOverride, descHeader, priceHeader, rowLabelOverride = false, billingUnitDisplay } = Astro.props;
 
 const currentLocale = localeOverride || getLocaleFromUrl(Astro.url);
 const descHeading = descHeader || (currentLocale === "de-DE" ? "Dauer" : "Duration");
@@ -36,11 +36,11 @@ const priceHeading = priceHeader || (currentLocale === "de-DE" ? "Preis" : "Pric
         <tr>
           <td>
             {rowLabel}
-            {!billingUnitWithPrice && row.billingUnit && (
+            {billingUnitDisplay === "label" && row.billingUnit && (
               <span class="billing-unit">({localeString(row.billingUnit, currentLocale)})</span>
             )}
           </td>
-          <PriceCell prices={row} locale={currentLocale} displayBillingUnit={billingUnitWithPrice} />
+          <PriceCell prices={row} locale={currentLocale} displayBillingUnit={billingUnitDisplay === "price" || billingUnitDisplay === "both"} />
       </tr>
       );
     })}
