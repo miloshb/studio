@@ -3,6 +3,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScheduleGrid from "../../components/ScheduleGrid.astro";
 import { company } from "../../data/config.ts";
+import { studioClasses } from "../../data/services/classes.ts";
+import LocaleHtml from "../../components/LocaleHtml.astro";
+
+const classEntries = Object.entries(studioClasses);
 ---
 
 <BaseLayout lang="de" page="scheduleOverview" title="Wochenrhythmus">
@@ -25,17 +29,14 @@ import { company } from "../../data/config.ts";
   <section>
     <h2>Kursarten</h2>
 
-    <h3><a href="/de/schedule/#foundational">Kunga Yoga Flow</a></h3>
-    <p>
-      Atemgeführt, ruhig und fokussiert. Eine zugängliche, aber dennoch fordernde Praxis, die auf Ausrichtung basiert und Sie dort abholt, wo Sie gerade stehen.
-      Mehr dazu auf der <a href="/de/classes/#foundational">Kursseite</a>.
-    </p>
-
-    <h3><a href="/de/schedule/#26+2">26+2 (Non-Heated)</a></h3>
-    <p>
-      Eine stabile, meditative Abfolge von 26 Haltungen und 2 Atemübungen, unterrichtet ohne zusätzliche Wärme. Angeboten als 60-minütige (Express) und 90-minütige (Classic) Variante.
-      Mehr dazu auf der <a href="/de/classes/#26+2">Kursseite</a>.
-    </p>
+    {classEntries.filter(([id, c]) => c.inventory !== 0)
+      .map(([id, c]) => (
+      <h3><a href={`/de/schedule/#${id}`}>{c.name}</a></h3>
+      <p>
+        <LocaleHtml text={c.summary} locale="de" br/>
+        Mehr dazu auf der <a href={`/de/classes/#${id}`}>Kursseite</a>.
+      </p>
+    ))}
 
     <h3>Gestalten Sie den Stundenplan mit</h3>
     <p>

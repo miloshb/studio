@@ -3,6 +3,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScheduleGrid from "../../components/ScheduleGrid.astro";
 import { company } from "../../data/config.ts";
+import { studioClasses } from "../../data/services/classes.ts";
+import LocaleHtml from "../../components/LocaleHtml.astro";
+
+const classEntries = Object.entries(studioClasses);
 ---
 
 <BaseLayout lang="en" page="scheduleOverview" title="Schedule Overview">
@@ -22,17 +26,14 @@ import { company } from "../../data/config.ts";
   <section>
     <h2>Class Types</h2>
 
-    <h3><a href="/en/schedule/#foundational">Kunga Yoga Flow</a></h3>
-    <p>
-      Breath-led, calm, and focused movement. Accessible yet challenging, alignment-based practice that meets you where you are.
-      Full description on the <a href="/en/classes/#foundational">Classes</a> page.
-    </p>
-
-    <h3><a href="/en/schedule/#26+2">26+2 (Non-Heated)</a></h3>
-    <p>
-      A steady, meditative sequence of 26 postures and 2 breathing exercises, taught without added heat. Offered in 60-minute (Express) and 90-minute (Classic) formats.
-      Full description on the <a href="/en/classes/#26+2">Classes</a> page.
-    </p>
+    {classEntries.filter(([id, c]) => c.inventory !== 0)
+      .map(([id, c]) => (
+      <h3><a href={`/en/schedule/#${id}`}>{c.name}</a></h3>
+      <p>
+        <LocaleHtml text={c.summary} locale="en" br/>
+        Full description on the <a href={`/en/classes/#${id}`}>Classes</a> page.
+      </p>
+    ))}
 
     <h3>Help Shape the Schedule</h3>
     <p>

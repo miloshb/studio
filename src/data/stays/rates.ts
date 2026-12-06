@@ -1,4 +1,4 @@
-// src/data/stays/rates/index.ts
+// src/data/stays/rates.ts
 import type { RateConfig } from "./unitTypes.ts";
 
 /**

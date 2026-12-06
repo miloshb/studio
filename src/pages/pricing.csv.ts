@@ -1,11 +1,12 @@
 // src/pages/pricing.csv.ts
 import type { APIRoute } from "astro";
-import type { ProductPrice } from "../data/types.ts";
+import type { PriceData } from "../data/currency.ts";
+import type { ClassPrice, ProductPrice, SessionPrice } from "../data/types.ts";
 import type { SupportedLocale } from "../data/i18n.ts";
-import { formatDuration, localeString } from "../data/i18n.ts";
+import { DEFAULT_LANG, formatDuration, localeString } from "../data/i18n.ts";
 import { formatMultiCurrency, discountedPrice } from "../data/currency.ts";
-import { company } from "../data/config.ts";
-import { pricing } from "../data/products.ts";
+import { company, logDebug } from "../data/config.ts";
+import { pricing } from "../data/services/pricing.ts";
 
 const locale: SupportedLocale = "hr-HR";
 /**
@@ -40,6 +41,14 @@ type CsvRow = {
   [K in (typeof csvHeaders)[number]]: string;
 };
 
+// LABELS
+const validityUnit = "mjeseci"; // Croatian for "months"
+const rl = {
+  addon: "Retreat dodatak",
+  discount: "Paket popust",
+  posebni_oblik_prodaje: "Paket / Popust uz Retreat",
+};
+
 function extractRows(): CsvRow[] {
   const rows: CsvRow[] = [];
 
@@ -47,8 +56,9 @@ function extractRows(): CsvRow[] {
     title: string,
     eur: number,
     specialSale: string = "",
-    anchorPriceEur?: number
+    anchorPriceEur?: number,
   ) => {
+    logDebug("addProduct Title=", title);
     rows.push({
       naziv: title,
       maloprodajna_cijena_eur: formatMultiCurrency(eur, locale)[0],
@@ -57,39 +67,45 @@ function extractRows(): CsvRow[] {
     });
   };
 
+  const addPrice = (
+    price: ClassPrice,
+  ) => {
+    const label = localeString(price.label, locale);
+    const sublabel = `${price.name || localeString(price.label, DEFAULT_LANG)}`;
+    const validityLabel = price.validity ? ` - ${price.validity} ${validityUnit}` : "";
+    addProduct(
+      `${label} (${sublabel}${validityLabel})`,
+      price.eur);
+  };
+
+  const addSession = (
+    session: SessionPrice,
+  ) => {
+    const label = localeString(session.label, locale);
+    session.prices.forEach((p: PriceData) => {
+      addProduct(`${label}: ${formatDuration(p.duration, locale)}`, p.eur);
+    });
+  };
+
+
   // 1. Single & Pack Classes
-  addProduct("Jednokratni sat joge (Single Class)", pricing.class.single.eur);
-  addProduct(
-    `Paket 10 satova joge (10-Class Pass - ${pricing.class.tenPack.validity} mjeseci)`,
-    pricing.class.tenPack.eur
-  );
+  Object.values(pricing.class).filter((p) => p.unpublished !== true).forEach((p: ClassPrice) => {
+    addPrice(p);
+  });
 
   // 2. Memberships
-  addProduct("Mjesečna članarina - Neograničeno (Unlimited Monthly)", pricing.membership.unlimitedMonthly.eur);
+  Object.values(pricing.membership).filter((p) => p.unpublished !== true).forEach((p: ClassPrice) => {
+    addPrice(p);
+  });
 
   // 3. Intro / Trial Passes
-  addProduct("Probni sat (Trial Class)", pricing.intro.trialClass);
-  addProduct("Probni tjedan (Trial Week)", pricing.intro.trialWeek);
-  addProduct("Dvotjedni probni paket (2-Week Trial)", pricing.intro.trialTwoWeek);
-
-  // 4. Private Sessions
-  pricing.private.forEach((p: ProductPrice) => {
-    addProduct(`Privatni sat joge (1 osoba) - ${formatDuration(p.duration, locale)}`, p.eur);
+  Object.values(pricing.intro).filter((p) => p.unpublished !== true).forEach((p: ClassPrice) => {
+    addPrice(p);
   });
 
-  // 5. Duet Sessions
-  pricing.duet.forEach((p: ProductPrice) => {
-    addProduct(`Privatni sat joge za dvoje (Duet) - ${formatDuration(p.duration, locale)}`, p.eur);
-  });
-
-  // 6. Group Sessions
-  pricing.group.forEach((p: ProductPrice) => {
-    addProduct(`Privatni grupni sat joge (Small-Group) - ${formatDuration(p.duration, locale)}`, p.eur);
-  });
-
-  // 7. Workshops
-  pricing.workshop.forEach((p: ProductPrice) => {
-    addProduct(`Radionica (Workshop) - ${formatDuration(p.duration, locale)}`, p.eur);
+  // 4-7. Sessions (Private, Duet, Group, Workshop)
+  Object.values(pricing.sessions).filter((p) => p.unpublished !== true).forEach((p: SessionPrice) => {
+    addSession(p);
   });
 
   // 8. Retreats
@@ -102,36 +118,13 @@ function extractRows(): CsvRow[] {
   Object.values(retreatUpgrades).filter((product) => (product.upgrade)).forEach((p: ProductPrice) => {
     if (p.eur <= 0) return;
     if(p.discountApply) {
-      addProduct(`Retreat dodatak: ${p.name} (Paket popust - ${p.discountApply}%)`, discountedPrice(p).eur, "Paket / Popust uz Retreat", p.eur);
+      addProduct(`${rl.addon}: ${p.name} (${rl.discount} - ${p.discountApply}%)`, discountedPrice(p).eur, rl.posebni_oblik_prodaje, p.eur);
     } else {
-      addProduct(`Retreat dodatak: ${p.name} (${localeString(p.billingUnit, locale)})`, p.eur);
+      addProduct(`${rl.addon}: ${p.name} (${localeString(p.billingUnit, locale)})`, p.eur);
     }
   });
-
-  // if (retreats.coreRetreat) {
-  //   addProduct("7-Dnevni Yoga Retreat (Brač)", retreats.coreRetreat.eur);
-  // }
-  // if (retreats.advancedImmersion) {
-  //   addProduct("Intenziv-Immersion 5-Dnevni Program (Advanced Immersion)", retreats.advancedImmersion.eur);
-  // }
-  // if (retreatUpgrades.suite) {
-  //   addProduct("Nadogradnja: Wellness Suite (Per booking)", retreatUpgrades.suite.eur);
-  // }
-  // if (retreats.residence) {
-  //   addProduct("Nadogradnja: Wellness Residence (Po osobi, min 3)", retreats.residence.eur);
-  // }
-  // if (retreatUpgrades.singleOccupancy) {
-  //   addProduct("Nadogradnja: Jednokrevetna (Single Occupancy)", retreatUpgrades.singleOccupancy.eur);
-  // }
-  // if (retreatUpgrades.arrivalStay) {
-  //   addProduct("Dodatna noć: Raniji dolazak (Arrival Stay - per night)", retreatUpgrades.arrivalStay.eur);
-  // }
-  // if (retreatUpgrades.integrationStay) {
-  //   addProduct("Dodatna noć: Integracijski boravak (Integration Stay - per night)", retreatUpgrades.integrationStay.eur);
-  // }
-
   return rows;
-}
+};
 
 export const GET: APIRoute = async () => {
   const rows = extractRows();
