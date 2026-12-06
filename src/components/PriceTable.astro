@@ -8,15 +8,16 @@ import type { PriceData } from "../data/currency.ts";
 interface Props {
   rows: PriceData[];
   locale?: SupportedLocale;
-  descLabel?: string;
-  priceLabel?: string;
+  descHeader?: string;
+  priceHeader?: string;
   rowLabelOverride?: boolean;
+  billingUnitWithPrice?: boolean;
 }
-const { rows, locale: localeOverride, descLabel, priceLabel, rowLabelOverride = false } = Astro.props;
+const { rows, locale: localeOverride, descHeader, priceHeader, rowLabelOverride = false, billingUnitWithPrice = false } = Astro.props;
 
 const currentLocale = localeOverride || getLocaleFromUrl(Astro.url);
-const descHeading = descLabel || (currentLocale === "de-DE" ? "Dauer" : "Duration");
-const priceHeading = priceLabel || (currentLocale === "de-DE" ? "Preis" : "Price");
+const descHeading = descHeader || (currentLocale === "de-DE" ? "Dauer" : "Duration");
+const priceHeading = priceHeader || (currentLocale === "de-DE" ? "Preis" : "Price");
 ---
 
 <table>
@@ -29,12 +30,17 @@ const priceHeading = priceLabel || (currentLocale === "de-DE" ? "Preis" : "Price
   <tbody>
     {rows.map((row) => {
       const rowLabel = rowLabelOverride ?
-        (row.name ? row.name : localeString(row.label, currentLocale)) :
+        (row.label ? localeString(row.label, currentLocale) : row.name) :
         formatDuration(row.duration, currentLocale);
       return (
         <tr>
-          <td>{rowLabel}</td>
-          <PriceCell prices={row} locale={currentLocale} />
+          <td>
+            {rowLabel}
+            {!billingUnitWithPrice && row.billingUnit && (
+              <span class="billing-unit">({localeString(row.billingUnit, currentLocale)})</span>
+            )}
+          </td>
+          <PriceCell prices={row} locale={currentLocale} displayBillingUnit={billingUnitWithPrice} />
       </tr>
       );
     })}

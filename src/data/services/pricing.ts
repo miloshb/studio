@@ -236,7 +236,7 @@ export const pricing: {
       label: {
         en: "Workshop",
         de: "Workshop",
-        hr: "Radionica",
+        hr: "Radionica (Workshop)",
       },
       billingUnit: {
         en: "per person",

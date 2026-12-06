@@ -41,6 +41,14 @@ type CsvRow = {
   [K in (typeof csvHeaders)[number]]: string;
 };
 
+// LABELS
+const validityUnit = "mjeseci"; // Croatian for "months"
+const rl = {
+  addon: "Retreat dodatak",
+  discount: "Paket popust",
+  posebni_oblik_prodaje: "Paket / Popust uz Retreat",
+};
+
 function extractRows(): CsvRow[] {
   const rows: CsvRow[] = [];
 
@@ -61,8 +69,11 @@ function extractRows(): CsvRow[] {
   const addPrice = (
     price: ClassPrice,
   ) => {
+    const label = localeString(price.label, locale);
+    const sublabel = `${price.name || localeString(price.label, DEFAULT_LANG)}`;
+    price.validity ? sublabel.concat(` - ${price.validity} ${validityUnit}`) : "";
     addProduct(
-      `${localeString(price.label, locale)} (${price.name || localeString(price.label, DEFAULT_LANG)})`,
+      `${label} (${sublabel})`,
       price.eur);
   };
 
@@ -71,17 +82,15 @@ function extractRows(): CsvRow[] {
   ) => {
     const label = localeString(session.label, locale);
     session.prices.forEach((p: PriceData) => {
-      addProduct(`${label} - ${formatDuration(p.duration, locale)}`, p.eur);
+      addProduct(`${label}: ${formatDuration(p.duration, locale)}`, p.eur);
     });
   };
 
 
   // 1. Single & Pack Classes
-  addPrice(pricing.class.single);
-  addProduct(
-    `Paket 10 satova joge (10-Class Pass - ${pricing.class.tenPack.validity} mjeseci)`,
-    pricing.class.tenPack.eur
-  );
+  Object.values(pricing.class).filter((p) => p.unpublished !== true).forEach((p: ClassPrice) => {
+    addPrice(p);
+  });
 
   // 2. Memberships
   Object.values(pricing.membership).filter((p) => p.unpublished !== true).forEach((p: ClassPrice) => {
@@ -94,7 +103,7 @@ function extractRows(): CsvRow[] {
   });
 
   // 4-7. Sessions (Private, Duet, Group, Workshop)
-  Object.values(pricing.sessions).forEach((p: SessionPrice) => {
+  Object.values(pricing.sessions).filter((p) => p.unpublished !== true).forEach((p: SessionPrice) => {
     addSession(p);
   });
 
@@ -108,9 +117,9 @@ function extractRows(): CsvRow[] {
   Object.values(retreatUpgrades).filter((product) => (product.upgrade)).forEach((p: ProductPrice) => {
     if (p.eur <= 0) return;
     if(p.discountApply) {
-      addProduct(`Retreat dodatak: ${p.name} (Paket popust - ${p.discountApply}%)`, discountedPrice(p).eur, "Paket / Popust uz Retreat", p.eur);
+      addProduct(`${rl.addon}: ${p.name} (${rl.discount} - ${p.discountApply}%)`, discountedPrice(p).eur, rl.posebni_oblik_prodaje, p.eur);
     } else {
-      addProduct(`Retreat dodatak: ${p.name} (${localeString(p.billingUnit, locale)})`, p.eur);
+      addProduct(`${rl.addon}: ${p.name} (${localeString(p.billingUnit, locale)})`, p.eur);
     }
   });
   return rows;

@@ -21,7 +21,7 @@ const geplanteKurse = [
   <!-- Schnupperangebote -->
   <section id="intro">
     <h2>Schnupperangebote</h2>
-    <PriceTable rows={angebote} rowLabelOverride descLabel="Angebot" />
+    <PriceTable rows={angebote} rowLabelOverride descHeader="Angebot" />
     <p>
       Die Schnupperangebote sind einmalig pro Person buchbar und ideal, um Studio Sun & Sea kennenzulernen.
     </p>
@@ -37,7 +37,7 @@ const geplanteKurse = [
   <!-- Monatsabo -->
   <section id="membership">
     <h2>Monatsabo</h2>
-    <PriceTable rows={monatsabo} rowLabelOverride descLabel="Option" />
+    <PriceTable rows={monatsabo} rowLabelOverride descHeader="Option" />
     <p>
       Das Monatsabo verlängert sich automatisch und bietet den besten Wert für regelmäßige Praxis - sowohl vor Ort als auch online.
     </p>
@@ -46,7 +46,7 @@ const geplanteKurse = [
   <!-- Geplante Kurse -->
   <section id="classes">
     <h2>Geplante Kurse</h2>
-    <PriceTable rows={geplanteKurse} rowLabelOverride descLabel="Kurstyp" />
+    <PriceTable rows={geplanteKurse} rowLabelOverride descHeader="Kurstyp" />
     <p>
       Mehr über die geplanten Kurse findest du auf der Seite
       <a href="/de/classes">Kurse</a>.
@@ -91,7 +91,7 @@ const geplanteKurse = [
   <!-- Duet Sessions -->
   <section id="duet">
     <h2>Privatstunden — Duet (2 Personen)</h2>
-    <PriceTable rows={pricing.sessions.duet.prices} priceLabel="Preis (für 2 Personen)" />
+    <PriceTable rows={pricing.sessions.duet.prices} priceHeader="Preis (für 2 Personen)" />
     <p>
       Mehr über Duet-Unterricht findest du auf der Seite
       <a href="/de/private/#duet">Privat Yogapraxis</a>.
@@ -101,7 +101,7 @@ const geplanteKurse = [
   <!-- Small Group -->
   <section id="group">
     <h2>Privatstunden — Kleingruppe (bis zu 4 Personen)</h2>
-    <PriceTable rows={pricing.sessions.group.prices} priceLabel="Preis (bis zu 4 Personen)" />
+    <PriceTable rows={pricing.sessions.group.prices} priceHeader="Preis (bis zu 4 Personen)" />
     <p>
       Mehr über Kleingruppen-Unterricht findest du auf der Seite
       <a href="/de/private/#group">Privat Yogapraxis</a>.
@@ -124,9 +124,9 @@ const geplanteKurse = [
     <p>
       Der Yoga Retreat von Studio Sun & Sea ist darauf ausgelegt, Raum fernab des Alltags zu schaffen. Durch tägliche Yoga-Praxis, geführte Übungen, Zeit für Ruhe, gemeinschaftliche Mahlzeiten und persönliche Reflexion werden die Teilnehmer eingeladen, sich wieder mit sich selbst zu verbinden und ihre Beziehung zur Praxis zu vertiefen.
     </p>
-    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descLabel="Retreat"/>
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descLabel="Stay Enhancement"/>
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descLabel="Retreat Extension"/>
+    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitWithPrice={true} />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitWithPrice={true} />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitWithPrice={true} />
     <p>
       Entdecke den Raum, deine Yoga-Praxis zu vertiefen und wieder in Verbindung mit dir selbst zu kommen bei einem unserer <a href="/de/retreats">Yoga Retreats</a>.
     </p>
