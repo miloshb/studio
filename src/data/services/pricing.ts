@@ -170,6 +170,7 @@ export const pricing: {
   sessions: {
     private: {
       id: "private",
+      category: "class",
       private: true,
       label: {
         en: "Personalized Yoga — One-to-One Practice",
@@ -190,6 +191,7 @@ export const pricing: {
     },
     duet: {
       id: "duet",
+      category: "class",
       private: true,
       label: {
         en: "Duet Yoga — Paired Practice",
@@ -210,6 +212,7 @@ export const pricing: {
     },
     group: {
       id: "group",
+      category: "class",
       private: true,
       label: {
         en: "Small-Group Yoga — Up to 4 Students",
@@ -232,6 +235,7 @@ export const pricing: {
     // Workshops
     workshop: {
       id: "workshop",
+      category: "retreat",
       private: false,
       label: {
         en: "Workshop",
@@ -265,7 +269,7 @@ export const pricing: {
       earlyBird: 5,
       journey: {
         [journeyLevel.JourneyMember]: 0,
-        [journeyLevel.StayGuest]: 5,
+        [journeyLevel.StayMember]: 5,
         [journeyLevel.YogaMember]: 10,
         [journeyLevel.YogaAlumni]: 15,
         [journeyLevel.BlueHeronAlumni]: 20,

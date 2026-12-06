@@ -50,8 +50,11 @@ export interface ClassPrice extends Product, PriceData {
 export const SessionKeys = ["private", "duet", "group", "workshop"] as const;
 export type SessionKey = typeof SessionKeys[number];
 
+/**
+ * Private sessions and workshops. For discounting and scheduling, workshops are treated as mini-retreats.
+ */
 export interface SessionPrice extends Product {
-  category?: "class";
+  category: "class" | "retreat";
   prices: PriceData[];
   billingUnit: LocalizedString; // Billing unit for prices
   private: boolean; // Whether this service is private or open (i.e. Workshop)
@@ -61,15 +64,20 @@ export interface SessionPrice extends Product {
 /**
  * Discounting rules structure for Studio Sun & Sea.
  */
-export interface DiscountInfo {
-  maxDiscount?: number; // Maximum stacked discount percentage
-  weekly?: number; // Weekly discount percentage (0%)
-  monthly?: number; // Monthly discount percentage (stays limited to 21 nights)
+interface DiscountTypes {
   prepayment: number; // Prepayment discount percentage (5%)
   earlyBird: number; // Early bird discount percentage (5% - 6 months in advance)
   journey?: JourneyDiscounts; // Sun & Sea Journey member discounts
+  retreat?: number; // Package discount for booking with Retreat (default: none; implemented using discountApply in PriceData)
+};
+export type DiscountKey = keyof DiscountTypes;
+export interface DiscountInfo extends DiscountTypes {
+  maxDiscount?: number; // Maximum stacked discount percentage
+  weekly?: number; // Weekly discount percentage (0%)
+  monthly?: number; // Monthly discount percentage (stays limited to 21 nights - therefore no discount)
   nonstackable?: boolean; // Whether discounts can be stacked (default: false == can be stacked)
 };
+
 
 /**
  * This interface defines the structure of the Journey member information for guests who are part of the Sun & Sea Journey program.
@@ -91,7 +99,7 @@ export interface JourneyInfo {
 
 export const journeyLevel = {
   JourneyMember: "Journey Member",
-  StayGuest: "Stay Member",
+  StayMember: "Stay Member",
   YogaMember: "Yoga Member",
   YogaAlumni: "Yoga Alumni",
   BlueHeronAlumni: "Blue Heron Alumni",
@@ -103,7 +111,7 @@ export type JourneyDiscounts = Record<JourneyLevel, number>;
 
 const staysLoyaltyDiscounts: JourneyDiscounts = {
   [journeyLevel.JourneyMember]: 5,
-  [journeyLevel.StayGuest]: 10,
+  [journeyLevel.StayMember]: 10,
   [journeyLevel.YogaMember]: 15,
   [journeyLevel.YogaAlumni]: 20,
   [journeyLevel.BlueHeronAlumni]: 25,
@@ -111,7 +119,7 @@ const staysLoyaltyDiscounts: JourneyDiscounts = {
 
 const yogaLoyaltyDiscounts: JourneyDiscounts = {
   [journeyLevel.JourneyMember]: 0,
-  [journeyLevel.StayGuest]: 5,
+  [journeyLevel.StayMember]: 5,
   [journeyLevel.YogaMember]: 10,
   [journeyLevel.YogaAlumni]: 15,
   [journeyLevel.BlueHeronAlumni]: 20,
@@ -122,6 +130,7 @@ const yogaLoyaltyDiscounts: JourneyDiscounts = {
  */
 export const categoryDiscount: Record<Category, DiscountInfo> = {
   // Discounted (monthly/weekly/intro) class options are separate products.
+  // Studio and Private classes are not eligible for prepayment or early bird discounts.
   class: {
     prepayment: 0,
     earlyBird: 0,
