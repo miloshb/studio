@@ -4,14 +4,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
-import { pricing } from "../../data/products.ts";
+import { pricing } from "../../data/services/pricing.ts";
 
 const scheduledClasses = [
-    { label: "Single Class (60-90 minutes)", ...pricing.class.single },
-    { label: "Unlimited Week (one-time)", eur: pricing.intro.trialWeek },
-    { label: "Unlimited 2-Week Pass (one-time)", eur: pricing.intro.trialTwoWeek },
-    { label: "Unlimited Monthly Subscription (recurring)", ...pricing.membership.unlimitedMonthly },
-  ];
+  { ...pricing.class.single },
+  { ...pricing.intro.trialWeek },
+  { ...pricing.intro.trialTwoWeek },
+  { ...pricing.membership.monthlyUnlimited },
+];
 ---
 
 <BaseLayout lang="en" page="pricing" title="Pricing">
@@ -20,7 +20,7 @@ const scheduledClasses = [
   <!-- Scheduled Classes -->
   <section id="classes">
     <h2>Scheduled Classes</h2>
-    <PriceTable rows={scheduledClasses} rowLabelOverride descLabel="Option" />
+    <PriceTable rows={scheduledClasses} rowLabelOverride descHeader="Option" billingUnitDisplay="label" />
     <p>
       The one-time unlimited passes are ideal for exploring Studio Sun & Sea and experiencing the full rhythm of practice. Designed for new students, each one-time pass can be purchased once per person.
     </p>
@@ -59,37 +59,37 @@ const scheduledClasses = [
   <!-- Private One-to-One Sessions -->
   <section id="private">
     <h2>Private Sessions — One-to-One</h2>
-    <PriceTable rows={pricing.private} />
+    <PriceTable rows={pricing.sessions.private.prices} />
     <p>
       Learn more about one-to-one private sessions on the
-      <a href="/en/private#one-to-one">Private Yoga</a> page.
+      <a href="/en/private/#private">Private Yoga</a> page.
     </p>
   </section>
 
   <!-- Duet Sessions -->
   <section id="duet">
     <h2>Duet Private Sessions — Paired Practice</h2>
-    <PriceTable rows={pricing.duet} priceLabel="Price (for 2 students)"/>
+    <PriceTable rows={pricing.sessions.duet.prices} priceHeader="Price (for 2 students)"/>
     <p>
       Learn more about duet private sessions on the
-      <a href="/en/private#duet">Private Yoga</a> page.
+      <a href="/en/private/#duet">Private Yoga</a> page.
     </p>
   </section>
 
   <!-- Small-Group Sessions -->
   <section id="group">
     <h2>Small-Group Private Sessions — Up to 4 Students</h2>
-    <PriceTable rows={pricing.group} priceLabel="Price (up to 4 students)"/>
+    <PriceTable rows={pricing.sessions.group.prices} priceHeader="Price (up to 4 students)"/>
     <p>
       Learn more about small-group private sessions on the
-      <a href="/en/private#small-group">Private Yoga</a> page.
+      <a href="/en/private/#group">Private Yoga</a> page.
     </p>
   </section>
 
   <!-- Workshops -->
   <section id="workshops">
     <h2>Workshops</h2>
-    <PriceTable rows={pricing.workshop} />
+    <PriceTable rows={pricing.sessions.workshop.prices} />
     <p>
       Learn more about workshop structure and themes on the
       <a href="/en/workshops">Workshops</a> page.
@@ -102,9 +102,9 @@ const scheduledClasses = [
     <p>
       The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.
     </p>
-    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descLabel="Retreat"/>
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descLabel="Stay Enhancement"/>
-    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descLabel="Retreat Extension"/>
+    <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitDisplay="price" />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitDisplay="price" />
+    <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitDisplay="price" />
     <p>
       Learn more about how to expand and enhance your journey with one of our
       <a href="/en/retreats">Yoga Retreats</a>.
