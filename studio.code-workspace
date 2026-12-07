@@ -8,6 +8,14 @@
 		}
 	],
 	"settings": {
+    "editor.trimWhitespaceOnDelete": true,
+    "files.trimTrailingWhitespace": true,
+    "git.blame.ignoreWhitespace": true,
+    "gitlens.blame.ignoreWhitespace": true,
+    "editor.tabSize": 2,
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 120,
+    "files.autoSave": "afterDelay",
 		"cSpell.enabled": false
 	}
 }
