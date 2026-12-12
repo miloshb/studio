@@ -35,14 +35,20 @@ export const langToLocale: Record<Language, SupportedLocale> = {
   en: "en-GB",
   de: "de-DE",
   hr: "hr-HR",
-};
+} as const;
+// Note: en-GB adds 'US' in front of '$', so using en-US for currency locale.
+const currencyLocale: Record<Language, SupportedLocale> = {
+  en: "en-US",
+  de: "de-DE",
+  hr: "hr-HR",
+} as const;
 // Map locale strings to language codes
 const localeToLang: Record<SupportedLocale, Language> = {
   "en-US": "en",
   "de-DE": "de",
   "en-GB": "en",
   "hr-HR": "hr",
-};
+} as const;
 // Convert SupportedLocale (e.g. 'de-DE') to Language ('de') if needed
 function toLang(l: Language | SupportedLocale): Language {
   return (l in localeToLang)
@@ -68,14 +74,14 @@ export function localeString(
 };
 
 /**
- * Detects the supported locale from an Astro URL pathname.
+ * Detects the supported locale from an Astro URL pathname. Note: en-GB adds 'US' in front of '$', so using en-US for currency locale.
  * @param url URL to inspect
- * @returns Supported locale for the URL
+ * @returns Supported currency locale for the URL
  */
-export function getLocaleFromUrl(url: URL): SupportedLocale {
+export function getCurrencyLocaleFromUrl(url: URL): SupportedLocale {
   const lang = url.pathname.split("/")[1];
-  return Object.keys(langToLocale).includes(lang) ?
-    langToLocale[lang as Language] : langToLocale[DEFAULT_LANG];
+  return Object.keys(currencyLocale).includes(lang) ?
+    currencyLocale[lang as Language] : currencyLocale[DEFAULT_LANG];
 };
 
 // Duration helper

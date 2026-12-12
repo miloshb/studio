@@ -1,7 +1,7 @@
 ---
 // src/components/PriceTable.astro
 import PriceCell from "./PriceCell.astro";
-import { getLocaleFromUrl, formatDuration, localeString } from "../data/i18n.ts";
+import { getCurrencyLocaleFromUrl, formatDuration, localeString } from "../data/i18n.ts";
 import type { SupportedLocale, LocalizedString } from "../data/i18n.ts";
 import type { PriceData } from "../data/currency.ts";
 
@@ -19,7 +19,7 @@ interface Props {
 };
 const { rows, locale: localeOverride, descHeader, priceHeader, rowLabelOverride = false, billingUnitDisplay } : Props = Astro.props;
 
-const currentLocale = localeOverride || getLocaleFromUrl(Astro.url);
+const currentLocale = localeOverride || getCurrencyLocaleFromUrl(Astro.url);
 const descHeading = descHeader || (currentLocale === "de-DE" ? "Dauer" : "Duration");
 const priceHeading = priceHeader || (currentLocale === "de-DE" ? "Preis" : "Price");
 ---

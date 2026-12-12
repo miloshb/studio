@@ -3,7 +3,6 @@
  * Multi-Currency utilities and data types.
  */
 import type { SupportedLocale, LocalizedString } from "./i18n.ts";
-import { DEFAULT_LOCALE } from "./i18n.ts";
 import { logDebug, logTrace } from "./config.ts";
 
 //-----------------
@@ -187,7 +186,7 @@ export function formatMultiCurrency(
 function formatCurrency(
   value: number | undefined,
   currency: SupportedCurrency,
-  locale: SupportedLocale = DEFAULT_LOCALE,
+  locale: SupportedLocale,
 ) {
   if (value === undefined || isNaN(value)) {
     return undefined;

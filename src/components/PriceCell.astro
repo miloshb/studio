@@ -1,7 +1,7 @@
 ---
 // src/components/PriceCell.astro
 import { formatMultiCurrency, type PriceData } from "../data/currency.ts";
-import { getLocaleFromUrl, localeString, type SupportedLocale } from "../data/i18n.ts";
+import { getCurrencyLocaleFromUrl, localeString, type SupportedLocale } from "../data/i18n.ts";
 
 interface Props {
   // Accept either an array of pre-formatted strings OR the raw data object
@@ -10,7 +10,7 @@ interface Props {
   locale?: SupportedLocale;
 };
 const { prices, displayBillingUnit = false, locale: localeOverride } : Props = Astro.props;
-const currentLocale = localeOverride || getLocaleFromUrl(Astro.url);
+const currentLocale = localeOverride || getCurrencyLocaleFromUrl(Astro.url);
 
 const formattedPrices = Array.isArray(prices)
   ? prices
