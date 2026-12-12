@@ -15,14 +15,14 @@ export async function getStaticPaths() {
     params: { unit: id },
     props: { unit: units[id], lang: "en" },
   }));
-}
+};
 
 export interface Props {
   unit: UnitConfig;
   lang: PublicLanguage;
-}
+};
 // Access props passed from getStaticPaths()
-const { unit, lang } = Astro.props;
+const { unit, lang } : Props = Astro.props;
 
 logDebug("Astro.props.unit =", Astro.props.unit);
 
@@ -30,7 +30,7 @@ if (!unit) {
   const err = "Unit is undefined inside component!";
   console.error(err);
   throw new Error(err);
-}
+};
 
 logInfo("unit.id =", unit.id);
 logInfo("unit.location =", unit.location);

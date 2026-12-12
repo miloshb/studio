@@ -26,7 +26,7 @@ const classEntries = Object.entries(studioClasses);
   <section>
     <h2>Class Types</h2>
 
-    {classEntries.filter(([id, c]) => c.inventory !== 0)
+    {classEntries.filter(([, c]) => c.inventory !== 0)
       .map(([id, c]) => (
       <h3><a href={`/en/schedule/#${id}`}>{c.name}</a></h3>
       <p>

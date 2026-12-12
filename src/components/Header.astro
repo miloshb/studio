@@ -11,8 +11,8 @@ const site = getSiteConfig();
 interface Props {
   lang: Language;
   page: RouteKey;
-}
-const { lang, page } = Astro.props;
+};
+const { lang, page } : Props = Astro.props;
 ---
 
 <header>

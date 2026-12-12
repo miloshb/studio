@@ -6,8 +6,8 @@ import type { Language } from "../data/i18n.ts";
 interface Props {
   lang: Language;
   page?: RouteKey;
-}
-const { lang = "en", page = null } = Astro.props;
+};
+const { lang = "en", page } : Props = Astro.props;
 
 // Filter out the current page
 const stepKeys = (NEXT_STEPS_ROUTE_KEYS ?? []).filter(key => key !== page);

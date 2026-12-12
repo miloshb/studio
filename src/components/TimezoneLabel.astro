@@ -3,14 +3,14 @@
 /**
  * Localized client-side island: CET/CEST text + UTC offsets based on lang property input.
  */
-import type { PublicLanguage, LangString } from '../data/i18n';
+import type { Language, LangString } from '../data/i18n';
 
-const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
+const { lang = "en" } = Astro.props as { lang?: Language };
 
 // Hardcoded server fallbacks to prevent a flashing layout during browser hydration
 const fallbackText: LangString = {
   en: "Central European Time",
-  de: "Mitteleuropäische Zeit"
+  de: "Mitteleuropäische Zeit",
 };
 ---
 
@@ -19,17 +19,23 @@ const fallbackText: LangString = {
 </span>
 
 <script>
+  import {
+    ALL_LANGS,
+    DEFAULT_LANG,
+    langToLocale,
+    type Language,
+  } from "../data/i18n";
+
+  function isLanguage(l: string | null): l is Language {
+    return l !== null && (ALL_LANGS as readonly string[]).includes(l);
+  }
+
   const el = document.getElementById("timezone-label");
   if (el) {
     // Read the language token dynamically passed from Astro's frontmatter
-    const currentLang = el.getAttribute("data-lang") || "en";
-
-    // Map lang codes to valid BCP 47 locale strings for strict browser internationalization engines
-    const localeMap = {
-      en: "en-GB",
-      de: "de-DE"
-    };
-    const targetLocale = localeMap[currentLang] || "en-GB";
+    const rawLang = el.getAttribute("data-lang");
+    const currentLang: Language = isLanguage(rawLang) ? rawLang : DEFAULT_LANG;
+    const targetLocale = langToLocale[currentLang];
 
     const now = new Date();
 

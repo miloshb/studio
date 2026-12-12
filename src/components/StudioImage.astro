@@ -5,24 +5,26 @@ type AspectKey = "square" | "portrait" | "headshot" | "landscape" | undefined;
 interface Props {
   src: string;
   alt: string;
-  widths?: number;
+  widths?: number[];
   sizes?: string;
   thumbnail?: SizeKey;
   aspect?: AspectKey;
   [key: string]: any;
-}
+};
 const {
   src,
   alt,
   // Defaults for full-width images
   widths = [400, 1080, 1600],
   sizes = "(max-width: var(--mobile-max-width)) 100vw, var(--maxwidth)",
-  thumbnail = false,
-  aspect = null,
+  thumbnail,
+  aspect,
   ...rest
-} = Astro.props;
+} : Props = Astro.props;
 
 let finalSizes = sizes;
+// TODO: Consider using a more robust solution for responsive images, such as the <picture> element with multiple <source> tags for different formats and resolutions. This would allow for better optimization and support for modern image formats like WebP and AVIF.
+// TODO: finalWidths is currently unused, but could be used to generate srcset attributes for responsive images. Consider implementing this feature in the future to improve image loading performance and user experience.
 let finalWidths = widths;
 let wrapperStyle = "";
 let thumbnailClass = "";

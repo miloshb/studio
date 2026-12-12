@@ -1,21 +1,27 @@
 // src/data/i18n.ts
-/**
+/*
  * Detects the correct layout locale given an Astro URL pathname.
  * Localization functions and type definitions.
  */
 
-// Fully supported website lanugages (first listed is primary/default)
+/**
+ * Fully supported website lanugages (first listed is primary/default)
+ */
 export const LANGS = ["en", "de"] as const;
-export const DEFAULT_LANG = LANGS[0];
 export const INTERNAL_LANGS = ["hr"] as const; // Languages for internal use - added here without publishing
-export const ALL_LANGS = [...LANGS, ...INTERNAL_LANGS];
-
+export const DEFAULT_LANG = LANGS[0];
+export const ALL_LANGS = [...LANGS, ...INTERNAL_LANGS] as const;
+// Locale data types
 export type DefaultLang = typeof DEFAULT_LANG;
 export type PublicLanguage = typeof LANGS[number];
 export type Language = typeof ALL_LANGS[number];
-// Supported locales for content formatting
-export type SupportedLocale = "en-US" | "de-DE" | "en-GB" | "hr-HR";
 
+const LOCALES = ["en-GB", "en-US", "de-DE", "hr-HR"] as const;
+export const DEFAULT_LOCALE = LOCALES[0];
+/**
+ * Supported locales for content formatting
+ */
+export type SupportedLocale = typeof LOCALES[number];
 // Must be a simple string or have the default locale string specified with other locales optional
 export type LocalizedString = string |
   (Record<DefaultLang, string>
@@ -24,7 +30,14 @@ export type LocalizedString = string |
 export type LangString = (Record<PublicLanguage, string>
   & Partial<Record<Exclude<Language, PublicLanguage>, string>>);
 
-const LocaleToLang: Record<SupportedLocale, Language> = {
+// Map language codes to valid BCP 47 locale strings for strict browser internationalization engines
+export const langToLocale: Record<Language, SupportedLocale> = {
+  en: "en-GB",
+  de: "de-DE",
+  hr: "hr-HR",
+};
+// Map locale strings to language codes
+const localeToLang: Record<SupportedLocale, Language> = {
   "en-US": "en",
   "de-DE": "de",
   "en-GB": "en",
@@ -32,8 +45,8 @@ const LocaleToLang: Record<SupportedLocale, Language> = {
 };
 // Convert SupportedLocale (e.g. 'de-DE') to Language ('de') if needed
 function toLang(l: Language | SupportedLocale): Language {
-  return (l in LocaleToLang)
-    ? LocaleToLang[l as SupportedLocale]
+  return (l in localeToLang)
+    ? localeToLang[l as SupportedLocale]
     : (l as Language);
 };
 
@@ -61,18 +74,8 @@ export function localeString(
  */
 export function getLocaleFromUrl(url: URL): SupportedLocale {
   const lang = url.pathname.split("/")[1];
-  switch (lang) {
-    case "de":
-      return "de-DE";
-    case "en":
-      return "en-US";
-    case "hr":
-      return "hr-HR";
-    case "gb":
-      return "en-GB";
-    default:
-      return "en-US"; // Default fallback
-  }
+  return Object.keys(langToLocale).includes(lang) ?
+    langToLocale[lang as Language] : langToLocale[DEFAULT_LANG];
 };
 
 // Duration helper
@@ -87,11 +90,11 @@ export function getLocaleFromUrl(url: URL): SupportedLocale {
 export function formatDuration(value: number = 0, locale: Language | SupportedLocale) {
   if (value <= 0) return "";
   const isHours = value < 45;
-  const label = DurationLabel[toLang(locale)];
+  const label = durationLabel[toLang(locale)];
   return `${value}${isHours ? label.h : label.m}`;
 };
 
-const DurationLabel: Record<Language, { h: string; m: string }> = {
+const durationLabel: Record<Language, { h: string; m: string }> = {
   en: {
     h: " hours",
     m: " minutes",

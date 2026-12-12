@@ -2,7 +2,7 @@
 /**
  * Common data type definitions: Products, Journey Program, Discounts, etc.
  */
-import type { PriceData, SupportedCurrency } from "./currency.ts";
+import type { PriceData } from "./currency.ts";
 import type { LocalizedString } from "./i18n.ts";
 
 export type Category = "class" | "retreat" | "stay" | "reservation";

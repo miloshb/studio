@@ -1,6 +1,8 @@
 {
     "extends": "../.markdownlint.json",
     "blanks-around-headings": false,
+    "MD013": false,
     "MD022": false,
+    "MD032": false,
     "no-hard-tabs": true
 }

@@ -2,18 +2,22 @@
 // src/components/PriceTable.astro
 import PriceCell from "./PriceCell.astro";
 import { getLocaleFromUrl, formatDuration, localeString } from "../data/i18n.ts";
-import type { SupportedLocale } from "../data/i18n.ts";
+import type { SupportedLocale, LocalizedString } from "../data/i18n.ts";
 import type { PriceData } from "../data/currency.ts";
 
+interface PriceDisplay extends PriceData {
+  name?: string; // Product Name (always English: "Single Class", "Unlimited Month", "Yoga Retreat", "Integration Stay", etc.)
+  label?: LocalizedString; // Product Label or Marketing title for listing pages
+};
 interface Props {
-  rows: PriceData[];
+  rows: PriceDisplay[];
   locale?: SupportedLocale;
   descHeader?: string;
   priceHeader?: string;
   rowLabelOverride?: boolean;
   billingUnitDisplay?: "label" | "price" | "both" | "none";
-}
-const { rows, locale: localeOverride, descHeader, priceHeader, rowLabelOverride = false, billingUnitDisplay } = Astro.props;
+};
+const { rows, locale: localeOverride, descHeader, priceHeader, rowLabelOverride = false, billingUnitDisplay } : Props = Astro.props;
 
 const currentLocale = localeOverride || getLocaleFromUrl(Astro.url);
 const descHeading = descHeader || (currentLocale === "de-DE" ? "Dauer" : "Duration");

@@ -9,20 +9,30 @@ import Footer from "../components/Footer.astro";
 import Hreflang from "../components/Hreflang.astro";
 import NextSteps from "../components/NextSteps.astro";
 import { getSiteConfig } from "../data/config.ts";
+import type { Language } from "../data/i18n.ts";
+import type { RouteKey } from "../data/routes.ts";
 // Switch back to linking CSS via HTML (instead of using Astro to embed below)
 //import "../styles/global.css";
 //import "../styles/mindbody.css";
 
 const site = getSiteConfig();
 
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Language;
+  page?: RouteKey;
+  fullBleed?: boolean;
+};
 const {
   title = site.name,
   description = site.description,
   lang = "en",
-  page = null,
+  page = "index", // defualt to index if not provided
   fullBleed = false,
-} = Astro.props;
+} : Props = Astro.props;
 
+// Pages that should not be indexed by search engines
 const systemPages = ["register", "login", "account", "checkout"];
 const noindex = systemPages.includes(page);
 

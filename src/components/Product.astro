@@ -14,7 +14,7 @@ interface Props {
     product: Product | undefined,
     locale: PublicLanguage | SupportedLocale,
 };
-const { product, locale } = Astro.props;
+const { product, locale } : Props = Astro.props;
 ---
 
 <LocaleHtml text={product?.tagline} locale={locale} />

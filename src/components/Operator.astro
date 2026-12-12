@@ -11,8 +11,8 @@ interface Props {
   heading: string;
   contact?: boolean;
   email?: string;
-}
-const { lang, heading, contact, email} = Astro.props;
+};
+const { lang, heading, contact, email} : Props = Astro.props;
 
 const site = getSiteConfig();
 

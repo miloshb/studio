@@ -16,7 +16,7 @@ interface Props {
     locale: PublicLanguage | SupportedLocale,
     br?: boolean,
 };
-const { text, locale, br = false } = Astro.props;
+const { text, locale, br = false } : Props = Astro.props;
 const ls = localeString(text, locale);
 const lines = ls
   .split("\n")

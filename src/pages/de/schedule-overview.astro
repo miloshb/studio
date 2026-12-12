@@ -29,7 +29,7 @@ const classEntries = Object.entries(studioClasses);
   <section>
     <h2>Kursarten</h2>
 
-    {classEntries.filter(([id, c]) => c.inventory !== 0)
+    {classEntries.filter(([, c]) => c.inventory !== 0)
       .map(([id, c]) => (
       <h3><a href={`/de/schedule/#${id}`}>{c.name}</a></h3>
       <p>

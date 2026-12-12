@@ -8,8 +8,7 @@ import type { Language } from "../data/i18n.ts";
 interface Props {
   lang?: Language;
 };
-
-const { lang = "en" } = Astro.props;
+const { lang = "en" } : Props = Astro.props;
 
 // Calculate the 1st of the prior month (YYYY-MM-DD)
 const now = new Date();
@@ -36,7 +35,7 @@ if (fs.existsSync(archiveDir)) {
     .sort((a, b) => b.date.localeCompare(a.date)); // Newest first
 }
 
-const copy = {
+const content = {
   en: {
     heading: "Official Price List (CSV Format)",
     intro: "The official price list is available in CSV format, compliant with Croatian consumer price publication regulations (NN 101/2026 & NN 110/2026).",
@@ -72,20 +71,20 @@ const copy = {
 
 <!-- Machine-readable CSV price list compliant with Croatian consumer price publication regulations (NN 101/2026 & NN 110/2026) -->
 <section id="price-list">
-  <h2>{copy.heading}</h2>
+  <h2>{content.heading}</h2>
   <p>
-    {copy.intro}<br />
-    <a href="/pricing.csv" download={`cjenik-${company.kebabCase}.csv`}>{copy.downloadPrefix} <em>{copy.downloadTerm}</em> {copy.downloadSuffix}</a> {copy.afterDownload}
+    {content.intro}<br />
+    <a href="/pricing.csv" download={`cjenik-${company.kebabCase}.csv`}>{content.downloadPrefix} <em>{content.downloadTerm}</em> {content.downloadSuffix}</a> {content.afterDownload}
   </p>
 
   {archivedLists.length > 0 && (
     <div class="pricing-archive">
-      <p>{copy.archiveLabel}</p>
+      <p>{content.archiveLabel}</p>
       <ul>
         {archivedLists.map((file) => (
           <li>
             <a href={file.href} download={file.filename}>
-              Službeni cjenik {file.date} {copy.archiveItemSuffix}
+              Službeni cjenik {file.date} {content.archiveItemSuffix}
             </a>
           </li>
         ))}
