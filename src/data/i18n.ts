@@ -38,9 +38,8 @@ export const langToLocale: Record<Language, SupportedLocale> = {
 } as const;
 // Note: en-GB adds 'US' in front of '$', so using en-US for currency locale.
 const currencyLocale: Record<Language, SupportedLocale> = {
+  ...langToLocale,
   en: "en-US",
-  de: "de-DE",
-  hr: "hr-HR",
 } as const;
 // Map locale strings to language codes
 const localeToLang: Record<SupportedLocale, Language> = {
