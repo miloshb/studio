@@ -13,9 +13,9 @@ import { logDebug } from "../data/config.ts";
  * @see toLocaleString
  */
 interface Props {
-    content: LocalizedList | undefined,
-    locale: PublicLanguage | SupportedLocale,
-    delim?: "br" | "li" | "h3" | "h2" | "h1" | "p",
+  content: LocalizedList | undefined,
+  locale: PublicLanguage | SupportedLocale,
+  delim?: "br" | "li" | "h3" | "h2" | "h1" | "p",
 };
 const { content, locale, delim } : Props = Astro.props;
 

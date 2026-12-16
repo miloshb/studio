@@ -2,11 +2,10 @@
 // src/pages/en/schedule-overview.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScheduleGrid from "../../components/ScheduleGrid.astro";
-import LocaleHtml from "../../components/LocaleHtml.astro";
+import Product from "../../components/Product.astro";
 import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { company } from "../../data/config.ts";
 import { studioClasses } from "../../data/services/classes.ts";
-import { assert } from "../../data/config.ts";
 
 const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
 const page = getLocalizedPageInfo("scheduleOverview", lang);
@@ -35,8 +34,7 @@ const classEntries = Object.entries(studioClasses);
       .map(([id, c]) => (
       <h3><a href={`/en/schedule/#${id}`}>{c.name}</a></h3>
       <p>
-        {assert(c.summary, "Class summary is missing!")}
-        <LocaleHtml content={c.summary} locale={lang} delim="br" />
+        <Product product={c} locale={lang} summary />
         Full description on the <a href={`/en/classes/#${id}`}>Classes</a> page.
       </p>
     ))}

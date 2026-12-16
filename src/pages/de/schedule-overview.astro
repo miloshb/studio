@@ -2,7 +2,7 @@
 // src/pages/de/schedule-overview.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScheduleGrid from "../../components/ScheduleGrid.astro";
-import LocaleHtml from "../../components/LocaleHtml.astro";
+import Product from "../../components/Product.astro";
 import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { company } from "../../data/config.ts";
 import { studioClasses } from "../../data/services/classes.ts";
@@ -37,7 +37,7 @@ const classEntries = Object.entries(studioClasses);
       .map(([id, c]) => (
       <h3><a href={`/de/schedule/#${id}`}>{c.name}</a></h3>
       <p>
-        <LocaleHtml content={c.summary} locale={lang} delim="br" />
+        <Product product={c} locale={lang} summary />
         Mehr dazu auf der <a href={`/de/classes/#${id}`}>Kursseite</a>.
       </p>
     ))}

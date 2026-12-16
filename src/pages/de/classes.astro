@@ -31,7 +31,7 @@ const randomText = (texts: string[]) =>
   {classEntries.map(([id, c]) => (
     <section id={id}>
       <h2><a href={`/de/schedule/#${id}`}>{c.name}</a></h2>
-      <Product product={c} locale={lang} noSummary />
+      <Product product={c} locale={lang} summary={false} />
       {c.inventory === 0 ? (
   <>{/* Classes that could be added to the schedule */}
     <p>
