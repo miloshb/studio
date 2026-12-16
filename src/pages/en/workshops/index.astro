@@ -1,6 +1,13 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import GalleryRandom from "../../components/GalleryRandom.astro";
+// src/pages/en/workshops/index.astro
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import GalleryRandom from "../../../components/GalleryRandom.astro";
+import Product from "../../../components/Product.astro";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../../data/i18n.ts";
+import { workshops } from "../../../data/services/workshops.ts";
+
+const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("workshops", lang);
 
 const workshopPool = [
   { src: "/images/teachers/milos-natarajasana-400.webp", alt: "Naṭarājāsana" },
@@ -10,17 +17,19 @@ const workshopPool = [
 ];
 ---
 
-<BaseLayout lang="en" page="workshops" title="Yoga Workshops">
-  <h1>Yoga Workshops</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
 
   <section>
-    <h2>Deepening Your Practice</h2>
+    <h2>{page.desc}</h2>
     <GalleryRandom
       imagePool={workshopPool}
       thumbnail="lg"
       class="thumbnail-right"
     />
+    <Product product={workshops.foundational} locale={lang} />
 
+    <hr />
     <p>
       Workshops at Studio Sun & Sea offer an immersive environment for deeper learning, reflection, refinement, and exploration of postures. These sessions move at a slower, more intentional pace than regular classes, giving time to understand technique, refine movement patterns, and explore alignment and breath with clarity and ease.
     </p>
