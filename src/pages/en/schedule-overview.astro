@@ -7,7 +7,7 @@ import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { company } from "../../data/config.ts";
 import { studioClasses } from "../../data/services/classes.ts";
 
-const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
 const page = getLocalizedPageInfo("scheduleOverview", lang);
 
 const classEntries = Object.entries(studioClasses);
