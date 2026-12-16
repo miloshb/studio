@@ -4,7 +4,7 @@
  */
 import { getSiteConfig, logInfo, logDebug } from "./config.ts";
 import { DEFAULT_LANG, LANGS } from "./i18n.ts";
-import type { LangString, Language } from "./i18n.ts";
+import type { LangString, LocalizedString, Language } from "./i18n.ts";
 
 const site = getSiteConfig();
 
@@ -99,8 +99,8 @@ export const NEXT_STEPS_ROUTE_KEYS: RouteKey[] = {
  */
 export interface RouteInfo {
   href: LangString,
-  nav: LangString,
-  label: LangString,
+  nav: LocalizedString,
+  label: LocalizedString,
   desc: LangString,
 };
 export type RouteField = keyof RouteInfo;
@@ -138,7 +138,7 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     label: { en: "Classes", de: "Kurse" },
     desc: {
       en: "Explore our drop-in group classes",
-      de: "Entdecken Sie unsere Gruppenstunden",
+      de: "Entdecke unsere Gruppenstunden",
     }
   },
   schedule: {
@@ -173,11 +173,11 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
   },
   workshops: {
     href: { en: "/en/workshops", de: "/de/workshops" },
-    nav: { en: "Workshops", de: "Workshops" },
-    label: { en: "Yoga Workshops", de: "Yoga Workshops" },
+    nav: "Workshops",
+    label: "Yoga Workshops",
     desc: {
       en: "Deepening Your Practice",
-      de: "Vertiefen Sie Ihre Praxis mit unseren spezialisierten Workshops",
+      de: "Vertiefung deiner Praxis",
     }
   },
   workshopBooking: {
@@ -194,20 +194,17 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
   },
   workshopMindfulness: {
     href: { en: "/en/workshops/mindfulness", de: "/de/workshops/mindfulness" },
-    nav: { en: "Mindfulness Workshop", de: "TODO: Workshop" },
-    label: {
-      en: "Mindfulness Workshop",
-      de: "TODO: Yoga Workshop buchen",
-    },
+    nav: "Mindfulness Workshop",
+    label: "Mindfulness Workshop",
     desc: {
       en: "Mindfulness Through Breath, Movement, and Stillness",
-      de: "TODO: Buche eine Yoga-Workshop über Mindbody",
+      de: "Achtsamkeit durch Atmung, Bewegung und Stille",
     }
   },
   retreats: {
     href: { en: "/en/retreats", de: "/de/retreats" },
-    nav: { en: "Retreats", de: "Retreats" },
-    label: { en: "Yoga Retreats", de: "Yoga Retreats" },
+    nav: "Retreats",
+    label: "Yoga Retreats",
     desc: {
       en: "Deepen your practice with our yoga retreats",
       de: "Vertiefen Sie Ihre Praxis mit unseren Yoga Retreats",
@@ -335,7 +332,7 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     label: { en: "Stays", de: "Stays" },
     desc: {
       en: "Discover our selection of overnight experiences",
-      de: "Entdecken Sie unsere Auswahl an Übernachtungserlebnissen",
+      de: "Entdecke unsere Auswahl an Übernachtungserlebnissen",
     }
   },
   imprint: {

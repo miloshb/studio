@@ -15,5 +15,6 @@ const page = getLocalizedPageInfo("workshopMindfulness", lang);
   <section>
     <h2>{page.desc}</h2>
     <Product product={workshops.mindfulness} locale={lang} />
+    <p><a href={`/${lang}/workshops/booking/#${workshops.mindfulness.id}`}>{workshops.mindfulness.name} buchen</a></p>
   </section>
 </BaseLayout>
