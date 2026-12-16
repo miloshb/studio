@@ -36,7 +36,7 @@ const { product, locale = DEFAULT_LANG, summary} : Props = Astro.props;
     class={product.image.class}
   />)}
   <LocaleHtml content={product?.tagline} locale={locale} />
-  {!summary && <LocaleHtml content={product?.summary} locale={locale} />}
+  {(summary !== false) && <LocaleHtml content={product?.summary} locale={locale} />}
   <LocaleHtml content={product?.description} locale={locale} />
   <LocaleHtml content={product?.detail} locale={locale} />
 </>)

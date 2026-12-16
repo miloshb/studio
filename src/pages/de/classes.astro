@@ -5,7 +5,7 @@ import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { studioClasses } from "../../data/services/classes.ts";
 
 const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
-const page = getLocalizedPageInfo("workshops", lang);
+const page = getLocalizedPageInfo("classes", lang);
 
 const classEntries = Object.entries(studioClasses);
 

@@ -23,7 +23,8 @@ const rawWorkshops: Record<string, RawProduct> = {
     },
   },
   "mindfulness": {
-    name: "Mindfulness Through Breath, Movement, and Stillness",
+    name: "Mindfulness Workshop",
+    label: "Mindfulness Through Breath, Movement, and Stillness",
     inventory: 1,
     summary: {
       en: "A workshop combining mindfulness, breath awareness, meditation, movement, and posture exploration in a relaxed and engaging format suitable for all experience levels. No prior yoga or meditation experience is required.",
