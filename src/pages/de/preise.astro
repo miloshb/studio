@@ -5,6 +5,7 @@ import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
 import { pricing } from "../../data/services/pricing.ts";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 
 const angebote = Object.values(pricing.intro).filter((p) => p.unpublished !== true);
 
@@ -13,10 +14,13 @@ const monatsabo = Object.values(pricing.membership).filter((p) => p.unpublished 
 const geplanteKurse = [
   { ...pricing.class.single },
 ];
+
+const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("pricing", lang);
 ---
 
-<BaseLayout lang="de" page="pricing" title="Preise">
-  <h1>Preise</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
 
   <!-- Schnupperangebote -->
   <section id="intro">
@@ -141,5 +145,5 @@ const geplanteKurse = [
     </p>
   </section>
 
-  <Cjenik lang="de" />
+  <Cjenik lang={lang} />
 </BaseLayout>

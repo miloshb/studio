@@ -1,7 +1,7 @@
 ---
 // src/components/PriceCell.astro
 import { formatMultiCurrency, type PriceData } from "../data/currency.ts";
-import { getCurrencyLocaleFromUrl, localeString, type SupportedLocale } from "../data/i18n.ts";
+import { getCurrencyLocaleFromUrl, toLocaleString, type SupportedLocale } from "../data/i18n.ts";
 
 interface Props {
   // Accept either an array of pre-formatted strings OR the raw data object
@@ -25,7 +25,7 @@ const formattedPrices = Array.isArray(prices)
     </>
   ))}
   {displayBillingUnit && formattedPrices.length > 0 && !Array.isArray(prices) && prices.billingUnit && (
-    <span class="billing-unit">{localeString(prices.billingUnit, currentLocale)}</span>
+    <span class="billing-unit">{toLocaleString(prices.billingUnit, currentLocale)}</span>
   )}
 </td>
 

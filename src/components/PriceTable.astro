@@ -1,7 +1,8 @@
 ---
 // src/components/PriceTable.astro
 import PriceCell from "./PriceCell.astro";
-import { getCurrencyLocaleFromUrl, formatDuration, localeString } from "../data/i18n.ts";
+import ProductLabel from "./ProductLabel.astro"
+import { getCurrencyLocaleFromUrl } from "../data/i18n.ts";
 import type { SupportedLocale, LocalizedString } from "../data/i18n.ts";
 import type { PriceData } from "../data/currency.ts";
 
@@ -33,18 +34,12 @@ const priceHeading = priceHeader || (currentLocale === "de-DE" ? "Preis" : "Pric
   </thead>
   <tbody>
     {rows.map((row) => {
-      const rowLabel = rowLabelOverride ?
-        (row.label ? localeString(row.label, currentLocale) : row.name) :
-        formatDuration(row.duration, currentLocale);
       return (
-        <tr>
-          <td>
-            {rowLabel}
-            {billingUnitDisplay === "label" && row.billingUnit && (
-              <span class="billing-unit">({localeString(row.billingUnit, currentLocale)})</span>
-            )}
-          </td>
-          <PriceCell prices={row} locale={currentLocale} displayBillingUnit={billingUnitDisplay === "price" || billingUnitDisplay === "both"} />
+      <tr>
+        <td>
+          <ProductLabel product={row} locale={currentLocale} labelOverride={rowLabelOverride} billingUnitDisplay={billingUnitDisplay} />
+        </td>
+        <PriceCell prices={row} locale={currentLocale} displayBillingUnit={billingUnitDisplay === "price" || billingUnitDisplay === "both"} />
       </tr>
       );
     })}

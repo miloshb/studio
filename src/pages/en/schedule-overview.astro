@@ -2,21 +2,26 @@
 // src/pages/en/schedule-overview.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScheduleGrid from "../../components/ScheduleGrid.astro";
+import LocaleHtml from "../../components/LocaleHtml.astro";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { company } from "../../data/config.ts";
 import { studioClasses } from "../../data/services/classes.ts";
-import LocaleHtml from "../../components/LocaleHtml.astro";
+import { assert } from "../../data/config.ts";
+
+const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("scheduleOverview", lang);
 
 const classEntries = Object.entries(studioClasses);
 ---
 
-<BaseLayout lang="en" page="scheduleOverview" title="Schedule Overview">
-  <h1>Weekly Rhythm</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
   <p>
     Here’s a quick look at our weekly rhythm at Studio Sun & Sea. This overview shows the weekly structure at a glance; booking happens through the <a href="/en/schedule/">full schedule</a>.
     Learn more about the <a href="/en/classes/">Classes</a>.
   </p>
 
-  <ScheduleGrid lang="en" />
+  <ScheduleGrid lang={lang} />
 
   <p>
     For booking and the most up-to-date availability, visit the
@@ -30,7 +35,8 @@ const classEntries = Object.entries(studioClasses);
       .map(([id, c]) => (
       <h3><a href={`/en/schedule/#${id}`}>{c.name}</a></h3>
       <p>
-        <LocaleHtml text={c.summary} locale="en" br/>
+        {assert(c.summary, "Class summary is missing!")}
+        <LocaleHtml content={c.summary} locale={lang} delim="br" />
         Full description on the <a href={`/en/classes/#${id}`}>Classes</a> page.
       </p>
     ))}

@@ -3,11 +3,19 @@
  * Common data type definitions: Products, Journey Program, Discounts, etc.
  */
 import type { PriceData } from "./currency.ts";
-import type { LocalizedString } from "./i18n.ts";
+import type { LocalizedString, LocalizedList } from "./i18n.ts";
 
 export type Category = "class" | "retreat" | "stay" | "reservation";
 /**
  * Product interface defines the structure of the products offered (studio classes, workshops, memberships, yoga retreats, retreat upgrade options, etc.).
+ *
+ * A Product is fully rendered as:
+ * 0. image
+ * 1. tagline
+ * 2. summary
+ * 3. description
+ * 4. detail
+ *
  * Upgrades can be used to offer additional nights or special packages for guests who want to continue or enhance their experience.
  */
 export interface Product {
@@ -18,7 +26,7 @@ export interface Product {
   tagline?: LocalizedString; // Product Tagline
   summary?: LocalizedString; // Product Summary for listing pages (optional, default: none)
   description?: LocalizedString; // Product Description
-  detail?: LocalizedString; // Product Detail Information
+  detail?: LocalizedList; // Product Detail Information
   note?: string; // Product Note - internal use (e.g. availability, restrictions, clarifications)
   inventory?: number; // Optional Inventory count (actual number of units available for sale)
   capacity?: number; // Target capacity (people) for this class option (+2 for hard limit) (optional, default: unlimited)
@@ -47,7 +55,7 @@ export interface ClassPrice extends Product, PriceData {
 };
 
 // Types of private services offered (1-on-1, pair, small group)
-export const SessionKeys = ["private", "duet", "group", "workshop"] as const;
+export const SessionKeys = ["private", "duet", "group", "workshop", "private_workshop"] as const;
 export type SessionKey = typeof SessionKeys[number];
 
 /**
@@ -57,7 +65,7 @@ export interface SessionPrice extends Product {
   category: "class" | "retreat";
   prices: PriceData[];
   billingUnit: LocalizedString; // Billing unit for prices
-  private: boolean; // Whether this service is private or open (i.e. Workshop)
+  private: boolean; // Whether this session is private or open
 };
 
 

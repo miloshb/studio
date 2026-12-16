@@ -1,31 +1,70 @@
 ---
 // src/components/LocaleHtml.astro
-import { localeString } from "../data/i18n.ts";
-import type { LocalizedString, PublicLanguage, SupportedLocale } from "../data/i18n.ts";
+import { toLocaleString, isLocalizedString } from "../data/i18n.ts";
+import type { LocalizedList, PublicLanguage, SupportedLocale } from "../data/i18n.ts";
+import { logDebug } from "../data/config.ts";
 
 /**
  * Resolves localized content and outputs as HTML with fallback to the default locale.
- * @param text Localized text or string to resolve
+ * @param content Localized text, list, or string content to resolve
  * @param locale Language or supported locale to use
- * @param br Whether to replace newlines with <br /> tags or wrap in <p></p> tags
+ * @param delim Delimeter to replace newlines and delimit list items (default <p></p>)
  * @returns Outputs localized HTML
- * @see localeString
+ * @see toLocaleString
  */
 interface Props {
-    text: LocalizedString | undefined,
+    content: LocalizedList | undefined,
     locale: PublicLanguage | SupportedLocale,
-    br?: boolean,
+    delim?: "br" | "li" | "h3" | "h2" | "h1" | "p",
 };
-const { text, locale, br = false } : Props = Astro.props;
-const ls = localeString(text, locale);
-const lines = ls
+const { content, locale, delim } : Props = Astro.props;
+
+if (!content) return;
+
+const isLS = isLocalizedString(content);
+const text = isLS ? toLocaleString(content, locale) : toLocaleString(content.text, locale);
+const lines = text
   .split("\n")
   .map((line) => line.trim())
   .filter(Boolean);
+
+const ListTag = (!isLS && content.listType) || "ul";
+const DelimTag = delim ?? "p";
+logDebug("delim:", delim);
+logDebug("DelimTag:", DelimTag);
+logDebug("text: ", text);
+logDebug(!isLS && content.children);
 ---
 
-{br ? (
-  ls.replace(/\n/g, "<br />")
-) : (
-  lines.map((line) => <p>{line}</p>)
-)}
+{isLS ?
+  (delim === "br" ? (
+    lines.map((line, i) => (
+      <>
+        {i > 0 && <br />}
+        {line}
+      </>
+    ))
+  ) : (
+    lines.map((line) => <DelimTag>{line}</DelimTag>)
+  )) :
+  ( <>
+    {text ? ( <>
+      <Astro.self content={text} locale={locale} delim={delim ?? "h3"} />
+      {content.children && (
+        <ListTag>
+          {content.children.map((child) => (
+            <Astro.self content={child} locale={locale} delim="li" />
+          ))}
+        </ListTag>
+      )}
+    </> ) : ( <>
+      {content.children && (
+        <DelimTag>
+          {content.children.map((child) => (
+            <Astro.self content={child} locale={locale} delim={delim} />
+          ))}
+        </DelimTag>
+      )}
+    </> )}
+  </> )
+}

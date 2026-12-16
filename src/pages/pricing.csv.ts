@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 import type { PriceData } from "../data/currency.ts";
 import type { ClassPrice, DiscountKey, ProductPrice, SessionPrice } from "../data/types.ts";
 import type { SupportedLocale } from "../data/i18n.ts";
-import { DEFAULT_LANG, formatDuration, localeString } from "../data/i18n.ts";
+import { DEFAULT_LANG, formatDuration, toLocaleString } from "../data/i18n.ts";
 import { formatMultiCurrency, discountedPrice } from "../data/currency.ts";
 import { company, logDebug } from "../data/config.ts";
 import { pricing } from "../data/services/pricing.ts";
@@ -92,8 +92,8 @@ function extractRows(): CsvRow[] {
   const addPrice = (
     price: ClassPrice,
   ) => {
-    const label = localeString(price.label, locale);
-    const sublabel = `${price.name || localeString(price.label, DEFAULT_LANG)}`;
+    const label = toLocaleString(price.label, locale);
+    const sublabel = `${price.name || toLocaleString(price.label, DEFAULT_LANG)}`;
     const validityLabel = price.validity ? ` - ${price.validity} ${validityUnit}` : "";
     addProduct(
       `${label} (${sublabel}${validityLabel})`,
@@ -103,7 +103,8 @@ function extractRows(): CsvRow[] {
   const addSessionProducts = (
     session: SessionPrice,
   ) => {
-    const label = localeString(session.label, locale);
+    let label = toLocaleString(session.label, locale);
+    session.category === "retreat" ? label += " — " + toLocaleString(session.billingUnit, locale) : null;
     session.prices.forEach((p: PriceData) => {
       addProduct(`${label}: ${formatDuration(p.duration, locale)}`, p.eur);
     });
@@ -125,14 +126,14 @@ function extractRows(): CsvRow[] {
     addPrice(p);
   });
 
-  // 4-7. Sessions (Private, Duet, Group, Workshop)
+  // 4-7. Sessions (Private, Duet, Group, Workshop, etc.)
   Object.values(pricing.sessions).filter((p) => p.unpublished !== true).forEach((p: SessionPrice) => {
     addSessionProducts(p);
   });
 
   // 8. Retreats
   pricing.retreats.retreats.forEach((p: ProductPrice) => {
-    addProduct(`${localeString(p.label, locale)}: ${p.name}`, p.eur);
+    addProduct(`${toLocaleString(p.label, locale)}: ${p.name}`, p.eur);
   });
 
   // 9. Retreat Add-ons
@@ -146,7 +147,7 @@ function extractRows(): CsvRow[] {
         l.posebni_oblik_prodaje,
         p.eur);
     } else {
-      addProduct(`${l.prefix}${p.name} (${localeString(p.billingUnit, locale)})`, p.eur);
+      addProduct(`${l.prefix}${p.name} (${toLocaleString(p.billingUnit, locale)})`, p.eur);
     }
   });
   return rows;

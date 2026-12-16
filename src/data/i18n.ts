@@ -3,6 +3,8 @@
  * Detects the correct layout locale given an Astro URL pathname.
  * Localization functions and type definitions.
  */
+import type { RouteKey, RouteField, PageInfo } from "./routes.ts"
+import { ROUTES } from "./routes.ts"
 
 /**
  * Fully supported website lanugages (first listed is primary/default)
@@ -29,6 +31,22 @@ export type LocalizedString = string |
 // Unlike LocalizedString, LangString requires all supported languages to be defined
 export type LangString = (Record<PublicLanguage, string>
   & Partial<Record<Exclude<Language, PublicLanguage>, string>>);
+
+export interface LocalizedListItem {
+  text: LocalizedString;
+  listType?: "ul" | "ol" | "h3" | "h2" | "h1"; // Defaults to "ul" if omitted
+  children?: LocalizedList[];
+};
+/**
+ * Localized list of strings. Can be nested for multiple levels (or just a single localized string).
+ */
+export type LocalizedList = LocalizedString | LocalizedListItem;
+export function isLocalizedString(val: LocalizedList | undefined): val is LocalizedString {
+  return (
+    val !== undefined &&
+    (typeof val === "string" || !("text" in val))
+  );
+};
 
 // Map language codes to valid BCP 47 locale strings for strict browser internationalization engines
 export const langToLocale: Record<Language, SupportedLocale> = {
@@ -62,14 +80,31 @@ function toLang(l: Language | SupportedLocale): Language {
  * @param locale Language or supported locale to use
  * @returns Localized string, or an empty string if no text is provided.
  */
-export function localeString(
+export function toLocaleString(
     text: LocalizedString | undefined,
     locale: PublicLanguage | SupportedLocale,
-  ): string
-{
+  ): string {
   if (!text) return "";
   if (typeof text === "string") return text;
   return text[toLang(locale)] || text[DEFAULT_LANG] || "";
+};
+
+export function getLocalizedPageInfo(
+    key: RouteKey,
+    locale: PublicLanguage | SupportedLocale = DEFAULT_LANG,
+  ): PageInfo {
+    const page = ROUTES[key];
+    const localized = Object.fromEntries(
+      (Object.keys(page) as RouteField[]).map((f) => [
+        f,
+        toLocaleString(page[f], locale),
+      ]),
+    ) as Record<RouteField, string>;
+
+    return {
+      ...localized,
+      id: key,
+    };
 };
 
 /**

@@ -6,7 +6,7 @@ import { guides } from "../../../data/stays/guides/";
 import { units, type UnitKey } from "../../../data/stays/units/";
 import type { UnitConfig } from "../../../data/stays/unitTypes.ts";
 import type { PublicLanguage } from "../../../data/i18n.ts";
-import { logInfo, logDebug } from "../../../data/config.ts";
+import { logInfo, logDebug, assert } from "../../../data/config.ts";
 
 
 // Generate static paths AND pass props to the page
@@ -26,11 +26,7 @@ const { unit, lang } : Props = Astro.props;
 
 logDebug("Astro.props.unit =", Astro.props.unit);
 
-if (!unit) {
-  const err = "Unit is undefined inside component!";
-  console.error(err);
-  throw new Error(err);
-};
+assert(unit, "Unit is undefined inside component!");
 
 logInfo("unit.id =", unit.id);
 logInfo("unit.location =", unit.location);
@@ -57,12 +53,12 @@ const photos = Object.fromEntries(
   <h1>{unit.name} – Stay at Studio Sun & Sea</h1>
 
   <section>
-    <LocaleHtml text={unit.summary} locale={lang} />
+    <LocaleHtml content={unit.summary} locale={lang} />
   </section>
 
   <section>
     <h2>About This Stay</h2>
-    <LocaleHtml text={unit.description} locale={lang} />
+    <LocaleHtml content={unit.description} locale={lang} />
   </section>
 
   <!-- Booking Links -->
@@ -104,7 +100,7 @@ const photos = Object.fromEntries(
 
   <section>
     <h2>Directions</h2>
-    <LocaleHtml text={unit.directions} locale={lang} />
+    <LocaleHtml content={unit.directions} locale={lang} />
   </section>
 
   <!-- Local Guide (Generic Rendering) -->
