@@ -29,8 +29,11 @@ const workshopPool = [
     />
     <Product product={workshops.foundational} locale={lang} />
   </section>
-  <section>
+  <section id={workshops.mindfulness.id}>
     <h2><a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a></h2>
-    <Product product={workshops.mindfulness} locale={lang} summary />
+    <p>
+      <Product product={workshops.mindfulness} locale={lang} summary />
+      Full <a href={workshops.mindfulness.id}>{workshops.mindfulness.name} description</a>.
+    </p>
   </section>
 </BaseLayout>
