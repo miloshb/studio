@@ -99,8 +99,8 @@ export const NEXT_STEPS_ROUTE_KEYS: RouteKey[] = {
  */
 export interface RouteInfo {
   href: LangString,
-  nav: LocalizedString,
-  label: LocalizedString,
+  nav: LangString,
+  label: LangString,
   desc: LangString,
 };
 export type RouteField = keyof RouteInfo;
@@ -173,8 +173,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
   },
   workshops: {
     href: { en: "/en/workshops", de: "/de/workshops" },
-    nav: "Workshops",
-    label: "Yoga Workshops",
+    nav: { en: "Workshops", de: "Workshops" },
+    label: { en: "Yoga Workshops", de: "Yoga Workshops" },
     desc: {
       en: "Deepening Your Practice",
       de: "Vertiefung deiner Praxis",
@@ -194,8 +194,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
   },
   workshopMindfulness: {
     href: { en: "/en/workshops/mindfulness", de: "/de/workshops/mindfulness" },
-    nav: "Mindfulness Workshop",
-    label: "Mindfulness Workshop",
+    nav: { en: "Mindfulness Workshop", de: "Mindfulness Workshop" },
+    label: { en: "Mindfulness Workshop", de: "Mindfulness Workshop" },
     desc: {
       en: "Mindfulness Through Breath, Movement, and Stillness",
       de: "Achtsamkeit durch Atmung, Bewegung und Stille",
@@ -203,8 +203,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
   },
   retreats: {
     href: { en: "/en/retreats", de: "/de/retreats" },
-    nav: "Retreats",
-    label: "Yoga Retreats",
+    nav: { en: "Retreats", de: "Retreats" },
+    label: { en: "Yoga Retreats", de: "Yoga Retreats" },
     desc: {
       en: "Deepen your practice with our yoga retreats",
       de: "Vertiefen Sie Ihre Praxis mit unseren Yoga Retreats",
