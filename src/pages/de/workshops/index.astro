@@ -2,7 +2,7 @@
 // src/pages/de/workshops/index.astro
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import GalleryRandom from "../../../components/GalleryRandom.astro";
-import Product from "../../../components/Product.astro";
+import ProductHtml from "../../../components/ProductHtml.astro";
 import { workshops } from "../../../data/services/workshops.ts";
 import { getLocalizedPageInfo, type PublicLanguage } from "../../../data/i18n.ts";
 
@@ -54,7 +54,7 @@ const page = getLocalizedPageInfo("workshops", lang);
 
   <section id={workshops.mindfulness.id}>
     <h2><a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a></h2>
-    <Product product={workshops.mindfulness} locale={lang} summary />
+    <ProductHtml product={workshops.mindfulness} locale={lang} summary />
     <p>
       Entdecke unsere <a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a> weiter.
     </p>

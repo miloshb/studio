@@ -106,3 +106,5 @@ export const studioClasses: Record<string, Product> = Object.fromEntries(
     { ...product, id, category: "class" },
   ])
 );
+
+export default studioClasses;

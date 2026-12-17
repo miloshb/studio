@@ -85,7 +85,7 @@ const page = getLocalizedPageInfo("pricing", lang);
   <!-- Einzelunterricht -->
   <section id="private">
     <h2>Privatstunden — Einzelunterricht</h2>
-    <PriceTable rows={pricing.sessions.private.prices} />
+    <PriceTable rows={pricing.sessions.single.prices} />
     <p>
       Mehr über Einzelunterricht findest du auf der Seite
       <a href="/de/private/#private">Privat Yogapraxis</a>.
@@ -113,9 +113,20 @@ const page = getLocalizedPageInfo("pricing", lang);
   </section>
 
   <!-- Workshops -->
-  <section id="workshops">
+  <section id="private_workshop">
+    <h2>
+      Private Workshops — Auf eure Gruppe abgestimmt (5-12 Teilnehmende)
+    </h2>
+    <PriceTable rows={pricing.sessions.private_workshop.prices} />
+    <p>
+      Mehr über private Workshops erfährst du auf unserer
+      <a href="/de/private/#private_workshop">Private Yoga</a> Seite.
+    </p>
+  </section>
+
+  <section id="workshop">
     <h2>Workshops</h2>
-    <PriceTable rows={pricing.sessions.workshop.prices} />
+    <PriceTable rows={pricing.workshop.prices} />
     <p>
       Mehr über Aufbau und Inhalte der Workshops findest du auf der Seite
       <a href="/de/workshops">Workshops</a>.

@@ -193,6 +193,12 @@ const rawRetreats: Record<string, RawRetreat> = {
         },
       ],
     },
+    image: {
+      src: "/images/classes/yoga-janu-sirsasana-400.webp",
+      alt: "Janu Śirsāsana",
+      thumbnail: "lg",
+      class: "thumbnail-right",
+    },
     note: "Maximum 8 students; target 5-7; minimum 4",
     duration: 5,
     capacity: 7, // Target participants 5-7
@@ -268,10 +274,10 @@ const rawRetreats: Record<string, RawRetreat> = {
     upgrade: false,
   },
 
-  // RESERVATION products
+  // RESOURCE products
   "bicycle": {
     name: "Bicycle Reservation",
-    category: "reservation",
+    category: "resource",
     description: {
       en: "Reserve a bicycle for the day to explore the island at your own pace.",
       de: "Reserviere ein Fahrrad für den Tag, um die Insel in deinem eigenen Tempo zu erkunden.",
@@ -288,7 +294,7 @@ const rawRetreats: Record<string, RawRetreat> = {
   },
   "eMobility": {
     name: "E-Mobility Reservation",
-    category: "reservation",
+    category: "resource",
     description: {
       en: "Reserve an electric mobility option for the day to explore the island at your own pace.",
       de: "Reserviere ein Elektrofahrzeug für einen Tag, um die Insel in deinem eigenen Tempo zu erkunden.",
@@ -305,7 +311,7 @@ const rawRetreats: Record<string, RawRetreat> = {
   },
   "parking": {
     name: "On-Site Parking Reservation",
-    category: "reservation",
+    category: "resource",
     description: {
       en: "Reserve a parking space for your automobile during your stay.",
       de: "Reserviere einen Parkplatz für dein Auto während deines Aufenthalts.",
@@ -330,3 +336,5 @@ export const retreats: Record<string, ProductPrice> = Object.fromEntries(
   ])
 );
 export type RetreatKey = keyof typeof retreats;
+
+export default retreats;

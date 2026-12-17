@@ -51,10 +51,12 @@ const rawWorkshops: Record<string, RawProduct> = {
   },
 };
 
-// Inject ID and category (treated as mini-retreats) into each workshop for easier reference and type safety
+// Inject ID and category into each workshop for easier reference and type safety
 export const workshops: Record<string, Product> = Object.fromEntries(
   Object.entries(rawWorkshops).map(([id, product]) => [
     id,
-    { ...product, id, category: "retreat" },
+    { ...product, id, category: "workshop" },
   ])
 );
+
+export default workshops;

@@ -5,8 +5,27 @@
 import type { PriceData } from "./currency.ts";
 import type { LocalizedString, LocalizedList } from "./i18n.ts";
 
-export type Category = "class" | "retreat" | "stay" | "reservation";
 /**
+ * Product categories.
+ *
+ * | Category | Offering | Scheduling |
+ * | --- | --- | --- |
+ * | class | Regular yoga, barre, meditation, etc. | Published schedule |
+ * | private | Individual or group instruction | On demand |
+ * | workshop | Focused, extended learning experience | Scheduled or on demand |
+ * | retreat | Multiday immersive experience | Planned in advance |
+ * | stay | Accommodation | Availability based |
+ * | resource | Something with limited availability (e.g. bicycle, parking, room, etc.) | Allocable for a defined period |
+ */
+export type Category =
+  | "class"
+  | "private"
+  | "workshop"
+  | "retreat"
+  | "stay"
+  | "resource";
+
+  /**
  * Product interface defines the structure of the products offered (studio classes, workshops, memberships, yoga retreats, retreat upgrade options, etc.).
  *
  * A Product is fully rendered as:
@@ -55,14 +74,14 @@ export interface ClassPrice extends Product, PriceData {
 };
 
 // Types of private services offered (1-on-1, pair, small group)
-export const SessionKeys = ["private", "duet", "group", "workshop", "private_workshop"] as const;
+export const SessionKeys = ["single", "duet", "group", "private_workshop"] as const;
 export type SessionKey = typeof SessionKeys[number];
 
 /**
- * Private sessions and workshops. For discounting and scheduling, workshops are treated as mini-retreats.
+ * Private sessions and workshops. For discounting and scheduling, workshops and private sessions are treated as 'mini-retreats'.
  */
 export interface SessionPrice extends Product {
-  category: "class" | "retreat";
+  category: "private" | "workshop";
   prices: PriceData[];
   billingUnit: LocalizedString; // Billing unit for prices
   private: boolean; // Whether this session is private or open
@@ -144,7 +163,19 @@ export const categoryDiscount: Record<Category, DiscountInfo> = {
     earlyBird: 0,
     journey: yogaLoyaltyDiscounts,
   },
-  // Retreats and Workshops
+  // Private
+  private: {
+    prepayment: 0,
+    earlyBird: 0,
+    journey: yogaLoyaltyDiscounts,
+  },
+  // Workshops
+  workshop: {
+    prepayment: 5,
+    earlyBird: 5,
+    journey: yogaLoyaltyDiscounts,
+  },
+  // Retreats
   retreat: {
     prepayment: 5,
     earlyBird: 5,
@@ -156,8 +187,8 @@ export const categoryDiscount: Record<Category, DiscountInfo> = {
     earlyBird: 5,
     journey: staysLoyaltyDiscounts,
   },
-  // Reservation products are not eligible for discounts.
-  reservation: {
+  // Resources (reservation products) are not eligible for discounts.
+  resource: {
     prepayment: 0,
     earlyBird: 0,
   },

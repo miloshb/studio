@@ -1,14 +1,11 @@
 ---
 // src/pages/en/retreats.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import StudioImage from "../../components/StudioImage.astro";
 import GalleryRandom from "../../components/GalleryRandom.astro";
 import LocaleHtml from "../../components/LocaleHtml.astro";
-import Product from "../../components/Product.astro";
+import ProductHtml from "../../components/ProductHtml.astro";
 import { pricing } from "../../data/services/pricing.ts";
 import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
-
-const immersionImage = { src: "/images/classes/yoga-janu-sirsasana-400.webp", alt: "Janu Śirsāsana" };
 
 const retreatPool = [
   { src: "/images/teachers/milos-natarajasana-400.webp", alt: "Naṭarājāsana" },
@@ -31,18 +28,12 @@ const page = getLocalizedPageInfo("retreats", lang);
       thumbnail="lg"
       class="thumbnail-right"
     />
-    <Product product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} />
+    <ProductHtml product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} />
   </section>
 
   <section id="advancedImmersion">
     <h2>Studio Sun & Sea Advanced Immersion</h2>
-    <StudioImage
-      src={immersionImage.src}
-      alt={immersionImage.alt}
-      thumbnail="lg"
-      class="thumbnail-right"
-    />
-    <Product product={pricing.retreats.retreats.find((p) => p.id === "advancedImmersion")} locale={lang} />
+    <ProductHtml product={pricing.retreats.retreats.find((p) => p.id === "advancedImmersion")} locale={lang} summary={false} />
   </section>
 
   <section id="options">
