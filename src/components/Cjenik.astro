@@ -20,7 +20,7 @@ const archiveDir = path.resolve("public/cjenici");
 let archivedLists: { filename: string; date: string; href: string }[] = [];
 
 if (fs.existsSync(archiveDir)) {
-  archivedLists = fs
+  const sorted = fs
     .readdirSync(archiveDir)
     .map((filename) => {
       const match = filename.match(/(\d{4}-\d{2}-\d{2})\.csv$/);
@@ -31,8 +31,12 @@ if (fs.existsSync(archiveDir)) {
         href: `/cjenici/${filename}`,
       };
     })
-    .filter((item): item is NonNullable<typeof item> => item !== null && item.date >= cutoffStr)
+    .filter((item): item is NonNullable<typeof item> => item !== null)
     .sort((a, b) => b.date.localeCompare(a.date)); // Newest first
+
+  const firstOlderIdx = sorted.findIndex((item) => item.date < cutoffStr);
+  archivedLists =
+    firstOlderIdx === -1 ? sorted : sorted.slice(0, firstOlderIdx + 1);
 }
 
 const content = {
@@ -43,7 +47,7 @@ const content = {
     downloadTerm: "službeni cjenik",
     downloadSuffix: "(CSV format / NN 101/2026)",
     afterDownload: "for personal records or for use in financial and administrative processes.",
-    archiveLabel: "Previous price lists (30-day regulatory archive):",
+    archiveLabel: "Previous price lists (regulatory archive):",
     archiveItemSuffix: "(CSV)",
   },
   de: {
@@ -53,7 +57,7 @@ const content = {
     downloadTerm: "(službeni cjenik)",
     downloadSuffix: "herunter (CSV-Format / NN 101/2026)",
     afterDownload: "für persönliche Unterlagen oder zur Verwendung in Finanz- und Verwaltungsprozessen.",
-    archiveLabel: "Vorherige Preislisten (gesetzliches 30-Tage-Archiv):",
+    archiveLabel: "Vorherige Preislisten (gesetzliches Archiv):",
     archiveItemSuffix: "(CSV)",
   },
   hr: {
