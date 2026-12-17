@@ -24,11 +24,11 @@ const { product, locale = DEFAULT_LANG, tagline, summary} : Props = Astro.props;
 
 {summary || tagline ? (
   <>
-    {(tagline === true) && <LocaleHtml content={product?.tagline} locale={locale} delim="br" />}
-    {(summary === true) &&
-      assert(product?.summary, "Product summary is missing!") &&
+    {tagline && <LocaleHtml content={product?.tagline} locale={locale} delim="br" />}
+    {summary && (<>
+      {assert(product?.summary, "Product summary is missing!")}
       <LocaleHtml content={product?.summary} locale={locale} />
-    }
+    </>)}
   </>
   ) : (
   <div id={product?.id} class="product-content">
