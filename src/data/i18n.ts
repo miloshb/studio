@@ -34,7 +34,7 @@ export type LangString = (Record<PublicLanguage, string>
 
 export interface LocalizedListItem {
   text: LocalizedString;
-  listType?: "ul" | "ol" | "h3" | "h2" | "h1"; // Defaults to "ul" if omitted
+  listType?: "ul" | "ol" | "h3" | "h2" | "h1" | "br"; // Defaults to "ul" if omitted
   children?: LocalizedList[];
 };
 /**

@@ -30,26 +30,46 @@ const lines = text
 
 const ListTag = (!isLS && content.listType) || "ul";
 const DelimTag = delim ?? "p";
+const d: Props["delim"] = delim ??
+  (!isLS
+    ? content.listType === "ul" || content.listType === "ol"
+      ? undefined
+      : (content.listType ?? "h3")
+    : undefined
+  );
+
 logDebug("delim:", delim);
+logDebug("d:", d);
 logDebug("DelimTag:", DelimTag);
 logDebug("text: ", text);
-logDebug(!isLS && content.children);
+logDebug("isList: ", !isLS && content.children);
 ---
 
-{isLS ?
-  (delim === "br" ? (
-    lines.map((line, i) => (
+{isLS ? (
+  lines.map((line) => {
+    const colonIdx = line.indexOf(":");
+    const body =
+      colonIdx > -1 && colonIdx + 1 < line.length ? (
+        <>
+          <b>{line.slice(0, colonIdx)}:</b>
+          {line.slice(colonIdx + 1)}
+        </>
+      ) : (
+        line
+      );
+    return delim === "br" ? (
       <>
-        {i > 0 && <br />}
-        {line}
+        {body}
+        <br />
       </>
-    ))
+    ) : (
+      <DelimTag>{body}</DelimTag>
+    );
+  })
   ) : (
-    lines.map((line) => <DelimTag>{line}</DelimTag>)
-  )) :
-  ( <>
+  <>
     {text ? ( <>
-      <Astro.self content={text} locale={locale} delim={delim ?? "h3"} />
+      <Astro.self content={text} locale={locale} delim={d} />
       {content.children && (
         <ListTag>
           {content.children.map((child) => (
@@ -61,10 +81,12 @@ logDebug(!isLS && content.children);
       {content.children && (
         <DelimTag>
           {content.children.map((child) => (
-            <Astro.self content={child} locale={locale} delim={delim} />
+            <Astro.self content={child} locale={locale} delim={d} />
           ))}
         </DelimTag>
       )}
-    </> )}
-  </> )
+    </>
+    )}
+  </>
+  )
 }

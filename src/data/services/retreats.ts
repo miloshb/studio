@@ -164,12 +164,8 @@ const rawRetreats: Record<string, RawRetreat> = {
       hr: "Intenzivan petodnevni program u maloj grupi namijenjen posvećenim praktičarima koji žele produbiti svoju praksu. Advanced Immersion može se pohađati kao samostalni retreat ili kao produžetak 7-dnevnog retreata te pruža dodatno vrijeme za praksu, refleksiju i individualno vodstvo u usmjerenijem i intimnijem okruženju.",
     },
     description: {
-      en: "Advanced Immersion focuses on sustained practice, individual attention, thoughtful discussion, and integration. Group size is intentionally limited (six to eight participants) to preserve an intimate learning environment.",
-      de: "Die Advanced Immersion konzentriert sich auf nachhaltige Praxis, individuelle Begleitung, vertiefende Gespräche und Integration. Die Gruppengröße ist bewusst auf sechs bis acht Teilnehmende begrenzt, um einen persönlichen und konzentrierten Rahmen zu ermöglichen.",
-    },
-    detail: {
-      en: "Including a six-night stay with arrival on Saturday, Advanced Immersion creates space for deeper exploration and reflection through five days of guided programming beginning on Sunday.\n Participation requires an application and may not be appropriate for every student or stage of practice.\n Advanced Immersion may be attended as a standalone offering or, when available, as a continuation of the Studio Sun & Sea 7-Day Yoga Retreat. Retreat participants receive priority consideration and are eligible for continuation pricing when extending directly into the Advanced Immersion.",
-      de: "Mit sechs Übernachtungen und Anreise am Samstag schafft die Advanced Immersion Raum für Vertiefung und Reflexion durch fünf Tage intensiver Begleitung, beginnend am Sonntag.\n Die Teilnahme erfolgt auf Bewerbung und ist nicht für jede Person oder jede Phase der Praxis geeignet.\n Die Advanced Immersion kann als eigenständiges Angebot besucht werden oder, sofern verfügbar, direkt an das Studio Sun & Sea 7-Day Yoga Retreat anschließen. Teilnehmende des Retreats werden bei der Platzvergabe bevorzugt und können bei direktem Übergang den Fortsetzungspreis in Anspruch nehmen.",
+      en: "Advanced Immersion focuses on sustained practice, individual attention, thoughtful discussion, and integration. Group size is intentionally limited (six to eight participants) to preserve an intimate learning environment.\n Including a six-night stay with arrival on Saturday, Advanced Immersion creates space for deeper exploration and reflection through five days of guided programming beginning on Sunday.\n Participation requires an application and may not be appropriate for every student or stage of practice.\n Advanced Immersion may be attended as a standalone offering or, when available, as a continuation of the Studio Sun & Sea 7-Day Yoga Retreat. Retreat participants receive priority consideration and are eligible for continuation pricing when extending directly into the Advanced Immersion.",
+      de: "Die Advanced Immersion konzentriert sich auf nachhaltige Praxis, individuelle Begleitung, vertiefende Gespräche und Integration. Die Gruppengröße ist bewusst auf sechs bis acht Teilnehmende begrenzt, um einen persönlichen und konzentrierten Rahmen zu ermöglichen.\n Mit sechs Übernachtungen und Anreise am Samstag schafft die Advanced Immersion Raum für Vertiefung und Reflexion durch fünf Tage intensiver Begleitung, beginnend am Sonntag.\n Die Teilnahme erfolgt auf Bewerbung und ist nicht für jede Person oder jede Phase der Praxis geeignet.\n Die Advanced Immersion kann als eigenständiges Angebot besucht werden oder, sofern verfügbar, direkt an das Studio Sun & Sea 7-Day Yoga Retreat anschließen. Teilnehmende des Retreats werden bei der Platzvergabe bevorzugt und können bei direktem Übergang den Fortsetzungspreis in Anspruch nehmen.",
     },
     note: "Maximum 8 students; target 5-7; minimum 4",
     duration: 5,
@@ -197,13 +193,39 @@ const rawRetreats: Record<string, RawRetreat> = {
       en: "A week of practice, reflection, community, and renewal on the Dalmatian island of Brač.",
       de: "Eine Woche Praxis, Reflexion, Gemeinschaft und Erneuerung auf der dalmatinischen Insel Brač.",
     },
-    description: {
+    summary: {
       en: "The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.",
       de: "Das Studio Sun & Sea Yoga Retreat schafft Raum fernab vom Tempo und den Ablenkungen des Alltags. Durch tägliche Yogapraxis, angeleitete Einheiten, Zeit für Erholung, gemeinsame Mahlzeiten und persönliche Reflexion werden die Teilnehmenden eingeladen, wieder bei sich selbst anzukommen und ihre Beziehung zur eigenen Praxis zu vertiefen.",
     },
-    detail: {
+    description: {
       en: "The retreat includes seven days of guided programming and an eight-night stay. Optional arrival begins on Saturday, allowing time for travel and a relaxed transition into the week. Formal retreat programming begins on Sunday and concludes the following Saturday. Departure is on Sunday.\n Shared stay and daily breakfast is included. Optional upgrades such as Wellness Suites and single-occupancy can be added based on availability.",
       de: "Das Retreat umfasst sieben Tage Programm sowie einen achttägigen Aufenthalt. Die Anreise ist bereits am Samstag möglich und ermöglicht eine entspannte Ankunft auf der Insel. Das offizielle Retreat startet am Sonntag und endet am darauffolgenden Samstag. Die Abreise erfolgt am Sonntag.\n Ein gemeinsamer Aufenthalt sowie tägliches Frühstück sind inbegriffen. Wellness-Suiten und Einzelbelegung können je nach Verfügbarkeit hinzugebucht werden.",
+    },
+    detail: {
+      text: "",
+      listType: "br",
+      children: [
+        {
+          en: "Programming: 7 Full Days",
+          de: "Programm: 7 volle Tage",
+        },
+        {
+          en: "Stay: 8 Nights Included (double occupancy w/ breakfast)",
+          de: "Aufenthalt: 8 Übernachtungen inklusive (Doppelzimmer mit Frühstück)",
+        },
+        {
+          en: "Schedule: Saturday Arrival · Sunday Opening · Saturday Closing · Sunday Departure",
+          de: "Ablauf: Anreise Samstag · Eröffnung Sonntag · Abschluss Samstag · Abreise Sonntag",
+        },
+        {
+          en: "Group Size: 12–16 Participants",
+          de: "Gruppengröße: 12–16 Teilnehmende",
+        },
+        {
+          en: "Experience Level: Open to All Levels",
+          de: "Erfahrung: Für alle Levels geeignet",
+        },
+      ],
     },
     note: "Maximum 16 students; target 12-14; minimum 5-6",
     duration: 7,

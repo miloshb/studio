@@ -4,7 +4,7 @@
  */
 import { getSiteConfig, logInfo, logDebug } from "./config.ts";
 import { DEFAULT_LANG, LANGS } from "./i18n.ts";
-import type { LangString, LocalizedString, Language } from "./i18n.ts";
+import type { LangString, Language } from "./i18n.ts";
 
 const site = getSiteConfig();
 
