@@ -83,7 +83,7 @@ logDebug("isList: ", !isLS && content.children);
       {content.children.map((child, i) => (
         <>
           {content.listType === "br" && i > 0 && <br />}
-          <Astro.self content={child} locale={locale} delim={content.listType === "br" ? "br" : delim} />
+          <Astro.self content={child} locale={locale} delim={d} />
         </>
       ))}
     </DelimTag>
