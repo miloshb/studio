@@ -2,17 +2,17 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductHtml from "../../components/ProductHtml.astro";
 import { toLocaleString, getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
-import privates from "../../data/services/privates.ts"
+import { privateSessions } from "../../data/services/privates.ts"
 
 const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
-const page = getLocalizedPageInfo("workshops", lang);
+const page = getLocalizedPageInfo("private", lang);
 const hrefBooking = `/${lang}/private-booking`;
 ---
 
 <BaseLayout lang={lang} page={page.id} title={page.label}>
   <h1>{page.label}</h1>
 
-  {Object.values(privates).forEach((p) => (
+  {Object.values(privateSessions).map((p) => (
     <section id={p.id}>
       <h2><a href={hrefBooking}>{p.name}</a> — {toLocaleString(p.tagline, lang)}</h2>
       <ProductHtml product={p} locale={lang} summary={false} />
@@ -25,15 +25,11 @@ const hrefBooking = `/${lang}/private-booking`;
   ))}
 
   <section class="next-steps">
-    <h2>Book a Private Yoga Session</h2>
+    <h2>Book {page.label}</h2>
     <p>
       When you’re ready to schedule, you can book your private yoga appointment directly through Mindbody.
     </p>
-    <p>
-      <a class="button" href="/en/private-booking">
-        Book Private Session
-      </a>
-    </p>
+    <p><a class="button" href={hrefBooking}>Book</a></p>
     <p>
       Kunga Yoga is a service-oriented, non-lineage style of yoga for all people of all backgrounds, shapes, sizes, and abilities. “Kunga” means “to help or to serve,” and duet sessions reflect this spirit through shared support, connection, and compassionate guidance.
     </p>
