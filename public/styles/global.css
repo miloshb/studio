@@ -262,7 +262,6 @@ table.no-global td:last-child {
 
 section {
   border-bottom: 1px solid var(--color-border);
-  color: var(--color-text-soft);
 }
 
 .product-content ol > li {

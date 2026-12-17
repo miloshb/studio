@@ -36,8 +36,8 @@ const classEntries = Object.entries(studioClasses);
     {classEntries.filter(([, c]) => c.inventory !== 0)
       .map(([id, c]) => (
       <h3><a href={`/de/schedule/#${id}`}>{c.name}</a></h3>
+      <Product product={c} locale={lang} summary />
       <p>
-        <Product product={c} locale={lang} summary />
         Mehr dazu auf der <a href={`/de/classes/#${id}`}>Kursseite</a>.
       </p>
     ))}

@@ -54,8 +54,8 @@ const page = getLocalizedPageInfo("workshops", lang);
 
   <section id={workshops.mindfulness.id}>
     <h2><a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a></h2>
+    <Product product={workshops.mindfulness} locale={lang} summary />
     <p>
-      <Product product={workshops.mindfulness} locale={lang} summary />
       Entdecke unsere <a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a> weiter.
     </p>
   </section>
