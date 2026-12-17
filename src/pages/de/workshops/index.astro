@@ -1,6 +1,10 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import GalleryRandom from "../../components/GalleryRandom.astro";
+// src/pages/de/workshops/index.astro
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import GalleryRandom from "../../../components/GalleryRandom.astro";
+import Product from "../../../components/Product.astro";
+import { workshops } from "../../../data/services/workshops.ts";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../../data/i18n.ts";
 
 const workshopPool = [
   { src: "/images/teachers/milos-natarajasana-400.webp", alt: "Naṭarājāsana" },
@@ -8,13 +12,16 @@ const workshopPool = [
   { src: "/images/classes/yoga-eka-pada-adho-mukha-svanasana-400.webp", alt: "Eka Pāda Adho Mukha Śvānāsana" },
   { src: "/images/classes/yoga-class-sukhasana-nyana-mudra-400.webp", alt: "Sukhasana Nyāna Mudrā" },
 ];
+
+const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("workshops", lang);
 ---
 
-<BaseLayout lang="de" page="workshops" title="Yoga Workshops">
-  <h1>Yoga Workshops</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
 
   <section>
-    <h2>Vertiefung deiner Praxis</h2>
+    <h2>{page.desc}</h2>
     <GalleryRandom
       imagePool={workshopPool}
       thumbnail="lg"
@@ -42,6 +49,14 @@ const workshopPool = [
 
     <p>
       Ob du neu im Yoga bist oder deine Praxis verfeinern möchtest - Workshops bieten einen unterstützenden Raum für nachhaltiges Wachstum.
+    </p>
+  </section>
+
+  <section id={workshops.mindfulness.id}>
+    <h2><a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a></h2>
+    <Product product={workshops.mindfulness} locale={lang} summary />
+    <p>
+      Entdecke unsere <a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a> weiter.
     </p>
   </section>
 </BaseLayout>

@@ -2,15 +2,19 @@
 // src/pages/de/schedule-overview.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScheduleGrid from "../../components/ScheduleGrid.astro";
+import Product from "../../components/Product.astro";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { company } from "../../data/config.ts";
 import { studioClasses } from "../../data/services/classes.ts";
-import LocaleHtml from "../../components/LocaleHtml.astro";
+
+const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("scheduleOverview", lang);
 
 const classEntries = Object.entries(studioClasses);
 ---
 
-<BaseLayout lang="de" page="scheduleOverview" title="Wochenrhythmus">
-  <h1>Wochenrhythmus</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
   <p>
     Hier finden Sie einen schnellen Überblick über den wöchentlichen Rhythmus bei Studio Sun & Sea.
     Für Buchungen und die aktuellsten Verfügbarkeiten besuchen Sie bitte den
@@ -19,7 +23,7 @@ const classEntries = Object.entries(studioClasses);
     <a href="/de/classes/">Kursseite</a>.
   </p>
 
-  <ScheduleGrid lang="de" />
+  <ScheduleGrid lang={lang} />
 
   <p>
     Für Buchungen und die aktuellsten Verfügbarkeiten besuchen Sie bitte den
@@ -29,11 +33,11 @@ const classEntries = Object.entries(studioClasses);
   <section>
     <h2>Kursarten</h2>
 
-    {classEntries.filter(([id, c]) => c.inventory !== 0)
+    {classEntries.filter(([, c]) => c.inventory !== 0)
       .map(([id, c]) => (
       <h3><a href={`/de/schedule/#${id}`}>{c.name}</a></h3>
+      <Product product={c} locale={lang} summary />
       <p>
-        <LocaleHtml text={c.summary} locale="de" br/>
         Mehr dazu auf der <a href={`/de/classes/#${id}`}>Kursseite</a>.
       </p>
     ))}
@@ -41,7 +45,8 @@ const classEntries = Object.entries(studioClasses);
     <h3>Gestalten Sie den Stundenplan mit</h3>
     <p>
       Ihre Rückmeldung ist wertvoll! Helfen Sie uns, den Wochenrhythmus optimal zu gestalten, indem Sie Ihre Wünsche und Verfügbarkeiten mitteilen.
-      Wenn Sie Interesse an <a href="/de/kontakt/?interest=yin">Yin</a>,
+      Wenn Sie Interesse an
+      <a href="/de/kontakt/?interest=yin">Yin</a>,
       <a href="/de/kontakt/?interest=barre">Barre</a> oder
       <a href="/de/kontakt/?interest=meditation">Meditation</a> haben,
       lassen Sie es uns wissen.

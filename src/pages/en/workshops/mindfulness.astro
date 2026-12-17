@@ -1,0 +1,20 @@
+---
+// src/pages/en/workshops/mindfulness.astro
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Product from "../../../components/Product.astro";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../../data/i18n.ts";
+import { workshops } from "../../../data/services/workshops.ts";
+
+const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("workshopMindfulness", lang);
+---
+
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
+
+  <section>
+    <h2>{page.desc}</h2>
+    <Product product={workshops.mindfulness} locale={lang} />
+    <p><a href={`/en/workshops/booking/#${workshops.mindfulness.id}`}>Book the {workshops.mindfulness.name}</a></p>
+  </section>
+</BaseLayout>

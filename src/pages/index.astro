@@ -1,6 +1,5 @@
 ---
-import { DEFAULT_LANG, LANGS } from "../data/i18n.ts";
-import { LANG_STORE_KEY } from "../data/config.ts";
+import { DEFAULT_LANG } from "../data/i18n.ts";
 ---
 
 <!DOCTYPE html>
@@ -10,22 +9,25 @@ import { LANG_STORE_KEY } from "../data/config.ts";
     <title>Redirecting…</title>
     <noscript><meta http-equiv="refresh" content={`0;url=/${DEFAULT_LANG}/`} /></noscript>
 
-    <script is:inline define:vars={{ defaultLang: DEFAULT_LANG, LANGS, LANG_STORE_KEY }}>
+    <script is:inline>
+      import { ALL_LANGS, DEFAULT_LANG } from "../data/i18n";
+      import { LANG_STORE_KEY } from "../data/config.ts";
+
       let targetLang = localStorage.getItem(LANG_STORE_KEY);
 
       if (!targetLang) {
-        const browserLanguages = navigator.languages || [navigator.language || defaultLang];
+        const browserLanguages = navigator.languages || [navigator.language || DEFAULT_LANG];
 
         for (const lang of browserLanguages) {
           const shortCode = String(lang).split('-')[0].toLowerCase();
-          if (LANGS.includes(shortCode)) {
+          if (ALL_LANGS.includes(shortCode)) {
             targetLang = shortCode;
             break;
           }
         }
       }
 
-      targetLang = targetLang || defaultLang;
+      targetLang = targetLang || DEFAULT_LANG;
       try {
         localStorage.setItem(LANG_STORE_KEY, targetLang);
       } catch (e) {

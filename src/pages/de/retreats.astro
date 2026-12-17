@@ -6,7 +6,7 @@ import GalleryRandom from "../../components/GalleryRandom.astro";
 import LocaleHtml from "../../components/LocaleHtml.astro";
 import Product from "../../components/Product.astro";
 import { pricing } from "../../data/services/pricing.ts";
-import type { PublicLanguage } from "../../data/i18n.ts";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 
 const immersionImage = { src: "/images/classes/yoga-janu-sirsasana-400.webp", alt: "Janu Śirsāsana" };
 
@@ -18,10 +18,11 @@ const retreatPool = [
 ];
 
 const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("retreats", lang);
 ---
 
-<BaseLayout lang={lang} page="retreats" title="Yoga Retreats">
-  <h1>Yoga Retreats</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
 
   <section id="retreat">
     <h2>Studio Sun & Sea 7-Day Yoga Retreat</h2>
@@ -31,13 +32,6 @@ const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
       class="thumbnail-right"
     />
     <Product product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} />
-    <p>
-      <strong>Programm:</strong> 7 volle Tage<br />
-      <strong>Aufenthalt:</strong> 8 Übernachtungen inklusive (Doppelzimmer mit Frühstück)<br />
-      <strong>Ablauf:</strong> Anreise Samstag · Eröffnung Sonntag · Abschluss Samstag · Abreise Sonntag<br />
-      <strong>Gruppengröße:</strong> 12–16 Teilnehmende<br />
-      <strong>Erfahrung:</strong> Für alle Levels geeignet<br />
-    </p>
   </section>
 
   <section id="advancedImmersion">
@@ -49,13 +43,6 @@ const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
       class="thumbnail-right"
     />
     <Product product={pricing.retreats.retreats.find((p) => p.id === "advancedImmersion")} locale={lang} />
-    <p>
-      <strong>Programm:</strong> 5 volle Tage<br />
-      <strong>Aufenthalt:</strong> 6 Übernachtungen inklusive (Doppelzimmer mit Frühstück)<br />
-      <strong>Ablauf:</strong> Anreise Samstag · Eröffnung Sonntag · Abschluss Donnerstag · Abreise Freitag<br />
-      <strong>Gruppengröße:</strong> 6–8 Teilnehmende<br />
-      <strong>Erfahrung:</strong> Bewerbung erforderlich<br />
-    </p>
   </section>
 
   <section id="options">
@@ -66,14 +53,14 @@ const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
     {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay")).map((product) => (
       <>
       <h4>{product.name}</h4>
-      <LocaleHtml text={product.summary? product.summary : product.description} locale={lang} />
+      <LocaleHtml content={product.summary? product.summary : product.description} locale={lang} />
       </>
     ))}
     <h3>Erweiterungsmöglichkeiten</h3>
     {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat")).map((product) => (
       <>
       <h4>{product.name}</h4>
-      <LocaleHtml text={product.summary? product.summary : product.description} locale={lang} />
+      <LocaleHtml content={product.summary? product.summary : product.description} locale={lang} />
       </>
     ))}
     <p>Alle Optionen unterliegen der Verfügbarkeit und müssen vorab reserviert werden.</p>

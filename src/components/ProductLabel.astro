@@ -1,0 +1,39 @@
+---
+// src/components/ProductLabel.astro
+import type { PriceData } from "../data/currency.ts";
+import type { LocalizedString, PublicLanguage, SupportedLocale } from "../data/i18n.ts";
+import { formatDuration, toLocaleString } from "../data/i18n.ts";
+
+interface PriceDisplay extends PriceData {
+  name?: string; // Product Name (always English: "Single Class", "Unlimited Month", "Yoga Retreat", "Integration Stay", etc.)
+  label?: LocalizedString; // Product Label or Marketing title for listing pages
+};
+
+/**
+ * Resolves localized product label and outputs as HTML with fallback to the default locale.
+ * @param product ProductPrice object containing localized content
+ * @param locale Language or supported locale to use
+ * @returns Outputs localized HTML
+ */
+interface Props {
+  product: PriceDisplay;
+  locale: PublicLanguage | SupportedLocale;
+  labelOverride?: boolean;
+  billingUnitDisplay?: "label" | "price" | "both" | "none" | "header";
+};
+const { product, locale, labelOverride = false, billingUnitDisplay } : Props = Astro.props;
+
+const label = labelOverride ?
+  (product.label ? toLocaleString(product.label, locale) : product.name) :
+  formatDuration(product.duration, locale);
+const displayBillingUnit = (billingUnitDisplay === "label" || billingUnitDisplay === "both") && product.billingUnit;
+---
+
+{
+  <>
+    {label}
+    {displayBillingUnit && (
+      <span class="billing-unit">({toLocaleString(product.billingUnit, locale)})</span>
+    )}
+  </>
+}

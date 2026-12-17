@@ -1,8 +1,11 @@
 ---
 // src/components/Product.astro
 import LocaleHtml from "./LocaleHtml.astro";
+import StudioImage from "./StudioImage.astro";
 import type { Product } from "../data/types.ts";
 import type { PublicLanguage, SupportedLocale } from "../data/i18n.ts";
+import { DEFAULT_LANG } from "../data/i18n.ts";
+import { assert } from "../data/config.ts";
 
 /**
  * Resolves localized content and outputs as HTML with fallback to the default locale.
@@ -11,12 +14,31 @@ import type { PublicLanguage, SupportedLocale } from "../data/i18n.ts";
  * @returns Outputs localized HTML
  */
 interface Props {
-    product: Product | undefined,
-    locale: PublicLanguage | SupportedLocale,
+  product: Product | undefined,
+  locale?: PublicLanguage | SupportedLocale,
+  summary?: boolean, // true => only summary; false => exclude summary; undefined => included
 };
-const { product, locale } = Astro.props;
+const { product, locale = DEFAULT_LANG, summary} : Props = Astro.props;
 ---
 
-<LocaleHtml text={product?.tagline} locale={locale} />
-<LocaleHtml text={product?.description} locale={locale} />
-<LocaleHtml text={product?.detail} locale={locale} />
+{summary ? (
+  <>
+    {assert(product?.summary, "Product summary is missing!")}
+    <LocaleHtml content={product?.summary} locale={locale} />
+  </>
+  ) : (
+  <div id={product?.id} class="product-content">
+    {product?.image && (
+    <StudioImage
+      src={product.image.src}
+      alt={product.image.alt}
+      thumbnail={product.image.thumbnail}
+      class={product.image.class}
+    />)}
+    <LocaleHtml content={product?.tagline} locale={locale} />
+    {(summary !== false) && <LocaleHtml content={product?.summary} locale={locale} />}
+    <LocaleHtml content={product?.description} locale={locale} />
+    <LocaleHtml content={product?.detail} locale={locale} />
+  </div>
+  )
+}

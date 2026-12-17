@@ -1,9 +1,9 @@
 // src/pages/pricing.csv.ts
 import type { APIRoute } from "astro";
 import type { PriceData } from "../data/currency.ts";
-import type { ClassPrice, ProductPrice, SessionPrice } from "../data/types.ts";
+import type { ClassPrice, DiscountKey, ProductPrice, SessionPrice } from "../data/types.ts";
 import type { SupportedLocale } from "../data/i18n.ts";
-import { DEFAULT_LANG, formatDuration, localeString } from "../data/i18n.ts";
+import { DEFAULT_LANG, formatDuration, toLocaleString } from "../data/i18n.ts";
 import { formatMultiCurrency, discountedPrice } from "../data/currency.ts";
 import { company, logDebug } from "../data/config.ts";
 import { pricing } from "../data/services/pricing.ts";
@@ -43,10 +43,32 @@ type CsvRow = {
 
 // LABELS
 const validityUnit = "mjeseci"; // Croatian for "months"
-const rl = {
-  addon: "Retreat dodatak",
-  discount: "Paket popust",
-  posebni_oblik_prodaje: "Paket / Popust uz Retreat",
+type DiscountLabel = {
+  prefix: string;
+  discount: string;
+  posebni_oblik_prodaje: string;
+};
+const label: Record<DiscountKey, DiscountLabel> = {
+  retreat: {
+    prefix: "Retreat dodatak: ",
+    discount: "Paket popust",
+    posebni_oblik_prodaje: "Paket / Popust uz Retreat",
+  },
+  prepayment: {
+    prefix: "",
+    discount: "Plaćanje u cijelosti",
+    posebni_oblik_prodaje: "Popust na jednokratno plaćanje",
+  },
+  earlyBird: {
+    prefix: "",
+    discount: "Rana prijava",
+    posebni_oblik_prodaje: "Rana prijava",
+  },
+  journey: {
+    prefix: "",
+    discount: "Članski popust",
+    posebni_oblik_prodaje: "Članski popust",
+  },
 };
 
 function extractRows(): CsvRow[] {
@@ -70,18 +92,19 @@ function extractRows(): CsvRow[] {
   const addPrice = (
     price: ClassPrice,
   ) => {
-    const label = localeString(price.label, locale);
-    const sublabel = `${price.name || localeString(price.label, DEFAULT_LANG)}`;
+    const label = toLocaleString(price.label, locale);
+    const sublabel = `${price.name || toLocaleString(price.label, DEFAULT_LANG)}`;
     const validityLabel = price.validity ? ` - ${price.validity} ${validityUnit}` : "";
     addProduct(
       `${label} (${sublabel}${validityLabel})`,
       price.eur);
   };
 
-  const addSession = (
+  const addSessionProducts = (
     session: SessionPrice,
   ) => {
-    const label = localeString(session.label, locale);
+    let label = toLocaleString(session.label, locale);
+    session.category === "retreat" ? label += " — " + toLocaleString(session.billingUnit, locale) : null;
     session.prices.forEach((p: PriceData) => {
       addProduct(`${label}: ${formatDuration(p.duration, locale)}`, p.eur);
     });
@@ -103,24 +126,28 @@ function extractRows(): CsvRow[] {
     addPrice(p);
   });
 
-  // 4-7. Sessions (Private, Duet, Group, Workshop)
+  // 4-7. Sessions (Private, Duet, Group, Workshop, etc.)
   Object.values(pricing.sessions).filter((p) => p.unpublished !== true).forEach((p: SessionPrice) => {
-    addSession(p);
+    addSessionProducts(p);
   });
 
   // 8. Retreats
   pricing.retreats.retreats.forEach((p: ProductPrice) => {
-    addProduct(`${localeString(p.label, locale)}: ${p.name}`, p.eur);
+    addProduct(`${toLocaleString(p.label, locale)}: ${p.name}`, p.eur);
   });
 
   // 9. Retreat Add-ons
   const retreatUpgrades = pricing.retreats.upgrades;
   Object.values(retreatUpgrades).filter((product) => (product.upgrade)).forEach((p: ProductPrice) => {
     if (p.eur <= 0) return;
+    const l = label.retreat;
     if(p.discountApply) {
-      addProduct(`${rl.addon}: ${p.name} (${rl.discount} - ${p.discountApply}%)`, discountedPrice(p).eur, rl.posebni_oblik_prodaje, p.eur);
+      addProduct(`${l.prefix}${p.name} (${l.discount} - ${p.discountApply}%)`,
+        discountedPrice(p).eur,
+        l.posebni_oblik_prodaje,
+        p.eur);
     } else {
-      addProduct(`${rl.addon}: ${p.name} (${localeString(p.billingUnit, locale)})`, p.eur);
+      addProduct(`${l.prefix}${p.name} (${toLocaleString(p.billingUnit, locale)})`, p.eur);
     }
   });
   return rows;

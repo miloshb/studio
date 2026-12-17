@@ -5,6 +5,7 @@ import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
 import { pricing } from "../../data/services/pricing.ts";
+import { toLocaleString, getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 
 const scheduledClasses = [
   { ...pricing.class.single },
@@ -12,10 +13,12 @@ const scheduledClasses = [
   { ...pricing.intro.trialTwoWeek },
   { ...pricing.membership.monthlyUnlimited },
 ];
+const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("pricing", lang);
 ---
 
-<BaseLayout lang="en" page="pricing" title="Pricing">
-  <h1>Pricing</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
 
   <!-- Scheduled Classes -->
   <section id="classes">
@@ -88,6 +91,15 @@ const scheduledClasses = [
 
   <!-- Workshops -->
   <section id="workshops">
+    <h2>{toLocaleString(pricing.sessions.private_workshop.label, lang)}</h2>
+    <PriceTable rows={pricing.sessions.private_workshop.prices} />
+    <p>
+      Learn more about workshop structure and themes on the
+      <a href="/en/workshops">Workshops</a> page.
+    </p>
+  </section>
+
+  <section id="workshops">
     <h2>Workshops</h2>
     <PriceTable rows={pricing.sessions.workshop.prices} />
     <p>
@@ -120,5 +132,5 @@ const scheduledClasses = [
     </p>
   </section>
 
-  <Cjenik lang="en" />
+  <Cjenik lang={lang} />
 </BaseLayout>
