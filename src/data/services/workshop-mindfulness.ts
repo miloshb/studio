@@ -56,7 +56,7 @@ export const structure: LocalizedListItem = {
         },
         {
           en: "Creating a supportive group environment",
-          de: "Eine offene und unterstützende Gruppenatmosphäre schaffen",
+          de: "Eine offene, vertrauensvolle Gruppenatmosphäre schaffen",
           hr: "Stvaranje otvorenog i podržavajućeg grupnog okruženja",
         },
       ],
@@ -212,7 +212,7 @@ export const structure: LocalizedListItem = {
             },
             {
               en: "Exploring awareness through extended holds",
-              de: "Bewusstes Wahrnehmen in länger gehaltenen Positionen",
+              de: "Achtsamkeit in länger gehaltenen Positionen",
               hr: "Razvijanje svjesnosti kroz dulje zadržavanje položaja",
             },
           ],

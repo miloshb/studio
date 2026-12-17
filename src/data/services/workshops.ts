@@ -11,11 +11,11 @@ const rawWorkshops: Record<string, RawProduct> = {
     name: "Yoga Workshops",
     label: {
       en: "Deepen your practice with our specialized workshops",
-      de: "Vertiefen Sie Ihre Praxis mit unseren spezialisierten Workshops",
+      de: "Vertiefe deine Praxis in unseren spezialisierten Workshops",
     },
     summary: {
       en: "Workshops at Studio Sun & Sea offer an immersive environment for deeper learning, reflection, refinement, and exploration of postures. These sessions move at a slower, more intentional pace than regular classes, giving time to understand technique, refine movement patterns, and explore alignment and breath with clarity and ease.",
-      de: "Workshops im Studio Sun & Sea bieten einen ruhigen, großzügigen Rahmen für vertieftes Lernen, Reflexion, Verfeinerung und die Erkundung von Haltungen. Diese Sessions verlaufen langsamer und bewusster als reguläre Klassen und geben dir Zeit, Technik zu verstehen, Bewegungsmuster zu verfeinern sowie Ausrichtung und Atem mit Klarheit und Leichtigkeit zu erkunden.",
+      de: "Workshops im Studio Sun & Sea bieten einen ruhigen, großzügigen Rahmen für vertieftes Lernen, Reflexion, Verfeinerung und die Erkundung von Haltungen. Diese Sessions verlaufen langsamer und bewusster als reguläre Kurse und geben dir Zeit, Technik zu verstehen, Bewegungsmuster zu verfeinern sowie Ausrichtung und Atem mit Klarheit und Leichtigkeit zu erkunden.",
     },
     description: {
       en: "Each workshop focuses on a specific theme—such as posture foundations, mobility, breathwork, mindful transitions, or seasonal practices. With more time for explanation, demonstration, and personal attention, workshops create room for questions and deeper understanding.",
