@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductHtml from "../../components/ProductHtml.astro";
-import { toLocaleString, getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { privateSessions } from "../../data/services/privates.ts"
 
 const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
@@ -14,8 +14,8 @@ const hrefBooking = `/${lang}/private-booking`;
 
   {Object.values(privateSessions).map((p) => (
     <section id={p.id}>
-      <h2><a href={hrefBooking}>{p.name}</a> — {toLocaleString(p.tagline, lang)}</h2>
-      <ProductHtml product={p} locale={lang} summary={false} />
+      <h2><a href={hrefBooking}>{p.name}</a> — <ProductHtml product={p} locale={lang} tagline={true} /></h2>
+      <ProductHtml product={p} locale={lang} tagline={false} summary={false} />
       {p.id === "private_workshop" ? (
         <p>Alle <a href={`/${lang}/workshops`}>Workshops</a> von Studio Sun & Sea können auch privat gebucht werden.</p>
       ) : (
