@@ -46,7 +46,7 @@ logDebug("isList: ", !isLS && content.children);
 ---
 
 {isLS ? (
-  lines.map((line) => {
+  lines.map((line, i) => {
     const colonIdx = line.indexOf(":");
     const body =
       colonIdx > -1 && colonIdx + 1 < line.length ? (
@@ -59,34 +59,33 @@ logDebug("isList: ", !isLS && content.children);
       );
     return delim === "br" ? (
       <>
+        {i > 0 && <br />}
         {body}
-        <br />
       </>
     ) : (
       <DelimTag>{body}</DelimTag>
     );
   })
-  ) : (
+) : text ? (
   <>
-    {text ? ( <>
-      <Astro.self content={text} locale={locale} delim={d} />
-      {content.children && (
-        <ListTag>
-          {content.children.map((child) => (
-            <Astro.self content={child} locale={locale} delim="li" />
-          ))}
-        </ListTag>
-      )}
-    </> ) : ( <>
-      {content.children && (
-        <DelimTag>
-          {content.children.map((child) => (
-            <Astro.self content={child} locale={locale} delim={d} />
-          ))}
-        </DelimTag>
-      )}
-    </>
+    <Astro.self content={text} locale={locale} delim={d} />
+    {content.children && (
+      <ListTag>
+        {content.children.map((child) => (
+          <Astro.self content={child} locale={locale} delim="li" />
+        ))}
+      </ListTag>
     )}
   </>
+) : (
+  content.children && (
+    <DelimTag>
+      {content.children.map((child, i) => (
+        <>
+          {content.listType === "br" && i > 0 && <br />}
+          <Astro.self content={child} locale={locale} delim={content.listType === "br" ? "br" : delim} />
+        </>
+      ))}
+    </DelimTag>
   )
-}
+)}
