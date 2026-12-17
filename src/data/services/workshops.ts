@@ -45,7 +45,7 @@ const rawWorkshops: Record<string, RawProduct> = {
     image: {
       src: '/images/classes/yoga-class-sukhasana-anjali-mudra-400.webp',
       alt: "Sukhasana Añjali Mudrā",
-      thumbnail: "lg",
+      thumbnail: "xl",
       class: "thumbnail-right",
     },
   },
