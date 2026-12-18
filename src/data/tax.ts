@@ -92,11 +92,13 @@ export const TOURIST_TAX_FLAT: TaxInfo = {
  */
 export const categoryTax: Record<Category, TaxInfo[]> = {
   class: [ VAT_STANDARD ],
+  private: [ VAT_STANDARD ],
+  workshop: [ VAT_STANDARD ],
   retreat: [ VAT_STANDARD ],
   stay: [
     VAT_ACCOMMODATION,
     TOURIST_TAX_SUMMER,
     TOURIST_TAX_WINTER,
   ],
-  reservation: [ VAT_STANDARD ],
+  resource: [ VAT_STANDARD ],
 } as const;

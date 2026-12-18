@@ -11,14 +11,36 @@ export const trace = false; // Set to true to show trace data
 const debug = false; // Set to true to show debug logs
 const info = true; // Set to true to show info logs
 console.log("INFO =", info, "; DEBUG =", debug, "; TRACE =", trace);
+/**
+ * Asserts the first argument; throws Error if false.
+ * @param args
+ * @see Error
+ * @see logFatal
+ */
+export const assert = (...args: unknown[]) => {
+  if(args[0]) return;
+  logFatal(...args);
+};
+/**
+ * Logs error message to console and throws Error.
+ * @param args
+ * @see Error
+ */
+export const logFatal = (...args: unknown[]) => {
+  console.error("FATAL: ", ...args);
+  throw new Error(...args.join());
+};
+export const logError = (...args: unknown[]) => {
+  console.error("ERROR: ", ...args);
+};
 export const logInfo = (...args: unknown[]) => {
   info && console.log("INFO: ", ...args);
 };
 export const logDebug = (...args: unknown[]) => {
-  debug && console.log("DEBUG: ", ...args);
+  debug && console.debug("DEBUG: ", ...args);
 };
 export const logTrace = (...args: unknown[]) => {
-  trace && console.log("TRACE: ", ...args);
+  trace && console.debug("TRACE: ", ...args);
 };
 
 export const jadranska33: GeoLocation = {

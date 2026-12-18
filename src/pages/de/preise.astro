@@ -1,10 +1,12 @@
 ---
 // src/pages/de/preise.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductHtml from "../../components/ProductHtml.astro";
 import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
 import { pricing } from "../../data/services/pricing.ts";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 
 const angebote = Object.values(pricing.intro).filter((p) => p.unpublished !== true);
 
@@ -13,10 +15,13 @@ const monatsabo = Object.values(pricing.membership).filter((p) => p.unpublished 
 const geplanteKurse = [
   { ...pricing.class.single },
 ];
+
+const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("pricing", lang);
 ---
 
-<BaseLayout lang="de" page="pricing" title="Preise">
-  <h1>Preise</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
 
   <!-- Schnupperangebote -->
   <section id="intro">
@@ -81,7 +86,7 @@ const geplanteKurse = [
   <!-- Einzelunterricht -->
   <section id="private">
     <h2>Privatstunden — Einzelunterricht</h2>
-    <PriceTable rows={pricing.sessions.private.prices} />
+    <PriceTable rows={pricing.sessions.single.prices} />
     <p>
       Mehr über Einzelunterricht findest du auf der Seite
       <a href="/de/private/#private">Privat Yogapraxis</a>.
@@ -109,9 +114,20 @@ const geplanteKurse = [
   </section>
 
   <!-- Workshops -->
-  <section id="workshops">
+  <section id="private_workshop">
+    <h2>
+      Private Workshops — Auf eure Gruppe abgestimmt (5-12 Teilnehmende)
+    </h2>
+    <PriceTable rows={pricing.sessions.private_workshop.prices} />
+    <p>
+      Mehr über private Workshops erfährst du auf unserer
+      <a href="/de/private/#private_workshop">Private Yoga</a> Seite.
+    </p>
+  </section>
+
+  <section id="workshop">
     <h2>Workshops</h2>
-    <PriceTable rows={pricing.sessions.workshop.prices} />
+    <PriceTable rows={pricing.workshop.prices} />
     <p>
       Mehr über Aufbau und Inhalte der Workshops findest du auf der Seite
       <a href="/de/workshops">Workshops</a>.
@@ -121,9 +137,7 @@ const geplanteKurse = [
   <!-- Retreats -->
   <section id="retreats">
     <h2>Yoga Retreats</h2>
-    <p>
-      Der Yoga Retreat von Studio Sun & Sea ist darauf ausgelegt, Raum fernab des Alltags zu schaffen. Durch tägliche Yoga-Praxis, geführte Übungen, Zeit für Ruhe, gemeinschaftliche Mahlzeiten und persönliche Reflexion werden die Teilnehmer eingeladen, sich wieder mit sich selbst zu verbinden und ihre Beziehung zur Praxis zu vertiefen.
-    </p>
+    <ProductHtml product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} summary />
     <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitDisplay="price" />
     <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitDisplay="price" />
     <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitDisplay="price" />
@@ -141,5 +155,5 @@ const geplanteKurse = [
     </p>
   </section>
 
-  <Cjenik lang="de" />
+  <Cjenik lang={lang} />
 </BaseLayout>

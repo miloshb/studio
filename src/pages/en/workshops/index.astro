@@ -1,0 +1,39 @@
+---
+// src/pages/en/workshops/index.astro
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import GalleryRandom from "../../../components/GalleryRandom.astro";
+import ProductHtml from "../../../components/ProductHtml.astro";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../../data/i18n.ts";
+import { workshops } from "../../../data/services/workshops.ts";
+
+const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("workshops", lang);
+
+const workshopPool = [
+  { src: "/images/teachers/milos-natarajasana-400.webp", alt: "Naṭarājāsana" },
+  { src: "/images/classes/yoga-utthita-asva-sanchalanasana-400.webp", alt: "Utthita Aśva Sanchalanāsana" },
+  { src: "/images/classes/yoga-eka-pada-adho-mukha-svanasana-400.webp", alt: "Eka Pāda Adho Mukha Śvānāsana" },
+  { src: "/images/classes/yoga-class-sukhasana-nyana-mudra-400.webp", alt: "Sukhasana Nyāna Mudrā" },
+];
+---
+
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
+
+  <section>
+    <h2>{page.desc}</h2>
+    <GalleryRandom
+      imagePool={workshopPool}
+      thumbnail="lg"
+      class="thumbnail-right"
+    />
+    <ProductHtml product={workshops.foundational} locale={lang} />
+  </section>
+  <section id={workshops.mindfulness.id}>
+    <h2><a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a></h2>
+    <ProductHtml product={workshops.mindfulness} locale={lang} summary />
+    <p>
+      Explore the <a href={workshops.mindfulness.id}>{workshops.mindfulness.name}</a> further.
+    </p>
+  </section>
+</BaseLayout>

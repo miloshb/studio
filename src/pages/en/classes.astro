@@ -1,8 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import StudioImage from "../../components/StudioImage.astro";
-import Product from "../../components/Product.astro";
+import ProductHtml from "../../components/ProductHtml.astro";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 import { studioClasses } from "../../data/services/classes.ts";
+
+const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("classes", lang);
 
 const classEntries = Object.entries(studioClasses);
 
@@ -21,21 +24,13 @@ const randomText = (texts: string[]) =>
   texts[Math.floor(Math.random() * texts.length)];
 ---
 
-<BaseLayout lang="en" page="classes" title="Classes">
-  <h1>Classes</h1>
+<BaseLayout lang={lang} page={page.id} title={page.label}>
+  <h1>{page.label}</h1>
 
   {classEntries.map(([id, c]) => (
     <section id={id}>
       <h2><a href={`/en/schedule/#${id}`}>{c.name}</a></h2>
-      {c.image && (
-        <StudioImage
-          src={c.image.src}
-          alt={c.image.alt}
-          thumbnail={c.image.thumbnail}
-          class={c.image.class}
-        />
-      )}
-      <Product product={c} locale="en" />
+      <ProductHtml product={c} locale={lang} summary={false} />
       {c.inventory === 0 ? (
   <>{/* Classes that could be added to the schedule */}
     <p>

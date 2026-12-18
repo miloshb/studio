@@ -1,10 +1,22 @@
 /* -------------------------------------------------------
-   Studio Sun & Sea — Global Styles
-   Warm minimalism • Calm typography • Soft color palette
+  Studio Sun & Sea — Global Styles
+  Warm minimalism • Calm typography • Soft color palette
+
+  1. CSS RESET
+  2. DESIGN TOKENS
+  3. TYPOGRAPHY
+  4. LINKS
+  5. BUTTONS
+  6. TABLES
+  7. RESPONSIVE LAYOUTS (MOBILE)
+  8. LAYOUT UTILITIES
+  9. HEADER + FOOTER BASELINE
+  10. IMAGES
+  11. TOOLTIPS
 -------------------------------------------------------- */
 
 /* ---------------------------------
-   1. CSS RESET (modern + minimal)
+  1. CSS RESET (modern + minimal)
 ---------------------------------- */
 
 *,
@@ -52,7 +64,7 @@ li a:hover {
 }
 
 /* ---------------------------------
-   2. DESIGN TOKENS
+  2. DESIGN TOKENS
 ---------------------------------- */
 
 :root {
@@ -73,7 +85,7 @@ li a:hover {
   --text-xs: 0.75rem;  /* 12px */
   --text-sm: 0.875rem; /* 14px */
   --text-md: 1rem;     /* 16px */
-  --text-lg: 1.125rem; /* 18px */
+  --text-lg: 1.25rem;  /* 20px */
   --text-xl: 1.5rem;   /* 24px */
   --text-xxl: 2.25rem; /* 36px */
 
@@ -118,7 +130,7 @@ li a:hover {
 @custom-media --mobile (max-width: 600px);
 
 /* ---------------------------------
-   3. TYPOGRAPHY
+  3. TYPOGRAPHY
 ---------------------------------- */
 
 h1, h2, h3, h4, h5, h6 {
@@ -147,7 +159,7 @@ p {
 }
 
 /* ---------------------------------
-   4. LINKS
+  4. LINKS
 ---------------------------------- */
 
 a:hover {
@@ -155,7 +167,7 @@ a:hover {
 }
 
 /* ---------------------------------
-   5. BUTTONS (minimal)
+  5. BUTTONS (minimal)
 ---------------------------------- */
 
 .button {
@@ -176,7 +188,7 @@ a:hover {
 }
 
 /* ---------------------------------
-   6. TABLES (consistent columns)
+  6. TABLES (consistent columns)
 ---------------------------------- */
 
 table {
@@ -214,7 +226,7 @@ table.no-global td:last-child {
 }
 
 /* ---------------------------------
-   7. RESPONSIVE LAYOUTS (MOBILE)
+  7. RESPONSIVE LAYOUTS (MOBILE)
 ---------------------------------- */
 
 /* --mobile-max-width */
@@ -227,7 +239,7 @@ table.no-global td:last-child {
 }
 
 /* ---------------------------------
-   8. LAYOUT UTILITIES
+  8. LAYOUT UTILITIES
 ---------------------------------- */
 
 .container {
@@ -252,8 +264,12 @@ section {
   border-bottom: 1px solid var(--color-border);
 }
 
+.product-content ol > li {
+  margin-top: var(--space-sm);
+}
+
 /* ---------------------------------
-   9. HEADER + FOOTER BASELINE
+  9. HEADER + FOOTER BASELINE
 ---------------------------------- */
 
 header, footer {
@@ -263,7 +279,7 @@ header, footer {
 }
 
 /* ---------------------------------
-   10. IMAGES
+  10. IMAGES
 ---------------------------------- */
 
 img {
@@ -332,7 +348,7 @@ img {
 }
 
 /* ---------------------------------
-   11. TOOLTIPS
+  11. TOOLTIPS
 ---------------------------------- */
 
 .tooltip {

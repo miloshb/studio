@@ -22,6 +22,7 @@ export const ALL_ROUTE_KEYS = [
   "privateBooking",
   "workshops",
   "workshopBooking",
+  "workshopMindfulness",
   "retreats",
   "teach",
   "teachers",
@@ -87,14 +88,36 @@ export const NEXT_STEPS_ROUTE_KEYS: RouteKey[] = {
 }[site.mode];
 
 
+/**
+ * Route information for each site page, with Language variants.
+ * @href URL path
+ * @nav Navigation text (header/footer)
+ * @label Page label (short title)
+ * @desc Page description (long title)
+ * @see ROUTES
+ * @see LangString
+ */
 export interface RouteInfo {
-    href: LangString,
-    nav: LangString,
-    label: LangString,
-    desc: LangString,
+  href: LangString,
+  nav: LangString,
+  label: LangString,
+  desc: LangString,
 };
-
-// Mapping EN ↔ DE equivalents
+export type RouteField = keyof RouteInfo;
+/**
+ * Localized (string) information for a web page (route destination).
+ * @id RouteKey for this page
+ * @href URL path
+ * @nav Navigation text (header/footer)
+ * @label Page label (short title)
+ * @desc Page description (long title)
+ * @see RouteInfo
+ * @see RouteKey
+ */
+export type PageInfo = Record<RouteField, string> & {
+  id: RouteKey;
+};
+// Mapping EN ↔ DE ↔ HR equivalents
 export const ROUTES: Record<RouteKey, RouteInfo> = {
   //////////////////////
   // HEADER NAV PAGES //
@@ -104,18 +127,18 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Home", de: "Start", hr: "Početna" },
     label: { en: "Home", de: "Startseite", hr: "Početna" },
     desc: {
-      en: "Welcome to Studio Sun & Sea.",
-      de: "Willkommen bei Studio Sun & Sea.",
-      hr: "Dobrodošli u Studio Sun & Sea.",
+      en: "Welcome to Studio Sun & Sea",
+      de: "Willkommen bei Studio Sun & Sea",
+      hr: "Dobrodošli u Studio Sun & Sea",
     }
   },
   classes: {
     href: { en: "/en/classes", de: "/de/classes" },
     nav: { en: "Classes", de: "Kurse" },
-    label: { en: "Group Classes", de: "Gruppenstunden" },
+    label: { en: "Classes", de: "Kurse" },
     desc: {
-      en: "Explore our group classes and weekly schedule.",
-      de: "Entdecken Sie unsere Gruppenstunden und den Wochenplan."
+      en: "Explore our drop-in group classes",
+      de: "Entdecke unsere Gruppenstunden",
     }
   },
   schedule: {
@@ -123,17 +146,17 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Schedule", de: "Stundenplan" },
     label: { en: "Schedule", de: "Stundenplan" },
     desc: {
-      en: "Weekly class schedule.",
-      de: "Wöchentlicher Stundenplan."
+      en: "Weekly class schedule",
+      de: "Wöchentlicher Stundenplan",
     }
   },
   private: {
     href: { en: "/en/private", de: "/de/private" },
     nav: { en: "Private", de: "Privat" },
-    label: { en: "Private Sessions", de: "Private Sessions" },
+    label: { en: "Private Yoga Sessions", de: "Privat Yogapraxis" },
     desc: {
-      en: "One-to-one and small-group private sessions.",
-      de: "Einzelunterricht und Kleingruppen-Sessions."
+      en: "One-to-one and small-group private sessions",
+      de: "Einzelunterricht und Kleingruppen-Sessions",
     }
   },
   privateBooking: {
@@ -141,11 +164,11 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Book Private", de: "Privat Buchung" },
     label: {
       en: "Book a Private Yoga Session",
-      de: "Private Yoga Buchung"
+      de: "Private Yoga Buchung",
     },
     desc: {
-      en: "Schedule a private yoga appointment through Mindbody.",
-      de: "Buche eine private Yoga-Session über Mindbody."
+      en: "Schedule a private yoga appointment through Mindbody",
+      de: "Buche eine private Yoga-Session über Mindbody",
     }
   },
   workshops: {
@@ -153,20 +176,29 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Workshops", de: "Workshops" },
     label: { en: "Yoga Workshops", de: "Yoga Workshops" },
     desc: {
-      en: "Deepen your practice with our specialized workshops.",
-      de: "Vertiefen Sie Ihre Praxis mit unseren spezialisierten Workshops."
+      en: "Deepening Your Practice",
+      de: "Vertiefung deiner Praxis",
     }
   },
   workshopBooking: {
-    href: { en: "/en/workshop-booking", de: "/de/workshop-booking" },
+    href: { en: "/en/workshops/booking", de: "/de/workshops/booking" },
     nav: { en: "Book a Workshop", de: "Workshop Buchung" },
     label: {
       en: "Book a Yoga Workshop",
-      de: "Yoga Workshop buchen"
+      de: "Yoga Workshop buchen",
     },
     desc: {
-      en: "Book a yoga workshop through Mindbody.",
-      de: "Buche eine Yoga-Workshop über Mindbody."
+      en: "Book a yoga workshop through Mindbody",
+      de: "Buche eine Yoga-Workshop über Mindbody",
+    }
+  },
+  workshopMindfulness: {
+    href: { en: "/en/workshops/mindfulness", de: "/de/workshops/mindfulness" },
+    nav: { en: "Mindfulness Workshop", de: "Mindfulness Workshop" },
+    label: { en: "Mindfulness Workshop", de: "Mindfulness Workshop" },
+    desc: {
+      en: "Mindfulness Through Breath, Movement, and Stillness",
+      de: "Achtsamkeit durch Atmung, Bewegung und Stille",
     }
   },
   retreats: {
@@ -174,8 +206,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Retreats", de: "Retreats" },
     label: { en: "Yoga Retreats", de: "Yoga Retreats" },
     desc: {
-      en: "Deepen your practice with our yoga retreats.",
-      de: "Vertiefen Sie Ihre Praxis mit unseren Yoga Retreats."
+      en: "Deepen your practice with our yoga retreats",
+      de: "Vertiefen Sie Ihre Praxis mit unseren Yoga Retreats",
     }
   },
   teach: {
@@ -183,8 +215,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Teach", de: "Unterrichten" },
     label: { en: "Teach With Us", de: "Mit uns unterrichten" },
     desc: {
-      en: "Opportunities to teach at Studio Sun & Sea.",
-      de: "Möglichkeiten, bei Studio Sun & Sea zu unterrichten."
+      en: "Opportunities to teach at Studio Sun & Sea",
+      de: "Möglichkeiten, bei Studio Sun & Sea zu unterrichten",
     }
   },
   about: {
@@ -192,8 +224,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "About", de: "Über uns" },
     label: { en: "About Us", de: "Über uns" },
     desc: {
-      en: "Learn more about Studio Sun & Sea.",
-      de: "Erfahren Sie mehr über Studio Sun & Sea."
+      en: "Learn more about Studio Sun & Sea",
+      de: "Erfahren Sie mehr über Studio Sun & Sea",
     }
   },
   teachers: {
@@ -201,8 +233,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Teachers", de: "Lehrer:innen" },
     label: { en: "About the Teachers", de: "Über den Lehrer:innen" },
     desc: {
-      en: "Learn about our teachers.",
-      de: "Lernen Sie unsere Lehrer:innen kennen."
+      en: "Learn about our teachers",
+      de: "Lernen Sie unsere Lehrer:innen kennen",
     }
   },
   account: {
@@ -210,8 +242,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Account", de: "Konto" },
     label: { en: "My Account", de: "Mein Konto" },
     desc: {
-      en: "Manage your account.",
-      de: "Verwalten Sie Ihr Konto."
+      en: "Manage your account",
+      de: "Verwalten Sie Ihr Konto",
     }
   },
 
@@ -223,8 +255,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Thank You", de: "Danke" },
     label: { en: "Thank You", de: "Danke" },
     desc: {
-      en: "Confirmation page for bookings, messages, and submissions.",
-      de: "Bestätigungsseite für Buchungen, Nachrichten und Anfragen."
+      en: "Confirmation page for bookings, messages, and submissions",
+      de: "Bestätigungsseite für Buchungen, Nachrichten und Anfragen",
     }
   },
   register: {
@@ -232,8 +264,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Register", de: "Registrieren" },
     label: { en: "Register", de: "Registrieren" },
     desc: {
-      en: "Create your account.",
-      de: "Erstellen Sie Ihr Konto."
+      en: "Create your account",
+      de: "Erstellen Sie Ihr Konto",
     }
   },
   checkout: {
@@ -241,8 +273,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Checkout", de: "Kasse" },
     label: { en: "Checkout", de: "Kasse" },
     desc: {
-      en: "Complete your purchase.",
-      de: "Schließen Sie Ihren Kauf ab."
+      en: "Complete your purchase",
+      de: "Schließen Sie Ihren Kauf ab",
     }
   },
 
@@ -254,8 +286,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Weekly Rhythm", de: "Wochenrhythmus" },
     label: { en: "Weekly Rhythm", de: "Wochenrhythmus" },
     desc: {
-      en: "Overview of the weekly practice rhythm.",
-      de: "Überblick über den Wochenrhythmus."
+      en: "Overview of the weekly practice rhythm",
+      de: "Überblick über den Wochenrhythmus",
     }
   },
   pricing: {
@@ -263,8 +295,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Pricing", de: "Preise" },
     label: { en: "Pricing", de: "Preise" },
     desc: {
-      en: "Class and session pricing.",
-      de: "Preise für Kurse und Sessions."
+      en: "Class and session pricing",
+      de: "Preise für Kurse und Sessions",
     }
   },
   payment: {
@@ -272,8 +304,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Payment", de: "Zahlung" },
     label: { en: "Payment Options", de: "Zahlungsoptionen" },
     desc: {
-      en: "How to pay for classes and sessions.",
-      de: "Zahlungsmöglichkeiten für Kurse und Sessions."
+      en: "How to pay for classes and sessions",
+      de: "Zahlungsmöglichkeiten für Kurse und Sessions",
     }
   },
   journey: {
@@ -281,8 +313,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Journey", de: "Journey" },
     label: { en: "Sun & Sea Journey", de: "Sun & Sea Journey" },
     desc: {
-      en: "Learn about the Sun & Sea Journey.",
-      de: "Erfahre mehr über die Sun & Sea Journey."
+      en: "Learn about the Sun & Sea Journey",
+      de: "Erfahre mehr über die Sun & Sea Journey",
     }
   },
   kunga: {
@@ -290,8 +322,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Kunga Yoga", de: "Kunga Yoga" },
     label: { en: "Kunga Yoga – Service & Community", de: "Kunga Yoga – Dienst & Gemeinschaft" },
     desc: {
-      en: "Learn about the service-based Kunga Yoga tradition and our support for charitable initiatives.",
-      de: "Erfahre mehr über die dienstorientierte Kunga-Yoga-Tradition und wie wir gemeinnützige Projekte unterstützen."
+      en: "Learn about the service-based Kunga Yoga tradition and our support for charitable initiatives",
+      de: "Erfahre mehr über die dienstorientierte Kunga-Yoga-Tradition und wie wir gemeinnützige Projekte unterstützen",
     }
   },
   stays: {
@@ -299,8 +331,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Stays", de: "Stays" },
     label: { en: "Stays", de: "Stays" },
     desc: {
-      en: "Discover our selection of overnight experiences.",
-      de: "Entdecken Sie unsere Auswahl an Übernachtungserlebnissen.",
+      en: "Discover our selection of overnight experiences",
+      de: "Entdecke unsere Auswahl an Übernachtungserlebnissen",
     }
   },
   imprint: {
@@ -308,8 +340,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Imprint", de: "Impressum" },
     label: { en: "Imprint", de: "Impressum" },
     desc: {
-      en: "Legal information.",
-      de: "Gesetzliche Informationen."
+      en: "Legal information",
+      de: "Gesetzliche Informationen",
     }
   },
   privacy: {
@@ -317,8 +349,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Privacy", de: "Datenschutz" },
     label: { en: "Privacy Policy", de: "Datenschutz" },
     desc: {
-      en: "How we handle your data.",
-      de: "Wie wir Ihre Daten verarbeiten."
+      en: "How we handle your data",
+      de: "Wie wir Ihre Daten verarbeiten",
     }
   },
   terms: {
@@ -326,8 +358,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Terms", de: "AGB" },
     label: { en: "Terms of Service", de: "AGB" },
     desc: {
-      en: "Terms and conditions.",
-      de: "Allgemeine Geschäftsbedingungen."
+      en: "Terms and conditions",
+      de: "Allgemeine Geschäftsbedingungen",
     }
   },
   waiver: {
@@ -335,8 +367,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Waiver", de: "Haftungsausschluss" },
     label: { en: "Waiver", de: "Haftungsausschluss" },
     desc: {
-      en: "Liability waiver.",
-      de: "Haftungsausschluss."
+      en: "Liability waiver",
+      de: "Haftungsausschluss",
     }
   },
   contact: {
@@ -344,8 +376,8 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
     nav: { en: "Contact", de: "Kontakt" },
     label: { en: "Contact", de: "Kontakt" },
     desc: {
-      en: "Get in touch with us.",
-      de: "Kontaktieren Sie uns."
+      en: "Get in touch with us",
+      de: "Kontaktieren Sie uns",
     }
   }
 } as const;
@@ -360,13 +392,13 @@ export const HREFLANG = Object.fromEntries(
   ])
 );
 
-export function getLangRoot(lang: Language) {
+export function getLangRoot(lang: Language): string {
   const safeLang = (LANGS as readonly Language[]).includes(lang) ? lang : DEFAULT_LANG;
   return `/${safeLang}/`;
-}
+};
 
 // Language switcher URL helper
-export function getLangUrl(pageKey: RouteKey, targetLang: Language) {
+export function getLangUrl(pageKey: RouteKey, targetLang: Language): string {
   const route = ROUTES[pageKey];
 
   // If the page doesn't exist in ROUTES, fall back to language root

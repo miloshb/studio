@@ -11,8 +11,8 @@ const site = getSiteConfig();
 interface Props {
   lang: Language;
   page: RouteKey;
-}
-const { lang, page } = Astro.props;
+};
+const { lang, page } : Props = Astro.props;
 ---
 
 <header>
@@ -20,7 +20,7 @@ const { lang, page } = Astro.props;
     <!-- Brand always links to the correct language root -->
     <div class="header-brand">
       <a class="brand" href={getLangRoot(lang)}>
-        <img class="aspect-square" src="/favicon/favicon-48.png" alt="Studio Sun & Sea Logo" />
+        <img class="aspect-square" src="/favicon/favicon-48.png" />
         {site.name}
       </a>
     </div>
