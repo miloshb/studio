@@ -24,6 +24,7 @@ export const pricing: {
     unlimitedMonth: ClassPrice;
   };
   sessions: Record<SessionKey, SessionPrice>;
+  workshop: SessionPrice;
   retreats: {
     retreats: ProductPrice[];
     discounts: DiscountInfo;
@@ -168,9 +169,9 @@ export const pricing: {
 
   // Private yoga sessions (one-to-one, pair, and small-group)
   sessions: {
-    private: {
-      id: "private",
-      category: "class",
+    single: {
+      id: "single",
+      category: "private",
       private: true,
       label: {
         en: "Personalized Yoga — One-to-One Practice",
@@ -191,7 +192,7 @@ export const pricing: {
     },
     duet: {
       id: "duet",
-      category: "class",
+      category: "private",
       private: true,
       name: "Duet Yoga",
       label: {
@@ -213,7 +214,7 @@ export const pricing: {
     },
     group: {
       id: "group",
-      category: "class",
+      category: "private",
       private: true,
       label: {
         en: "Small-Group Yoga — Up to 4 Students",
@@ -233,11 +234,9 @@ export const pricing: {
         { duration: 200, eur: 350, calculate: true },
       ],
     },
-
-    // Workshops (treated similar to retreats for scheduling/booking)
     private_workshop: {
       id: "private_workshop",
-      category: "retreat",
+      category: "private",
       private: true,
       label: {
         en: "Private Workshop",
@@ -253,26 +252,28 @@ export const pricing: {
         { duration: 3.5, eur: 400, calculate: true },
       ],
     },
-    workshop: {
-      id: "workshop",
-      category: "retreat",
-      private: false,
-      label: {
-        en: "Workshop",
-        de: "Workshop",
-        hr: "Radionica (Workshop)",
-      },
-      billingUnit: {
-        en: "per student",
-        de: "pro Teilnehmer",
-        hr: "po sudioniku",
-      },
-      prices: [
-        { duration: 2, eur: 55, calculate: true },
-        { duration: 3, eur: 75, calculate: true },
-        { duration: 4, eur: 95, calculate: true },
-      ],
+  },
+
+  // Workshops
+  workshop: {
+    id: "workshop",
+    category: "workshop",
+    private: false,
+    label: {
+      en: "Workshop",
+      de: "Workshop",
+      hr: "Radionica (Workshop)",
     },
+    billingUnit: {
+      en: "per student",
+      de: "pro Teilnehmer",
+      hr: "po sudioniku",
+    },
+    prices: [
+      { duration: 2, eur: 55, calculate: true },
+      { duration: 3, eur: 75, calculate: true },
+      { duration: 4, eur: 95, calculate: true },
+    ],
   },
 
   // Retreats
@@ -298,3 +299,5 @@ export const pricing: {
     upgrades: retreats,
   },
 };
+
+export default pricing;

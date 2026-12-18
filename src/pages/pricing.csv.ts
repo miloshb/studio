@@ -100,11 +100,11 @@ function extractRows(): CsvRow[] {
       price.eur);
   };
 
-  const addSessionProducts = (
+  const addSessionProduct = (
     session: SessionPrice,
   ) => {
     let label = toLocaleString(session.label, locale);
-    session.category === "retreat" ? label += " — " + toLocaleString(session.billingUnit, locale) : null;
+    session.category === "workshop" ? label += " — " + toLocaleString(session.billingUnit, locale) : null;
     session.prices.forEach((p: PriceData) => {
       addProduct(`${label}: ${formatDuration(p.duration, locale)}`, p.eur);
     });
@@ -126,10 +126,13 @@ function extractRows(): CsvRow[] {
     addPrice(p);
   });
 
-  // 4-7. Sessions (Private, Duet, Group, Workshop, etc.)
+  // 4-6. Sessions (Private, Duet, Group, etc.)
   Object.values(pricing.sessions).filter((p) => p.unpublished !== true).forEach((p: SessionPrice) => {
-    addSessionProducts(p);
+    addSessionProduct(p);
   });
+
+  // 7. Workshops
+  addSessionProduct(pricing.workshop);
 
   // 8. Retreats
   pricing.retreats.retreats.forEach((p: ProductPrice) => {

@@ -1,7 +1,7 @@
 ---
 // src/pages/de/workshops/mindfulness.astro
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Product from "../../../components/Product.astro";
+import ProductHtml from "../../../components/ProductHtml.astro";
 import { getLocalizedPageInfo, type PublicLanguage } from "../../../data/i18n.ts";
 import { workshops } from "../../../data/services/workshops.ts";
 
@@ -14,7 +14,7 @@ const page = getLocalizedPageInfo("workshopMindfulness", lang);
 
   <section>
     <h2>{page.desc}</h2>
-    <Product product={workshops.mindfulness} locale={lang} />
+    <ProductHtml product={workshops.mindfulness} locale={lang} />
     <p><a href={`/${lang}/workshops/booking/#${workshops.mindfulness.id}`}>{workshops.mindfulness.name} buchen</a></p>
   </section>
 </BaseLayout>

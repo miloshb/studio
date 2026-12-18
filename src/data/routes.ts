@@ -153,7 +153,7 @@ export const ROUTES: Record<RouteKey, RouteInfo> = {
   private: {
     href: { en: "/en/private", de: "/de/private" },
     nav: { en: "Private", de: "Privat" },
-    label: { en: "Private Sessions", de: "Private Sessions" },
+    label: { en: "Private Yoga Sessions", de: "Privat Yogapraxis" },
     desc: {
       en: "One-to-one and small-group private sessions",
       de: "Einzelunterricht und Kleingruppen-Sessions",

@@ -1,11 +1,12 @@
 ---
 // src/pages/en/pricing.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductHtml from "../../components/ProductHtml.astro";
 import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
 import { pricing } from "../../data/services/pricing.ts";
-import { toLocaleString, getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
+import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 
 const scheduledClasses = [
   { ...pricing.class.single },
@@ -62,7 +63,7 @@ const page = getLocalizedPageInfo("pricing", lang);
   <!-- Private One-to-One Sessions -->
   <section id="private">
     <h2>Private Sessions — One-to-One</h2>
-    <PriceTable rows={pricing.sessions.private.prices} />
+    <PriceTable rows={pricing.sessions.single.prices} />
     <p>
       Learn more about one-to-one private sessions on the
       <a href="/en/private/#private">Private Yoga</a> page.
@@ -90,18 +91,18 @@ const page = getLocalizedPageInfo("pricing", lang);
   </section>
 
   <!-- Workshops -->
-  <section id="workshops">
-    <h2>{toLocaleString(pricing.sessions.private_workshop.label, lang)}</h2>
+  <section id="private_workshop">
+    <h2>Private Workshops — Adapted to Your Group (5-12 Students)</h2>
     <PriceTable rows={pricing.sessions.private_workshop.prices} />
     <p>
-      Learn more about workshop structure and themes on the
-      <a href="/en/workshops">Workshops</a> page.
+      Learn more about private workshops on the
+      <a href="/en/private/#private_workshop">Private Yoga</a> page.
     </p>
   </section>
 
-  <section id="workshops">
+  <section id="workshop">
     <h2>Workshops</h2>
-    <PriceTable rows={pricing.sessions.workshop.prices} />
+    <PriceTable rows={pricing.workshop.prices} />
     <p>
       Learn more about workshop structure and themes on the
       <a href="/en/workshops">Workshops</a> page.
@@ -111,9 +112,7 @@ const page = getLocalizedPageInfo("pricing", lang);
   <!-- Retreats -->
   <section id="retreats">
     <h2>Yoga Retreats</h2>
-    <p>
-      The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.
-    </p>
+    <ProductHtml product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} summary />
     <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitDisplay="price" />
     <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitDisplay="price" />
     <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitDisplay="price" />
