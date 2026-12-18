@@ -1,10 +1,9 @@
 ---
 // src/pages/de/retreats.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import GalleryRandom from "../../components/GalleryRandom.astro";
 import LocaleHtml from "../../components/LocaleHtml.astro";
 import ProductHtml from "../../components/ProductHtml.astro";
-import { pricing } from "../../data/services/pricing.ts";
+import { retreats } from "../../data/services/retreats.ts";
 import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
 
 const retreatPool = [
@@ -21,37 +20,29 @@ const page = getLocalizedPageInfo("retreats", lang);
 <BaseLayout lang={lang} page={page.id} title={page.label}>
   <h1>{page.label}</h1>
 
-  <section id="retreat">
-    <h2>Studio Sun & Sea 7-Day Yoga Retreat</h2>
-    <GalleryRandom
-      imagePool={retreatPool}
-      thumbnail="lg"
-      class="thumbnail-right"
-    />
-    <ProductHtml product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} />
-  </section>
-
-  <section id="advancedImmersion">
-    <h2>Studio Sun & Sea Advanced Immersion</h2>
-    <ProductHtml product={pricing.retreats.retreats.find((p) => p.id === "advancedImmersion")} locale={lang} summary={false} />
-  </section>
+  {Object.values(retreats).filter((p) => p.category === "retreat" && p.standalone === true).map((p) => (
+    <section id={p.id}>
+      <h2>Studio Sun & Sea {p.name}</h2>
+      <ProductHtml product={p} locale={lang} summary={false} />
+    </section>
+  ))}
 
   <section id="options">
     <h2>Aufenthaltsoptionen & Erweiterungen</h2>
     <p>
       Die Stays @ Studio Sun & Sea bilden die Grundlage des Retreat-Aufenthalts. Bei Bedarf ergänzen sorgfältig ausgewählte Unterkünfte in fußläufiger Entfernung zum Studio das Angebot.
     </p>
-    {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay")).map((product) => (
+    {Object.values(retreats).filter((p) => (p.upgrade && p.category === "stay")).map((p) => (
       <>
-      <h4>{product.name}</h4>
-      <LocaleHtml content={product.summary? product.summary : product.description} locale={lang} />
+      <h4>{p.name}</h4>
+      <LocaleHtml content={p.summary? p.summary : p.description} locale={lang} />
       </>
     ))}
     <h3>Erweiterungsmöglichkeiten</h3>
-    {Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat")).map((product) => (
+    {Object.values(retreats).filter((p) => (p.upgrade && p.category === "retreat")).map((p) => (
       <>
-      <h4>{product.name}</h4>
-      <LocaleHtml content={product.summary? product.summary : product.description} locale={lang} />
+      <h4>{p.name}</h4>
+      <LocaleHtml content={p.summary? p.summary : p.description} locale={lang} />
       </>
     ))}
     <p>Alle Optionen unterliegen der Verfügbarkeit und müssen vorab reserviert werden.</p>

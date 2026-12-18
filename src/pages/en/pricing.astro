@@ -1,6 +1,7 @@
 ---
 // src/pages/en/pricing.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductHtml from "../../components/ProductHtml.astro";
 import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
@@ -111,9 +112,7 @@ const page = getLocalizedPageInfo("pricing", lang);
   <!-- Retreats -->
   <section id="retreats">
     <h2>Yoga Retreats</h2>
-    <p>
-      The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.
-    </p>
+    <ProductHtml product={pricing.retreats.retreats.find((p) => p.id === "coreRetreat")} locale={lang} summary />
     <PriceTable rows={pricing.retreats.retreats} rowLabelOverride descHeader="Retreat" billingUnitDisplay="price" />
     <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "stay"))} rowLabelOverride descHeader="Stay Enhancement" billingUnitDisplay="price" />
     <PriceTable rows={Object.values(pricing.retreats.upgrades).filter((product) => (product.upgrade && product.category === "retreat"))} rowLabelOverride descHeader="Retreat Extension" billingUnitDisplay="price" />

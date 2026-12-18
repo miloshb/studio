@@ -147,6 +147,65 @@ const rawRetreats: Record<string, RawRetreat> = {
   },
 
   // RETREAT products (core retreat and advanced immersion)
+  "coreRetreat": {
+    name: "7-Day Yoga Retreat",
+    label: {
+      en: "7-Day Yoga Retreat",
+      hr: "Sedmodnevni Yoga Retreat (Brač)",
+    },
+    category: "retreat",
+    tagline: {
+      en: "A week of practice, reflection, community, and renewal on the Dalmatian island of Brač.",
+      de: "Eine Woche Praxis, Reflexion, Gemeinschaft und Erneuerung auf der dalmatinischen Insel Brač.",
+    },
+    summary: {
+      en: "The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.",
+      de: "Der Yoga Retreat von Studio Sun & Sea ist darauf ausgelegt, Raum fernab des Alltags zu schaffen. Durch tägliche Yoga-Praxis, geführte Übungen, Zeit für Ruhe, gemeinschaftliche Mahlzeiten und persönliche Reflexion werden die Teilnehmer eingeladen, sich wieder mit sich selbst zu verbinden und ihre Beziehung zur Praxis zu vertiefen.",
+    },
+    description: {
+      en: "The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.\n The retreat includes seven days of guided programming and an eight-night stay. Optional arrival begins on Saturday, allowing time for travel and a relaxed transition into the week. Formal retreat programming begins on Sunday and concludes the following Saturday. Departure is on Sunday.\n Shared stay and daily breakfast is included. Optional upgrades such as Wellness Suites and single-occupancy can be added based on availability.",
+      de: "Das Studio Sun & Sea Yoga Retreat schafft Raum fernab vom Tempo und den Ablenkungen des Alltags. Durch tägliche Yogapraxis, angeleitete Einheiten, Zeit für Erholung, gemeinsame Mahlzeiten und persönliche Reflexion werden die Teilnehmenden eingeladen, wieder bei sich selbst anzukommen und ihre Beziehung zur eigenen Praxis zu vertiefen.\n Das Retreat umfasst sieben Tage Programm sowie einen achttägigen Aufenthalt. Die Anreise ist bereits am Samstag möglich und ermöglicht eine entspannte Ankunft auf der Insel. Das offizielle Retreat startet am Sonntag und endet am darauffolgenden Samstag. Die Abreise erfolgt am Sonntag.\n Ein gemeinsamer Aufenthalt sowie tägliches Frühstück sind inbegriffen. Wellness-Suiten und Einzelbelegung können je nach Verfügbarkeit hinzugebucht werden.",
+    },
+    detail: {
+      text: "",
+      listType: "br",
+      children: [{
+        en: "Programming: 7 Full Days",
+        de: "Programm: 7 volle Tage",
+      }, {
+        en: "Stay: 8 Nights Included (double occupancy w/ breakfast)",
+        de: "Aufenthalt: 8 Übernachtungen inklusive (Doppelzimmer mit Frühstück)",
+      }, {
+        en: "Schedule: Saturday Arrival · Sunday Opening · Saturday Closing · Sunday Departure",
+        de: "Ablauf: Anreise Samstag · Eröffnung Sonntag · Abschluss Samstag · Abreise Sonntag",
+      }, {
+        en: "Group Size: 12–16 Participants",
+        de: "Gruppengröße: 12–16 Teilnehmende",
+      }, {
+        en: "Experience Level: Open to All Levels",
+        de: "Erfahrung: Für alle Levels geeignet",
+      },],
+    },
+    image: {
+      src: "/images/classes/yoga-virabhadrasana-II-400.webp",
+      alt: "Vīrabhadrāsana II (Warrior II)",
+      thumbnail: "lg",
+      class: "thumbnail-right",
+    },
+    note: "Maximum 16 students; target 12-14; minimum 5-6",
+    duration: 7,
+    capacity: 14, // Target participants 12-14
+    inventory: 16, // Capped at 16 participants
+    eur: 2000,
+    calculate: true,
+    billingUnit: {
+      en: "7-day program + 8-day stay",
+      de: "7-Tage-Programm + 8 Tage Aufenthalt",
+      hr: "sedmodnevni program + 8 dana boravka",
+    },
+    standalone: true,
+    upgrade: false,
+  },
   "advancedImmersion": {
     name: "Advanced Immersion",
     label: {
@@ -170,28 +229,22 @@ const rawRetreats: Record<string, RawRetreat> = {
     detail: {
       text: "",
       listType: "br",
-      children: [
-        {
-          en: "Programming: 5 Full Days",
-          de: "Programm: 5 volle Tage",
-        },
-        {
-          en: "Stay: 6 Nights Included (double occupancy w/ breakfast)",
-          de: "Aufenthalt: 6 Übernachtungen inklusive (Doppelzimmer mit Frühstück)",
-        },
-        {
-          en: "Schedule: Saturday Arrival · Sunday Opening · Thursday Closing · Friday Departure",
-          de: "Ablauf: Anreise Samstag · Eröffnung Sonntag · Abschluss Donnerstag · Abreise Freitag",
-        },
-        {
-          en: "Group Size: 6–8 Participants",
-          de: "Gruppengröße: 6–8 Teilnehmende",
-        },
-        {
-          en: "Experience Level: Application Required",
-          de: "Erfahrung: Bewerbung erforderlich",
-        },
-      ],
+      children: [{
+        en: "Programming: 5 Full Days",
+        de: "Programm: 5 volle Tage",
+      }, {
+        en: "Stay: 6 Nights Included (double occupancy w/ breakfast)",
+        de: "Aufenthalt: 6 Übernachtungen inklusive (Doppelzimmer mit Frühstück)",
+      }, {
+        en: "Schedule: Saturday Arrival · Sunday Opening · Thursday Closing · Friday Departure",
+        de: "Ablauf: Anreise Samstag · Eröffnung Sonntag · Abschluss Donnerstag · Abreise Freitag",
+      }, {
+        en: "Group Size: 6–8 Participants",
+        de: "Gruppengröße: 6–8 Teilnehmende",
+      }, {
+        en: "Experience Level: Application Required",
+        de: "Erfahrung: Bewerbung erforderlich",
+      },],
     },
     image: {
       src: "/images/classes/yoga-janu-sirsasana-400.webp",
@@ -213,65 +266,6 @@ const rawRetreats: Record<string, RawRetreat> = {
     },
     standalone: true,
     upgrade: true,
-  },
-  "coreRetreat": {
-    name: "7-Day Yoga Retreat",
-    label: {
-      en: "7-Day Yoga Retreat",
-      hr: "Sedmodnevni Yoga Retreat (Brač)",
-    },
-    category: "retreat",
-    tagline: {
-      en: "A week of practice, reflection, community, and renewal on the Dalmatian island of Brač.",
-      de: "Eine Woche Praxis, Reflexion, Gemeinschaft und Erneuerung auf der dalmatinischen Insel Brač.",
-    },
-    summary: {
-      en: "The Studio Sun & Sea Yoga Retreat is designed to create space away from the pace and distractions of everyday life. Through daily yoga, guided practice, time for rest, community meals, and personal reflection, participants are invited to reconnect with themselves and deepen their relationship with practice.",
-      de: "Das Studio Sun & Sea Yoga Retreat schafft Raum fernab vom Tempo und den Ablenkungen des Alltags. Durch tägliche Yogapraxis, angeleitete Einheiten, Zeit für Erholung, gemeinsame Mahlzeiten und persönliche Reflexion werden die Teilnehmenden eingeladen, wieder bei sich selbst anzukommen und ihre Beziehung zur eigenen Praxis zu vertiefen.",
-    },
-    description: {
-      en: "The retreat includes seven days of guided programming and an eight-night stay. Optional arrival begins on Saturday, allowing time for travel and a relaxed transition into the week. Formal retreat programming begins on Sunday and concludes the following Saturday. Departure is on Sunday.\n Shared stay and daily breakfast is included. Optional upgrades such as Wellness Suites and single-occupancy can be added based on availability.",
-      de: "Das Retreat umfasst sieben Tage Programm sowie einen achttägigen Aufenthalt. Die Anreise ist bereits am Samstag möglich und ermöglicht eine entspannte Ankunft auf der Insel. Das offizielle Retreat startet am Sonntag und endet am darauffolgenden Samstag. Die Abreise erfolgt am Sonntag.\n Ein gemeinsamer Aufenthalt sowie tägliches Frühstück sind inbegriffen. Wellness-Suiten und Einzelbelegung können je nach Verfügbarkeit hinzugebucht werden.",
-    },
-    detail: {
-      text: "",
-      listType: "br",
-      children: [
-        {
-          en: "Programming: 7 Full Days",
-          de: "Programm: 7 volle Tage",
-        },
-        {
-          en: "Stay: 8 Nights Included (double occupancy w/ breakfast)",
-          de: "Aufenthalt: 8 Übernachtungen inklusive (Doppelzimmer mit Frühstück)",
-        },
-        {
-          en: "Schedule: Saturday Arrival · Sunday Opening · Saturday Closing · Sunday Departure",
-          de: "Ablauf: Anreise Samstag · Eröffnung Sonntag · Abschluss Samstag · Abreise Sonntag",
-        },
-        {
-          en: "Group Size: 12–16 Participants",
-          de: "Gruppengröße: 12–16 Teilnehmende",
-        },
-        {
-          en: "Experience Level: Open to All Levels",
-          de: "Erfahrung: Für alle Levels geeignet",
-        },
-      ],
-    },
-    note: "Maximum 16 students; target 12-14; minimum 5-6",
-    duration: 7,
-    capacity: 14, // Target participants 12-14
-    inventory: 16, // Capped at 16 participants
-    eur: 2000,
-    calculate: true,
-    billingUnit: {
-      en: "7-day program + 8-day stay",
-      de: "7-Tage-Programm + 8 Tage Aufenthalt",
-      hr: "sedmodnevni program + 8 dana boravka",
-    },
-    standalone: true,
-    upgrade: false,
   },
 
   // RESOURCE products
