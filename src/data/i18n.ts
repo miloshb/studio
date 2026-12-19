@@ -3,8 +3,7 @@
  * Detects the correct layout locale given an Astro URL pathname.
  * Localization functions and type definitions.
  */
-import type { RouteKey, RouteField, PageInfo } from "./routes.ts"
-import { ROUTES } from "./routes.ts"
+import { logInfo } from "./config.ts";
 
 /**
  * Fully supported website lanugages (first listed is primary/default)
@@ -17,6 +16,7 @@ export const ALL_LANGS = [...LANGS, ...INTERNAL_LANGS] as const;
 export type DefaultLang = typeof DEFAULT_LANG;
 export type PublicLanguage = typeof LANGS[number];
 export type Language = typeof ALL_LANGS[number];
+logInfo("LANGS =", LANGS);
 
 const LOCALES = ["en-GB", "en-US", "de-DE", "hr-HR"] as const;
 export const DEFAULT_LOCALE = LOCALES[0];
@@ -87,24 +87,6 @@ export function toLocaleString(
   if (!text) return "";
   if (typeof text === "string") return text;
   return text[toLang(locale)] || text[DEFAULT_LANG] || "";
-};
-
-export function getLocalizedPageInfo(
-    key: RouteKey,
-    locale: PublicLanguage | SupportedLocale = DEFAULT_LANG,
-  ): PageInfo {
-    const page = ROUTES[key];
-    const localized = Object.fromEntries(
-      (Object.keys(page) as RouteField[]).map((f) => [
-        f,
-        toLocaleString(page[f], locale),
-      ]),
-    ) as Record<RouteField, string>;
-
-    return {
-      ...localized,
-      id: key,
-    };
 };
 
 /**

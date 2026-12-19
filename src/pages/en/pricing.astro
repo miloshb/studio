@@ -5,8 +5,12 @@ import ProductHtml from "../../components/ProductHtml.astro";
 import PriceTable from "../../components/PriceTable.astro";
 import PriceCell from "../../components/PriceCell.astro";
 import Cjenik from "../../components/Cjenik.astro";
+import type { PublicLanguage } from "../../data/i18n.ts";
+import { getLocalizedPageInfo } from "../../data/routes.ts";
 import { pricing } from "../../data/services/pricing.ts";
-import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
+
+const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
+const page = getLocalizedPageInfo("pricing", lang);
 
 const scheduledClasses = [
   { ...pricing.class.single },
@@ -14,8 +18,6 @@ const scheduledClasses = [
   { ...pricing.intro.trialTwoWeek },
   { ...pricing.membership.monthlyUnlimited },
 ];
-const { lang = "en" } = Astro.props as { lang?: PublicLanguage };
-const page = getLocalizedPageInfo("pricing", lang);
 ---
 
 <BaseLayout lang={lang} page={page.id} title={page.label}>
