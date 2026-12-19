@@ -15,7 +15,7 @@
     "test:links:run": "linkinator http://127.0.0.1:4321/en/ http://127.0.0.1:4321/de/ --config linkinator.config.json",
     "test:links": "start-server-and-test 'npx http-server ./dist -p 4321 -c-1' http://127.0.0.1:4321 'npm run test:links:run'",
     "test:redirects": "playwright test test/redirects.spec.ts",
-    "test": "npm run check:warn && npm run test:sitemap && npm run test:links"
+    "test": "npm run check:warn && npm run test:sitemap && npm run test:links && npm run test:redirects"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

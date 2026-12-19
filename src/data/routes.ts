@@ -3,14 +3,30 @@
  * Multilingual site routing definitions.
  */
 import { getSiteConfig, logInfo, logDebug } from "./config.ts";
-import { DEFAULT_LANG, LANGS } from "./i18n.ts";
-import type { LangString, Language } from "./i18n.ts";
+import { DEFAULT_LANG, LANGS, toLocaleString } from "./i18n.ts";
+import type { LangString, Language, PublicLanguage, SupportedLocale } from "./i18n.ts";
 
 const site = getSiteConfig();
-
 logInfo("site.mode =", site.mode);
 logDebug("Site Config =", site);
-logInfo("LANGS =", LANGS);
+
+export function getLocalizedPageInfo(
+    key: RouteKey,
+    locale: PublicLanguage | SupportedLocale = DEFAULT_LANG,
+  ): PageInfo {
+    const page = ROUTES[key];
+    const localized = Object.fromEntries(
+      (Object.keys(page) as RouteField[]).map((f) => [
+        f,
+        toLocaleString(page[f], locale),
+      ]),
+    ) as Record<RouteField, string>;
+
+    return {
+      ...localized,
+      id: key,
+    };
+};
 
 // NAV GROUPS (keys only)
 // All routes on the site
