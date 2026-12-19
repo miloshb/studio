@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductHtml from "../../components/ProductHtml.astro";
-import { getLocalizedPageInfo, type PublicLanguage } from "../../data/i18n.ts";
+import type { PublicLanguage } from "../../data/i18n.ts";
+import { getLocalizedPageInfo } from "../../data/routes.ts";
 import { studioClasses } from "../../data/services/classes.ts";
 
 const { lang = "de" } = Astro.props as { lang?: PublicLanguage };
